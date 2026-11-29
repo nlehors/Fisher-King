@@ -14,6 +14,16 @@ public class GameManager : MonoBehaviour
     public GameObject ennemiPrefab;
     public GameObject BossEnnemiPrefab;
     
+    public GameObject crawlerPrefab;
+    public GameObject spitterPrefab;
+    public GameObject chargerPrefab;
+    
+    public GameObject eliteCrawlerPrefab;
+    public GameObject eliteSpitterPrefab;
+    public GameObject eliteChargerPrefab;
+    
+    public GameObject Boss1Prefab;
+    
     [Header("save data")] //save data
     public float gameTime;
     public int ennemiKilled;
@@ -30,7 +40,7 @@ public class GameManager : MonoBehaviour
     public int ennemiCap = 10;
 
     public int numberOfEnnemiKilled;
-    public int numberOfEnnemiToKill;
+    //public int numberOfEnnemiToKill;
     public bool isBossKilled;
     bool isBossAlive;
     
@@ -38,6 +48,27 @@ public class GameManager : MonoBehaviour
 
     public TMP_Text timeOfRunDisplay;
     float timeOfRun;
+
+    public float waveIntervalTime;
+
+    public int waveNumber;
+    int waveNumberMemory = -1;
+
+    public Vector2 spawningRadius;
+
+    public int lastWaveNumber;
+    
+    public float ennemiDespawnRadius;
+
+    public Dictionary<string, List<int>> wavesData = new Dictionary<string, List<int>>
+    {
+        {"ennemiNumber",       new List<int>{3 ,10,15,25,35,50,60,70,80,90,50}},
+        {"interval",           new List<int>{15,15,10,10,10,10,10,10,10,10,15}},
+        {"numberOfEnnemiTypes",new List<int>{1 ,1 ,1 ,2 ,2 ,2 ,3 ,3 ,3 ,3 ,3}},
+        {"numberOfElite1",     new List<int>{0 ,0 ,1 ,0 ,0 ,1 ,0 ,2 ,0 ,0 ,1}},
+        {"numberOfElite2",     new List<int>{0 ,0 ,0 ,0 ,0 ,1 ,0 ,1 ,2 ,0 ,1}},
+        {"numberOfElite3",     new List<int>{0 ,0 ,0 ,0 ,0 ,0 ,0 ,0 ,0 ,1 ,1}},
+    };
     
     void Start()
     {
@@ -50,24 +81,18 @@ public class GameManager : MonoBehaviour
         
         timeOfRun += Time.deltaTime;
         timeOfRunDisplay.text = (int)timeOfRun / 60 + ":" + math.round(timeOfRun) % 60;
-
-        if (numberOfEnnemiToKill <= numberOfEnnemiKilled)
-        {
-            if (!isBossAlive)
-            {
-                SpawnEnnemi(BossEnnemiPrefab,new Vector3());
-                isBossAlive = true;
-            }
-        }
-        else
-        {
-            EnnemiSpawnPatern1();
-        }
+        
+        EnnemiSpawnPatern();
 
         if (isBossKilled)
         {
             Time.timeScale = 0;
             uiWin.SetActive(true);
+        }
+
+        if (waveNumber < lastWaveNumber)
+        {
+            waveNumber = (int)timeOfRun / (int)waveIntervalTime;
         }
     }
     
@@ -77,25 +102,94 @@ public class GameManager : MonoBehaviour
         ennemiList[ennemiList.Count-1].transform.SetParent(transform);
     }
 
-    void EnnemiSpawnPatern1()
+    void EnnemiSpawnPatern()
     {
-        if (ennemiList.Count < ennemiCap)
+        if ((int)timeOfRun % waveIntervalTime == 0 && waveNumber > waveNumberMemory)
         {
-            switch (Random.Range(1,4))
+            for (int i = 0; i < wavesData["numberOfElite1"][waveNumber]; i++)
             {
-                case 1:
-                    SpawnEnnemi(ennemiPrefab,new Vector3(Random.Range(-10,10)+player.transform.position.x,6+player.transform.position.y,0));
-                    break;
-                case 2:
-                    SpawnEnnemi(ennemiPrefab,new Vector3(Random.Range(-10,10)+player.transform.position.x,-6+player.transform.position.y,0));
-                    break;
-                case 3:
-                    SpawnEnnemi(ennemiPrefab,new Vector3(-10+player.transform.position.x, Random.Range(-6,6)+player.transform.position.y,0));
-                    break;
-                case 4:
-                    SpawnEnnemi(ennemiPrefab,new Vector3(10+player.transform.position.x, Random.Range(-6,6)+player.transform.position.y,0));
-                    break;
+                EnnemiSpawnPlacement(eliteCrawlerPrefab);
             }
+            for (int i = 0; i < wavesData["numberOfElite2"][waveNumber]; i++)
+            {
+                EnnemiSpawnPlacement(eliteSpitterPrefab);
+            }
+            for (int i = 0; i < wavesData["numberOfElite3"][waveNumber]; i++)
+            {
+                EnnemiSpawnPlacement(eliteChargerPrefab);
+            }
+            
+            if (waveNumber == lastWaveNumber)
+            {
+                EnnemiSpawnPlacement(Boss1Prefab);
+            }
+
+            waveNumberMemory = waveNumber;
+        }
+        
+        if ((int)timeOfRun % wavesData["interval"][waveNumber] == 0 || (int)timeOfRun % waveIntervalTime == 0)
+        {
+            if (ennemiList.Count < wavesData["ennemiNumber"][waveNumber])
+            {
+                for (int i = 0; i < wavesData["ennemiNumber"][waveNumber] - ennemiList.Count; i++)
+                {
+                    GameObject ennemiToSpawn = null;
+                    switch (Random.Range(1,wavesData["numberOfEnnemiTypes"][waveNumber]+1))
+                    {
+                        case 1:
+                            ennemiToSpawn = crawlerPrefab;
+                            break;
+                        case 2:
+                            ennemiToSpawn = spitterPrefab;
+                            break;
+                        case 3:
+                            ennemiToSpawn = chargerPrefab;
+                            break;
+                    }
+                    
+                    EnnemiSpawnPlacement(ennemiToSpawn);
+                }
+            }
+            else
+            {
+                for (int i = 1; i < wavesData["numberOfEnnemiTypes"][waveNumber]; i++)
+                {
+                    GameObject ennemiToSpawn = null;
+                    switch (i)
+                    {
+                        case 1:
+                            ennemiToSpawn = crawlerPrefab;
+                            break;
+                        case 2:
+                            ennemiToSpawn = spitterPrefab;
+                            break;
+                        case 3:
+                            ennemiToSpawn = chargerPrefab;
+                            break;
+                    }
+
+                    EnnemiSpawnPlacement(ennemiToSpawn);
+                }
+            }
+        }
+    }
+
+    public void EnnemiSpawnPlacement(GameObject ennemiToSpawn)
+    {
+        switch (Random.Range(1,5))
+        {
+            case 1: 
+                SpawnEnnemi(ennemiToSpawn, new Vector3(Random.Range(-spawningRadius.x, spawningRadius.x) + player.transform.position.x, spawningRadius.y + player.transform.position.y, 0));
+                break;
+            case 2:
+                SpawnEnnemi(ennemiToSpawn, new Vector3(Random.Range(-spawningRadius.x, spawningRadius.x) + player.transform.position.x, -spawningRadius.y + player.transform.position.y, 0));
+                break;
+            case 3:
+                SpawnEnnemi(ennemiToSpawn, new Vector3(-spawningRadius.x + player.transform.position.x, Random.Range(-spawningRadius.y, spawningRadius.y) + player.transform.position.y, 0));
+                break;
+            case 4:
+                SpawnEnnemi(ennemiToSpawn, new Vector3(spawningRadius.x + player.transform.position.x, Random.Range(-spawningRadius.y, spawningRadius.y) + player.transform.position.y, 0));
+                break;
         }
     }
 

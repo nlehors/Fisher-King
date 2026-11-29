@@ -799,6 +799,13 @@ MonoBehaviour:
   ennemiList: []
   ennemiPrefab: {fileID: 7897076867823202234, guid: 767dafb47a4c2944db484d78375017e6, type: 3}
   BossEnnemiPrefab: {fileID: 7897076867823202234, guid: 55bba47df3ba6104794550c529c41af7, type: 3}
+  crawlerPrefab: {fileID: 7897076867823202234, guid: f1f592e31dc6137438b446cab370c381, type: 3}
+  spitterPrefab: {fileID: 7897076867823202234, guid: 01df32ccebce62b48b6c55fec37767d9, type: 3}
+  chargerPrefab: {fileID: 7897076867823202234, guid: a27e009a294f01a4c96f9fe210a17901, type: 3}
+  eliteCrawlerPrefab: {fileID: 7897076867823202234, guid: 2747b28261aedac4085f4f381d88423a, type: 3}
+  eliteSpitterPrefab: {fileID: 7897076867823202234, guid: 71282ae6263491f48811998457057572, type: 3}
+  eliteChargerPrefab: {fileID: 7897076867823202234, guid: 8882a8e15cd5bd941a74195c852782da, type: 3}
+  Boss1Prefab: {fileID: 7897076867823202234, guid: 55bba47df3ba6104794550c529c41af7, type: 3}
   gameTime: 0
   ennemiKilled: 0
   numberOfGame: 0
@@ -808,10 +815,15 @@ MonoBehaviour:
   moneyDisplay: {fileID: 701837400}
   ennemiCap: 5
   numberOfEnnemiKilled: 0
-  numberOfEnnemiToKill: 20
   isBossKilled: 0
   uiWin: {fileID: 648474339}
   timeOfRunDisplay: {fileID: 556929402}
+  waveIntervalTime: 60
+  waveNumber: 0
+  waveNumberMemory: 0
+  spawningRadius: {x: 20, y: 20}
+  lastWaveNumber: 10
+  ennemiDespawnRadius: 40
 --- !u!1 &389180921
 GameObject:
   m_ObjectHideFlags: 0
@@ -1307,7 +1319,7 @@ MonoBehaviour:
   - armor
   - effect duration
   - luck
-  invincibilityTime: 0.1
+  invincibilityTime: 1
   regenTime: 1
   regenTimeRemaining: 0
   playerMoney: 10
@@ -1929,16 +1941,16 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 556929400}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2142295485}
+  m_Father: {fileID: 1308060746}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 256}
+  m_AnchoredPosition: {x: -0.00024414062, y: 0.5}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &556929402
@@ -5098,7 +5110,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 6
+  orthographic size: 10
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -5247,6 +5259,82 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1281639872}
+  m_CullTransparentMesh: 1
+--- !u!1 &1308060745
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1308060746}
+  - component: {fileID: 1308060748}
+  - component: {fileID: 1308060747}
+  m_Layer: 5
+  m_Name: timer panel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1308060746
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1308060745}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 556929401}
+  m_Father: {fileID: 2142295485}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 1}
+  m_AnchorMax: {x: 0.5, y: 1}
+  m_AnchoredPosition: {x: 0.00024414062, y: -49.5}
+  m_SizeDelta: {x: 201, y: 51}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1308060747
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1308060745}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.5849056, g: 0.5849056, b: 0.5849056, a: 0.392}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1308060748
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1308060745}
   m_CullTransparentMesh: 1
 --- !u!1 &1330935493
 GameObject:
@@ -8071,7 +8159,7 @@ RectTransform:
   - {fileID: 73430491}
   - {fileID: 294380572}
   - {fileID: 648474340}
-  - {fileID: 556929401}
+  - {fileID: 1308060746}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}

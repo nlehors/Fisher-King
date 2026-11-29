@@ -185,7 +185,10 @@ public class Player : MonoBehaviour
 
         mouvement = Vector2.Normalize(mouvement) * playerStatsDictionary["playerSpeed"] * Time.deltaTime;
 
-        boatSprite.transform.rotation = Quaternion.Euler(0, 0, Vector2.Angle(new Vector2(0, 1), mouvement) * rotationFix);
+        if (moveLeft.IsPressed() || moveRight.IsPressed() || moveUp.IsPressed() || moveDown.IsPressed())
+        {
+            boatSprite.transform.rotation = Quaternion.Euler(0, 0, Vector2.Angle(new Vector2(0, 1), mouvement) * rotationFix);
+        }
         
         transform.position += new Vector3(mouvement.x,mouvement.y, 0);
     }
@@ -197,8 +200,6 @@ public class Player : MonoBehaviour
             playerHealth -= damageForce;
             invincibilityTimeRemaining = invincibilityTime;
 
-            //boatSprite.GetComponent<Animation>().Stop();
-            //boatSprite.GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, 1);
             boatSprite.GetComponent<Animation>().Play("player damage");
         }
     }
@@ -212,8 +213,6 @@ public class Player : MonoBehaviour
             
             regenTimeRemaining = regenTime;
             
-            //boatSprite.GetComponent<Animation>().Stop();
-            //boatSprite.GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, 1);
             boatSprite.GetComponent<Animation>().Play("player regen");
         }
     }
