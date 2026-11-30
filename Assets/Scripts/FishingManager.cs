@@ -4,43 +4,48 @@ using UnityEngine.UI;
 using TMPro;
 using Unity.VisualScripting;
 
+using System;
+using UnityEngine;
+
+using System.Collections.Generic;
+using TMPro;
+using Unity.Mathematics;
+using Random = UnityEngine.Random;
+
 public class FishingManager : MonoBehaviour
 {
     public GameObject fishingUI;
-    //public bool isnoyFishing;
     public FishingController fishingController;
     
     [SerializeField] private List<FishData> fishDataList;
-    //public GameObject fishingReward;
-    //public SpriteRenderer fishingRewardSprite;
-    //public TMP_Text fishingRewardText;
 
     public Player player;
 
     public GameObject gotAfishUi;
 
     public TMP_Text upgradeText;
-    int randomUpgrade;
 
     public float fishingZoneCooldown;
-
-    //public GameObject fishingZoneGreenPrefab;
-    //public GameObject fishingZoneRedPrefab;
-    //public GameObject fishingZoneBluePrefab;
-    //public GameObject fishingZoneYellowPrefab;
-    
-    //public List<GameObject> fishingZoneList = new List<GameObject>();
     
     GameObject activeFishingZone;
+    
+    public BullshitFishCollection fishEncyclopedy;
+    
+    public List<int> gottenFishList = new List<int>();
+
+    public int commonChances;
+    public int rareChances;
+    public int epicChances;
+    public int legendaryChances;
+
+    public List<int> GoldLootList = new List<int>();
+    
+    public List<Texture> fishImageList = new List<Texture>();
+    public GameObject fishImage;
     
     private void Start()
     {
         gotAfishUi.SetActive(false);
-
-        //for (int i = 0; i < transform.childCount; i++)
-        //{
-        //    fishingZoneList.Add(transform.GetChild(i).gameObject);
-        //}
     }
 
     void Update()
@@ -56,7 +61,7 @@ public class FishingManager : MonoBehaviour
         }
     }
 
-    public void GotAFishInterfaceActivate()
+    public void GotAFishInterfaceActivate(int fishIndex)
     {
         Time.timeScale = 0;
         gotAfishUi.SetActive(true);
@@ -68,11 +73,44 @@ public class FishingManager : MonoBehaviour
         gotAfishUi.SetActive(false);
     }
 
-    public void NewFish()
+    public void FishingSucess(FishingZone fishingZone)
     {
-        randomUpgrade = Random.Range(0, 12);//faudrat remplacer par la collection de fish quand on l'aura
+        int fishRarity = Random.Range(1, commonChances + rareChances + epicChances + legendaryChances + 1);
+
+        if (fishRarity < commonChances)
+        {
+            fishRarity = 0;
+            
+        }
+        else if (fishRarity < commonChances + rareChances)
+        {
+            fishRarity = 1;
+        }
+        else if (fishRarity < commonChances + rareChances + epicChances)
+        {
+            fishRarity = 2;
+        }
+        else if (fishRarity < commonChances + rareChances + epicChances + legendaryChances)
+        {
+            fishRarity = 3;
+        }
+        else
+        {
+            Debug.Log("bizarre : " + fishRarity);
+        }
         
-        upgradeText.text = player.uprgradeButtonTextList[randomUpgrade];
-        player.playerStatsDictionary[player.upgradeNames[randomUpgrade]]++;
+        player.playerMoney += GoldLootList[fishRarity];
+
+        int fishIndex = (12 * fishRarity) + (3 * fishingZone.fishingZoneColorType);
+        
+        gottenFishList.Add(fishIndex);
+        
+        upgradeText.text = player.uprgradeButtonTextList[fishEncyclopedy.FishDictionary["fishStatBuffed"][fishIndex]];
+        player.playerStatsDictionary[player.upgradeNames[fishEncyclopedy.FishDictionary["fishStatBuffed"][fishIndex]]]++;
+        fishImage.GetComponent<RawImage>().texture = fishImageList[fishIndex];
+        
+        GotAFishInterfaceActivate(fishIndex);
+        
+        fishingZone.deactivationTimer = fishingZoneCooldown;
     }
 }

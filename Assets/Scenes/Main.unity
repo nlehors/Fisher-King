@@ -761,6 +761,7 @@ GameObject:
   m_Component:
   - component: {fileID: 346315451}
   - component: {fileID: 346315452}
+  - component: {fileID: 346315453}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -806,24 +807,35 @@ MonoBehaviour:
   eliteSpitterPrefab: {fileID: 7897076867823202234, guid: 71282ae6263491f48811998457057572, type: 3}
   eliteChargerPrefab: {fileID: 7897076867823202234, guid: 8882a8e15cd5bd941a74195c852782da, type: 3}
   Boss1Prefab: {fileID: 7897076867823202234, guid: 55bba47df3ba6104794550c529c41af7, type: 3}
-  gameTime: 0
-  ennemiKilled: 0
-  numberOfGame: 0
-  numberOfwin: 0
-  volume: 0
-  fishCollection: 
-  moneyDisplay: {fileID: 701837400}
-  ennemiCap: 5
   numberOfEnnemiKilled: 0
   isBossKilled: 0
-  uiWin: {fileID: 648474339}
-  timeOfRunDisplay: {fileID: 556929402}
   waveIntervalTime: 60
   waveNumber: 0
-  waveNumberMemory: 0
   spawningRadius: {x: 20, y: 20}
   lastWaveNumber: 10
   ennemiDespawnRadius: 40
+  saveGameTime: 0
+  saveEnnemiKilled: 0
+  sveNumberOfGame: 0
+  saveNumberOfwin: 0
+  saveVolume: 0
+  saveFishCollection: 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000y
+  moneyDisplay: {fileID: 701837400}
+  uiWin: {fileID: 648474339}
+  timeOfRunDisplay: {fileID: 556929402}
+  fishingManager: {fileID: 1013662421}
+--- !u!114 &346315453
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 346315450}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50ce86b29aedec848b3667ffa3a2e5b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BullshitFishCollection
 --- !u!1 &389180921
 GameObject:
   m_ObjectHideFlags: 0
@@ -1031,6 +1043,18 @@ MonoBehaviour:
       - m_Target: {fileID: 1400779580}
         m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
         m_MethodName: ReturnToMenu
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1400779580}
+        m_TargetAssemblyTypeName: MenuManager, Assembly-CSharp
+        m_MethodName: Save
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2093,7 +2117,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 100}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!4 &568825769 stripped
 Transform:
@@ -2607,68 +2631,6 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
---- !u!1001 &650172794
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1013662422}
-    m_Modifications:
-    - target: {fileID: 5195490201692823533, guid: fdd372b7bd01d6f4e8abea9a25663dfa, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 7.47
-      objectReference: {fileID: 0}
-    - target: {fileID: 5195490201692823533, guid: fdd372b7bd01d6f4e8abea9a25663dfa, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 4.65
-      objectReference: {fileID: 0}
-    - target: {fileID: 5195490201692823533, guid: fdd372b7bd01d6f4e8abea9a25663dfa, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5195490201692823533, guid: fdd372b7bd01d6f4e8abea9a25663dfa, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5195490201692823533, guid: fdd372b7bd01d6f4e8abea9a25663dfa, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5195490201692823533, guid: fdd372b7bd01d6f4e8abea9a25663dfa, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5195490201692823533, guid: fdd372b7bd01d6f4e8abea9a25663dfa, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5195490201692823533, guid: fdd372b7bd01d6f4e8abea9a25663dfa, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5195490201692823533, guid: fdd372b7bd01d6f4e8abea9a25663dfa, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5195490201692823533, guid: fdd372b7bd01d6f4e8abea9a25663dfa, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7235729409553201412, guid: fdd372b7bd01d6f4e8abea9a25663dfa, type: 3}
-      propertyPath: m_Name
-      value: Fishing Zone (1)
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: fdd372b7bd01d6f4e8abea9a25663dfa, type: 3}
---- !u!4 &650172795 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 5195490201692823533, guid: fdd372b7bd01d6f4e8abea9a25663dfa, type: 3}
-  m_PrefabInstance: {fileID: 650172794}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &666912813
 GameObject:
   m_ObjectHideFlags: 0
@@ -4444,6 +4406,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1013662422}
   - component: {fileID: 1013662421}
+  - component: {fileID: 1013662423}
   m_Layer: 0
   m_Name: FishingManager
   m_TagString: Untagged
@@ -4470,6 +4433,63 @@ MonoBehaviour:
   gotAfishUi: {fileID: 294380571}
   upgradeText: {fileID: 1484098177}
   fishingZoneCooldown: 10
+  fishEncyclopedy: {fileID: 1013662423}
+  gottenFishList: 
+  commonChances: 20
+  rareChances: 20
+  epicChances: 20
+  legendaryChances: 20
+  GoldLootList: 010000000a0000001900000032000000i
+  fishImageList:
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  fishImage: {fileID: 699737974}
 --- !u!4 &1013662422
 Transform:
   m_ObjectHideFlags: 0
@@ -4485,12 +4505,22 @@ Transform:
   m_Children:
   - {fileID: 1577500380}
   - {fileID: 1566132417}
-  - {fileID: 1548097915}
-  - {fileID: 650172795}
   - {fileID: 135918546}
   - {fileID: 183789148}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1013662423
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1013662420}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50ce86b29aedec848b3667ffa3a2e5b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BullshitFishCollection
 --- !u!1 &1014877409
 GameObject:
   m_ObjectHideFlags: 0
@@ -5110,7 +5140,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 10
+  orthographic size: 8
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -5791,6 +5821,7 @@ MonoBehaviour:
   gameSceneName: Main
   CollectionSceneName: 
   MainMenuSceneName: MainMenu
+  gameManager: {fileID: 346315452}
 --- !u!4 &1400779581
 Transform:
   m_ObjectHideFlags: 0
@@ -6313,68 +6344,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1543162365}
   m_CullTransparentMesh: 1
---- !u!1001 &1548097914
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1013662422}
-    m_Modifications:
-    - target: {fileID: 5195490201692823533, guid: fdd372b7bd01d6f4e8abea9a25663dfa, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -7.42
-      objectReference: {fileID: 0}
-    - target: {fileID: 5195490201692823533, guid: fdd372b7bd01d6f4e8abea9a25663dfa, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 3.74
-      objectReference: {fileID: 0}
-    - target: {fileID: 5195490201692823533, guid: fdd372b7bd01d6f4e8abea9a25663dfa, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5195490201692823533, guid: fdd372b7bd01d6f4e8abea9a25663dfa, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5195490201692823533, guid: fdd372b7bd01d6f4e8abea9a25663dfa, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5195490201692823533, guid: fdd372b7bd01d6f4e8abea9a25663dfa, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5195490201692823533, guid: fdd372b7bd01d6f4e8abea9a25663dfa, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5195490201692823533, guid: fdd372b7bd01d6f4e8abea9a25663dfa, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5195490201692823533, guid: fdd372b7bd01d6f4e8abea9a25663dfa, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5195490201692823533, guid: fdd372b7bd01d6f4e8abea9a25663dfa, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7235729409553201412, guid: fdd372b7bd01d6f4e8abea9a25663dfa, type: 3}
-      propertyPath: m_Name
-      value: Fishing Zone
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: fdd372b7bd01d6f4e8abea9a25663dfa, type: 3}
---- !u!4 &1548097915 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 5195490201692823533, guid: fdd372b7bd01d6f4e8abea9a25663dfa, type: 3}
-  m_PrefabInstance: {fileID: 1548097914}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1566132416
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 8972256612030459340}
   - component: {fileID: 6724364865597651699}
-  - component: {fileID: 3494513441916520051}
   m_Layer: 0
   m_Name: Circle
   m_TagString: Untagged
@@ -93,19 +92,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &3494513441916520051
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 561683226671163711}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8934a5902fb08d349bebb8406afd336d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FishingZone
-  deactivationTimer: 0
 --- !u!1 &7235729409553201412
 GameObject:
   m_ObjectHideFlags: 0
@@ -249,4 +235,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8934a5902fb08d349bebb8406afd336d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FishingZone
+  fishingZoneColorType: 2
   deactivationTimer: 0

@@ -10,6 +10,8 @@ public class GameManager : MonoBehaviour
 {
     public Player player;
 
+    //ennemi management
+    [Header("ennemi management")]
     public List<GameObject> ennemiList = new List<GameObject>();
     public GameObject ennemiPrefab;
     public GameObject BossEnnemiPrefab;
@@ -24,42 +26,22 @@ public class GameManager : MonoBehaviour
     
     public GameObject Boss1Prefab;
     
-    [Header("save data")] //save data
-    public float gameTime;
-    public int ennemiKilled;
-    public int numberOfGame;
-    public int numberOfwin;
-    
-    public float volume;
-
-    public bool[] fishCollection;
-    [Space(20f)] //end of save data
-
-    public TMP_Text moneyDisplay;
-
-    public int ennemiCap = 10;
-
     public int numberOfEnnemiKilled;
-    //public int numberOfEnnemiToKill;
+    
     public bool isBossKilled;
     bool isBossAlive;
     
-    [SerializeField] GameObject uiWin;
-
-    public TMP_Text timeOfRunDisplay;
-    float timeOfRun;
-
     public float waveIntervalTime;
-
+    
     public int waveNumber;
     int waveNumberMemory = -1;
-
+    
     public Vector2 spawningRadius;
 
     public int lastWaveNumber;
     
     public float ennemiDespawnRadius;
-
+    
     public Dictionary<string, List<int>> wavesData = new Dictionary<string, List<int>>
     {
         {"ennemiNumber",       new List<int>{3 ,10,15,25,35,50,60,70,80,90,50}},
@@ -70,9 +52,38 @@ public class GameManager : MonoBehaviour
         {"numberOfElite3",     new List<int>{0 ,0 ,0 ,0 ,0 ,0 ,0 ,0 ,0 ,1 ,1}},
     };
     
+    //save data
+    [Header("save data")]
+    public float saveGameTime;
+    public int saveEnnemiKilled;
+    public int sveNumberOfGame;
+    public int saveNumberOfwin;
+    
+    public float saveVolume;
+
+    public bool[] saveFishCollection = new bool[48];
+
+    public bool killSave;
+    
+    [Space(20f)]
+    public TMP_Text moneyDisplay;
+    
+    [SerializeField] GameObject uiWin;
+    
+    public TMP_Text timeOfRunDisplay;
+    
+    float timeOfRun;
+
+    public FishingManager fishingManager;
+    
+    
+    
+    //fonctions
     void Start()
     {
         uiWin.SetActive(false);
+
+        ChargeTheGame();
     }
     
     void Update()
@@ -93,6 +104,11 @@ public class GameManager : MonoBehaviour
         if (waveNumber < lastWaveNumber)
         {
             waveNumber = (int)timeOfRun / (int)waveIntervalTime;
+        }
+
+        if (killSave)
+        {
+            EraseSave();
         }
     }
     
@@ -196,25 +212,38 @@ public class GameManager : MonoBehaviour
     public void NukeMe(GameObject ennemi)
     {
         ennemiList.Remove(ennemi);
-        ennemiKilled++;
+        numberOfEnnemiKilled++;
     }
 
     public void ChargeTheGame()
     {
         SaveData data = SaveSystem.LoadPlayer();
         
-        gameTime = data.gameTime;
-        ennemiKilled = data.ennemiKilled;
-        numberOfGame = data.numberOfGame;
-        numberOfwin = data.numberOfwin;
+        saveGameTime = data.gameTime;
+        saveEnnemiKilled = data.ennemiKilled;
+        sveNumberOfGame = data.numberOfGame;
+        saveNumberOfwin = data.numberOfwin;
         
-        volume = data.volume;
+        saveVolume = data.volume;
         
-        fishCollection = data.fishCollection;
+        saveFishCollection = data.fishCollection;
     }
     
     public void SaveTheGame()
     {
+        saveGameTime += timeOfRun;
+        saveEnnemiKilled += numberOfEnnemiKilled;
+        sveNumberOfGame++;
+        if (isBossKilled)
+        {
+            saveNumberOfwin++;
+        }
+
+        foreach (int fishedFish in fishingManager.gottenFishList)
+        {
+            saveFishCollection[fishedFish] = true;
+        }
+        
         SaveSystem.SaveData(this);
     }
 

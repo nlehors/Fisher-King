@@ -31,7 +31,6 @@ public class FishingController : MonoBehaviour
         Restart();
     }
     
-    
    public void QTE (FishingZone fishingZone)
     {
         
@@ -54,11 +53,7 @@ public class FishingController : MonoBehaviour
             {
                 if (successCount>=1)
                 {
-                    player.playerMoney++;
-                    
-                    fishingManager.GotAFishInterfaceActivate();
-                    fishingManager.NewFish();
-                    fishingZone.deactivationTimer = fishingManager.fishingZoneCooldown;
+                    fishingManager.FishingSucess(fishingZone);
                 }
                 
                 fishingUI.SetActive(false);
@@ -67,6 +62,7 @@ public class FishingController : MonoBehaviour
             }
         }
     }
+   
     void CheckSuccess()
     {
         if (RectTransformUtility.RectangleContainsScreenPoint(safeZones[successCount], pointerTransform.position, null)) 
@@ -81,6 +77,7 @@ public class FishingController : MonoBehaviour
 
         }
     }
+    
     public void Restart()
     {
         if (!player.isOnFishingZone)
@@ -94,8 +91,7 @@ public class FishingController : MonoBehaviour
             }
             safeZones[0].gameObject.SetActive(true);
         }
-    }
-    
+    }    
 }
 
 //[Intro]

@@ -7,6 +7,8 @@ public class MenuManager : MonoBehaviour
     public string gameSceneName = "Main";
     public string CollectionSceneName;
     public string MainMenuSceneName = "MainMenu";
+
+    public GameManager gameManager;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -33,6 +35,11 @@ public class MenuManager : MonoBehaviour
     public void ReturnToMenu()
     {
         SceneManager.LoadScene(MainMenuSceneName);
+    }
+
+    public void Save()
+    {
+        gameManager.SaveTheGame();
     }
     
     public void Quit()
