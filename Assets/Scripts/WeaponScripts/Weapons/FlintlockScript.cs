@@ -4,7 +4,7 @@ public class FlintlockScript : WeaponShooterParent
 {
     public bool isSecondGun = false;
     public bool canSplitBullet = false;
-    private GameObject secondNearestEnnemy;
+    
 
     private bool hasShot = false;
     
@@ -70,23 +70,5 @@ public class FlintlockScript : WeaponShooterParent
         }
         
     }
-
-
-    private void GetSecondNearestEnnemy()
-    {
-        GetNearestEnnemy();
-        float secondDistanceMinPlayer = detectionDistance;
-        foreach (GameObject ennemi in gameManager.ennemiList)
-        { 
-            if (Vector3.Distance(ennemi.transform.position,playerScript.transform.position) < secondDistanceMinPlayer && ennemi != nearestEnnemy)
-            {
-                secondDistanceMinPlayer = Vector3.Distance(ennemi.transform.position, playerScript.transform.position);
-              
-                secondNearestEnnemy = ennemi;
-            }
-        }
-    }
-   
-   
    
 }

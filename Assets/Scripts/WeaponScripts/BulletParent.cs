@@ -63,5 +63,13 @@ public class BulletParent : MonoBehaviour
     {
         target.position += new Vector3(dirVector.x,dirVector.y,0) * Time.deltaTime;
     }
+
+    public void ChangeDirectionToRandom(Transform target, float range)
+    {
+        Vector3 tempPos = new Vector3(Random.Range(-range, range), Random.Range(-range, range),0);
+        target.position += Vector3.ClampMagnitude(tempPos, range);
+
+
+    }
     
 }

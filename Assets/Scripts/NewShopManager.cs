@@ -39,7 +39,7 @@ public class NewShopManager : MonoBehaviour
         //
         //{ "turret", 0 },
         //{ "torpedo", 0 },
-        //{ "seaMine", 0 },
+        { "seaMine", 0 },
         //{ "propeller", 0 }
     };//si vous changez les noms de ça le jeu explose
     
@@ -56,7 +56,7 @@ public class NewShopManager : MonoBehaviour
         //
         //{ "turret", 9 },
         //{ "torpedo", 10 },
-        //{ "seaMine", 11 },
+        { "seaMine", 11 },
         //{ "propeller", 12 }
     };//si vous changez les noms de ça le jeu explose
     
@@ -74,7 +74,7 @@ public class NewShopManager : MonoBehaviour
         //
         //"turret",
         //"torpedo",
-        //"seaMine",
+        "seaMine",
         //"propeller"
     };
     
@@ -92,7 +92,7 @@ public class NewShopManager : MonoBehaviour
         //
         //"Turret",
         //"Torpedo",
-        //"SeaMine",
+        "SeaMine",
         //"Propeller"
     };
     
