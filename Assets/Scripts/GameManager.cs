@@ -13,18 +13,16 @@ public class GameManager : MonoBehaviour
     //ennemi management
     [Header("ennemi management")]
     public List<GameObject> ennemiList = new List<GameObject>();
-    public GameObject ennemiPrefab;
-    public GameObject BossEnnemiPrefab;
     
-    public GameObject crawlerPrefab;
-    public GameObject spitterPrefab;
-    public GameObject chargerPrefab;
+    public Ennemi crawlerPrefab;
+    public Ennemi spitterPrefab;
+    public Ennemi chargerPrefab;
     
-    public GameObject eliteCrawlerPrefab;
-    public GameObject eliteSpitterPrefab;
-    public GameObject eliteChargerPrefab;
+    public Ennemi eliteCrawlerPrefab;
+    public Ennemi eliteSpitterPrefab;
+    public Ennemi eliteChargerPrefab;
     
-    public GameObject Boss1Prefab;
+    public Ennemi Boss1Prefab;
     
     public int numberOfEnnemiKilled;
     
@@ -36,7 +34,7 @@ public class GameManager : MonoBehaviour
     public int waveNumber;
     int waveNumberMemory = -1;
     
-    public Vector2 spawningRadius;
+    public Vector2 ennemiSpawningRadius;
 
     public int lastWaveNumber;
     
@@ -75,8 +73,8 @@ public class GameManager : MonoBehaviour
     float timeOfRun;
 
     public FishingManager fishingManager;
-    
-    
+
+    public Camera mainCamera;
     
     //fonctions
     void Start()
@@ -84,6 +82,8 @@ public class GameManager : MonoBehaviour
         uiWin.SetActive(false);
 
         ChargeTheGame();
+
+        ennemiSpawningRadius = new Vector2((float)Screen.width / (float)Screen.height * mainCamera.orthographicSize, mainCamera.orthographicSize);
     }
     
     void Update()
@@ -112,9 +112,9 @@ public class GameManager : MonoBehaviour
         }
     }
     
-    void SpawnEnnemi(GameObject ennemiPrefab, Vector3 spawnPosition)
+    void SpawnEnnemi(Ennemi ennemiPrefab, Vector3 spawnPosition)
     {
-        ennemiList.Add(Instantiate(ennemiPrefab, spawnPosition, Quaternion.identity));
+        ennemiList.Add(Instantiate(ennemiPrefab.gameObject, spawnPosition, Quaternion.identity));
         ennemiList[ennemiList.Count-1].transform.SetParent(transform);
     }
 
@@ -149,7 +149,7 @@ public class GameManager : MonoBehaviour
             {
                 for (int i = 0; i < wavesData["ennemiNumber"][waveNumber] - ennemiList.Count; i++)
                 {
-                    GameObject ennemiToSpawn = null;
+                    Ennemi ennemiToSpawn = null;
                     switch (Random.Range(1,wavesData["numberOfEnnemiTypes"][waveNumber]+1))
                     {
                         case 1:
@@ -170,7 +170,7 @@ public class GameManager : MonoBehaviour
             {
                 for (int i = 1; i < wavesData["numberOfEnnemiTypes"][waveNumber]; i++)
                 {
-                    GameObject ennemiToSpawn = null;
+                    Ennemi ennemiToSpawn = null;
                     switch (i)
                     {
                         case 1:
@@ -190,21 +190,21 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    public void EnnemiSpawnPlacement(GameObject ennemiToSpawn)
+    public void EnnemiSpawnPlacement(Ennemi ennemiToSpawn)
     {
         switch (Random.Range(1,5))
         {
-            case 1: 
-                SpawnEnnemi(ennemiToSpawn, new Vector3(Random.Range(-spawningRadius.x, spawningRadius.x) + player.transform.position.x, spawningRadius.y + player.transform.position.y, 0));
+            case 1: //up
+                SpawnEnnemi(ennemiToSpawn, new Vector3(Random.Range(-ennemiSpawningRadius.x, ennemiSpawningRadius.x) + player.transform.position.x, ennemiSpawningRadius.y + ennemiToSpawn.ennemiSize.y + player.transform.position.y, 0));
                 break;
-            case 2:
-                SpawnEnnemi(ennemiToSpawn, new Vector3(Random.Range(-spawningRadius.x, spawningRadius.x) + player.transform.position.x, -spawningRadius.y + player.transform.position.y, 0));
+            case 2: //down
+                SpawnEnnemi(ennemiToSpawn, new Vector3(Random.Range(-ennemiSpawningRadius.x, ennemiSpawningRadius.x) + player.transform.position.x, -ennemiSpawningRadius.y - ennemiToSpawn.ennemiSize.y + player.transform.position.y, 0));
                 break;
-            case 3:
-                SpawnEnnemi(ennemiToSpawn, new Vector3(-spawningRadius.x + player.transform.position.x, Random.Range(-spawningRadius.y, spawningRadius.y) + player.transform.position.y, 0));
+            case 3: //left
+                SpawnEnnemi(ennemiToSpawn, new Vector3(-ennemiSpawningRadius.x - ennemiToSpawn.ennemiSize.x + player.transform.position.x, Random.Range(-ennemiSpawningRadius.y, ennemiSpawningRadius.y) + player.transform.position.y, 0));
                 break;
-            case 4:
-                SpawnEnnemi(ennemiToSpawn, new Vector3(spawningRadius.x + player.transform.position.x, Random.Range(-spawningRadius.y, spawningRadius.y) + player.transform.position.y, 0));
+            case 4: //right
+                SpawnEnnemi(ennemiToSpawn, new Vector3(ennemiSpawningRadius.x + ennemiToSpawn.ennemiSize.x + player.transform.position.x, Random.Range(-ennemiSpawningRadius.y, ennemiSpawningRadius.y) + player.transform.position.y, 0));
                 break;
         }
     }

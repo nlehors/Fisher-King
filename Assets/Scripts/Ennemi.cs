@@ -14,6 +14,8 @@ public class Ennemi : MonoBehaviour
 
     public bool doItTurn;
     public bool lookRight;
+
+    public Vector2 ennemiSize;
     
     void Start()
     {

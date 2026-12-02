@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using System.Collections.Generic;
 
@@ -12,7 +13,7 @@ public class BullshitFishCollection : MonoBehaviour
             24,25,26,27,28,29,30,31,32,33,34,35,
             36,37,38,39,40,41,42,43,44,45,46,47
         }},
-        
+            
         //green 0, red 1, blue 2, yellow 3
         {"fishSource",new List<int>
         {
@@ -50,6 +51,13 @@ public class BullshitFishCollection : MonoBehaviour
             2,2,2,2,2,2,2,2,2,2,2,2,
             3,3,3,3,3,3,3,3,3,3,3,3
         }},
-        
+    };
+
+    public List<string> fishNameList = new List<string>
+    {
+        "Cat Fish", "Flounder", "Tuna", "Pufferfish", "Lionfish", "piranha", "Flying Fish", "Swordfish", "Tiger Shark", "Grouper", "anglerfish", "Sunfish",
+        "Cat Fish RARE", "Flounder RARE", "Tuna RARE", "Pufferfish RARE", "Lionfish RARE", "piranha RARE", "Flying Fish RARE", "Swordfish RARE", "Tiger Shark RARE", "Grouper RARE", "anglerfish RARE", "Sunfish RARE",
+        "Cat Fish EPIC", "Flounder EPIC", "Tuna EPIC", "Pufferfish EPIC", "Lionfish EPIC", "piranha EPIC", "Flying Fish EPIC", "Swordfish EPIC", "Tiger Shark EPIC", "Grouper EPIC", "anglerfish EPIC", "Sunfish EPIC",
+        "Cat Fish LEGENDARY", "Flounder LEGENDARY", "Tuna LEGENDARY", "Pufferfish LEGENDARY", "Lionfish LEGENDARY", "piranha LEGENDARY", "Flying Fish LEGENDARY", "Swordfish LEGENDARY", "Tiger Shark LEGENDARY", "Grouper LEGENDARY", "anglerfish LEGENDARY", "Sunfish LEGENDARY",
     };
 }

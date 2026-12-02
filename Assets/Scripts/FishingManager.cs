@@ -24,6 +24,7 @@ public class FishingManager : MonoBehaviour
     public GameObject gotAfishUi;
 
     public TMP_Text upgradeText;
+    public TMP_Text fishName;
 
     public float fishingZoneCooldown;
     
@@ -42,6 +43,8 @@ public class FishingManager : MonoBehaviour
     
     public List<Texture> fishImageList = new List<Texture>();
     public GameObject fishImage;
+
+    public int FishZoneNumberOfUse;
     
     private void Start()
     {
@@ -98,19 +101,20 @@ public class FishingManager : MonoBehaviour
         {
             Debug.Log("bizarre : " + fishRarity);
         }
-        
-        player.playerMoney += GoldLootList[fishRarity];
 
-        int fishIndex = (12 * fishRarity) + (3 * fishingZone.fishingZoneColorType);
+        player.playerMoney += GoldLootList[fishRarity];
+        
+        int fishIndex = (12 * fishRarity) + (3 * fishingZone.fishingZoneColorType) + Random.Range(0, 3);
         
         gottenFishList.Add(fishIndex);
         
         upgradeText.text = player.uprgradeButtonTextList[fishEncyclopedy.FishDictionary["fishStatBuffed"][fishIndex]];
+        fishName.text = fishEncyclopedy.fishNameList[fishIndex];
         player.playerStatsDictionary[player.upgradeNames[fishEncyclopedy.FishDictionary["fishStatBuffed"][fishIndex]]]++;
         fishImage.GetComponent<RawImage>().texture = fishImageList[fishIndex];
         
         GotAFishInterfaceActivate(fishIndex);
-        
-        fishingZone.deactivationTimer = fishingZoneCooldown;
+
+        fishingZone.numberOfUtilisationUsed++;
     }
 }
