@@ -41,7 +41,7 @@ public class FishingManager : MonoBehaviour
 
     public List<int> GoldLootList = new List<int>();
     
-    public List<Texture> fishImageList = new List<Texture>();
+    //public List<Texture> fishImageList = new List<Texture>();
     public GameObject fishImage;
 
     public int FishZoneNumberOfUse;
@@ -108,10 +108,10 @@ public class FishingManager : MonoBehaviour
         
         gottenFishList.Add(fishIndex);
         
-        upgradeText.text = player.uprgradeButtonTextList[fishEncyclopedy.FishDictionary["fishStatBuffed"][fishIndex]];
+        upgradeText.text = fishEncyclopedy.fishBuffNameList[fishEncyclopedy.FishDictionary["fishStatBuffed"][fishIndex]];
         fishName.text = fishEncyclopedy.fishNameList[fishIndex];
         player.playerStatsDictionary[player.upgradeNames[fishEncyclopedy.FishDictionary["fishStatBuffed"][fishIndex]]]++;
-        fishImage.GetComponent<RawImage>().texture = fishImageList[fishIndex];
+        fishImage.GetComponent<RawImage>().texture = fishEncyclopedy.fishImagesList[fishIndex];
         
         GotAFishInterfaceActivate(fishIndex);
 

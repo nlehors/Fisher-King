@@ -117,6 +117,8 @@ MonoBehaviour:
   doItTurn: 1
   lookRight: 0
   ennemiSize: {x: 2, y: 2}
+  dropMoney: 0
+  moneyLoot: 0
 --- !u!61 &3512589226251973923
 BoxCollider2D:
   m_ObjectHideFlags: 0

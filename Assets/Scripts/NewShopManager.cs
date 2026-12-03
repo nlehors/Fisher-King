@@ -17,7 +17,6 @@ public class NewShopManager : MonoBehaviour
     public bool shopActive;
     GameObject activeShop;
     
-    InputAction interaction = InputSystem.actions.FindAction("Interaction");
     InputAction callShop = InputSystem.actions.FindAction("CallShop");
     
     public List<GameObject> buttonList = new List<GameObject>();
@@ -247,7 +246,7 @@ public class NewShopManager : MonoBehaviour
             {
                 weaponsDictionary[weaponsNames[randomButtonList[buttonNumber]]]++;
                 
-                //player.playerMoney -= weaponsCostDictionary[weaponsNames[randomButtonList[buttonNumber]]];
+                player.playerMoney -= weaponsCostDictionary[weaponsNames[randomButtonList[buttonNumber]]];
 
                 costIndicatorsList[buttonNumber].text = "buyed";
 

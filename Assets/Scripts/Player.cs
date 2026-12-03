@@ -7,6 +7,8 @@ using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour
 {
+    public GameManager gameManager;
+    
     float playerHealth;
     public float baseDamage = 5;//à remplacer
     
@@ -43,22 +45,6 @@ public class Player : MonoBehaviour
         "playerLuck"
     };
     
-    public List<string> uprgradeButtonTextList = new List<string>
-    {
-        "max Health",
-        "player speed",
-        "damage modifier",
-        "attack speed modifier",
-        "crit chance",
-        "crit damage",
-        "attack area size",
-        "knockback",
-        "regeneration",
-        "armor",
-        "effect duration",
-        "luck"
-    };
-    
     public float invincibilityTime;
     float invincibilityTimeRemaining;
 
@@ -83,7 +69,6 @@ public class Player : MonoBehaviour
 
     public Collider2D zoneWhereIam;
 
-    public NewShopManager shopManager;
     public MenuManager MenuManager;
 
     public GameObject boatSprite;
@@ -104,6 +89,8 @@ public class Player : MonoBehaviour
 
         if (playerHealth <= 0)
         {
+            gameManager.SaveTheGame();
+            
             MenuManager.ReturnToMenu();
         }
 

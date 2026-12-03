@@ -14,15 +14,15 @@ public class SaveData
 
     public bool[] fishCollection = new bool[48];
 
-    public SaveData(GameManager gameManager)
+    public SaveData(SaveManager saveManager)
     {
-        gameTime = gameManager.saveGameTime;
-        ennemiKilled = gameManager.saveEnnemiKilled;
-        numberOfGame = gameManager.sveNumberOfGame;
-        numberOfwin = gameManager.saveNumberOfwin;
+        gameTime = saveManager.saveGameTime;
+        ennemiKilled = saveManager.saveEnnemiKilled;
+        numberOfGame = saveManager.saveNumberOfGame;
+        numberOfwin = saveManager.saveNumberOfwin;
         
-        volume = gameManager.saveVolume;
+        volume = saveManager.saveVolume;
         
-        fishCollection = gameManager.saveFishCollection;
+        fishCollection = saveManager.saveFishCollection;
     }
 }

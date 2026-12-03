@@ -1,0 +1,144 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3694802512362173067
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1764666222983393397}
+  - component: {fileID: 1104814368966260891}
+  m_Layer: 0
+  m_Name: BullShitFishCollection
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1764666222983393397
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3694802512362173067}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1104814368966260891
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3694802512362173067}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50ce86b29aedec848b3667ffa3a2e5b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BullshitFishCollection
+  fishNameList:
+  - Cat Fish
+  - Flounder
+  - Tuna
+  - Pufferfish
+  - Lionfish
+  - piranha
+  - Flying Fish
+  - Swordfish
+  - Tiger Shark
+  - Grouper
+  - anglerfish
+  - Sunfish
+  - Cat Fish RARE
+  - Flounder RARE
+  - Tuna RARE
+  - Pufferfish RARE
+  - Lionfish RARE
+  - piranha RARE
+  - Flying Fish RARE
+  - Swordfish RARE
+  - Tiger Shark RARE
+  - Grouper RARE
+  - anglerfish RARE
+  - Sunfish RARE
+  - Cat Fish EPIC
+  - Flounder EPIC
+  - Tuna EPIC
+  - Pufferfish EPIC
+  - Lionfish EPIC
+  - piranha EPIC
+  - Flying Fish EPIC
+  - Swordfish EPIC
+  - Tiger Shark EPIC
+  - Grouper EPIC
+  - anglerfish EPIC
+  - Sunfish EPIC
+  - Cat Fish LEGENDARY
+  - Flounder LEGENDARY
+  - Tuna LEGENDARY
+  - Pufferfish LEGENDARY
+  - Lionfish LEGENDARY
+  - piranha LEGENDARY
+  - Flying Fish LEGENDARY
+  - Swordfish LEGENDARY
+  - Tiger Shark LEGENDARY
+  - Grouper LEGENDARY
+  - anglerfish LEGENDARY
+  - Sunfish LEGENDARY
+  fishImagesList:
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 1e19615890bc630469a323d2616d5524, type: 3}
+  - {fileID: 2800000, guid: 7f6ca9470dc604348814586df3f28463, type: 3}
+  - {fileID: 2800000, guid: 075da5f18477d0241a056ea93151a659, type: 3}
+  - {fileID: 2800000, guid: 0140c676295dfbe4da8c83c733443761, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}

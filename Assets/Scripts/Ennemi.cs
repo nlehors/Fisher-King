@@ -16,6 +16,9 @@ public class Ennemi : MonoBehaviour
     public bool lookRight;
 
     public Vector2 ennemiSize;
+
+    public bool dropMoney;
+    public int moneyLoot;
     
     void Start()
     {

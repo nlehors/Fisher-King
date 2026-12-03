@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 using System.Collections.Generic;
@@ -34,7 +33,7 @@ public class GameManager : MonoBehaviour
     public int waveNumber;
     int waveNumberMemory = -1;
     
-    public Vector2 ennemiSpawningRadius;
+    Vector2 ennemiSpawningRadius;
 
     public int lastWaveNumber;
     
@@ -51,17 +50,17 @@ public class GameManager : MonoBehaviour
     };
     
     //save data
-    [Header("save data")]
-    public float saveGameTime;
-    public int saveEnnemiKilled;
-    public int sveNumberOfGame;
-    public int saveNumberOfwin;
-    
-    public float saveVolume;
-
-    public bool[] saveFishCollection = new bool[48];
-
-    public bool killSave;
+    //[Header("save data")]
+    //public float saveGameTime;
+    //public int saveEnnemiKilled;
+    //public int sveNumberOfGame;
+    //public int saveNumberOfwin;
+    //
+    //public float saveVolume;
+    //
+    //public bool[] saveFishCollection = new bool[48];
+    //
+    //public bool killSave;
     
     [Space(20f)]
     public TMP_Text moneyDisplay;
@@ -75,13 +74,13 @@ public class GameManager : MonoBehaviour
     public FishingManager fishingManager;
 
     public Camera mainCamera;
+
+    public SaveManager saveManager;
     
     //fonctions
     void Start()
     {
         uiWin.SetActive(false);
-
-        ChargeTheGame();
 
         ennemiSpawningRadius = new Vector2((float)Screen.width / (float)Screen.height * mainCamera.orthographicSize, mainCamera.orthographicSize);
     }
@@ -104,11 +103,6 @@ public class GameManager : MonoBehaviour
         if (waveNumber < lastWaveNumber)
         {
             waveNumber = (int)timeOfRun / (int)waveIntervalTime;
-        }
-
-        if (killSave)
-        {
-            EraseSave();
         }
     }
     
@@ -214,42 +208,23 @@ public class GameManager : MonoBehaviour
         ennemiList.Remove(ennemi);
         numberOfEnnemiKilled++;
     }
-
-    public void ChargeTheGame()
-    {
-        SaveData data = SaveSystem.LoadPlayer();
-        
-        saveGameTime = data.gameTime;
-        saveEnnemiKilled = data.ennemiKilled;
-        sveNumberOfGame = data.numberOfGame;
-        saveNumberOfwin = data.numberOfwin;
-        
-        saveVolume = data.volume;
-        
-        saveFishCollection = data.fishCollection;
-    }
     
     public void SaveTheGame()
     {
-        saveGameTime += timeOfRun;
-        saveEnnemiKilled += numberOfEnnemiKilled;
-        sveNumberOfGame++;
+        saveManager.saveGameTime += timeOfRun;
+        saveManager.saveEnnemiKilled += numberOfEnnemiKilled;
+        saveManager.saveNumberOfGame++;
         if (isBossKilled)
         {
-            saveNumberOfwin++;
+            saveManager.saveNumberOfwin++;
         }
 
         foreach (int fishedFish in fishingManager.gottenFishList)
         {
-            saveFishCollection[fishedFish] = true;
+            saveManager.saveFishCollection[fishedFish] = true;
         }
         
-        SaveSystem.SaveData(this);
-    }
-
-    public void EraseSave()
-    {
-        SaveSystem.DestroySave();
+        SaveSystem.SaveData(saveManager);
     }
 }
 
