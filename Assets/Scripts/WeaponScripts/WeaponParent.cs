@@ -67,6 +67,7 @@ public class WeaponParent : MonoBehaviour
     public void GetNearestEnnemy()
     {
         //jpp de ce code de con
+        nearestEnnemy = null;
         float distanceMinPlayer = detectionDistance;
         foreach (GameObject ennemi in gameManager.ennemiList)
         { 
@@ -82,6 +83,7 @@ public class WeaponParent : MonoBehaviour
     
     public void GetSecondNearestEnnemy()
     {
+        secondNearestEnnemy = null;
         GetNearestEnnemy();
         float secondDistanceMinPlayer = detectionDistance;
         foreach (GameObject ennemi in gameManager.ennemiList)
@@ -102,9 +104,9 @@ public class WeaponParent : MonoBehaviour
         target.ennemiLife -= totalDamage;
     }
     
-    public void Orientate(Transform target)
+    public void Orientate(Vector3 target)
     {
-        Vector2 dirNearestEnnemy = target.position - parent.transform.position;
+        Vector2 dirNearestEnnemy = target - parent.transform.position;
         if (dirNearestEnnemy != Vector2.zero)
         {
             parent.transform.up = dirNearestEnnemy;
