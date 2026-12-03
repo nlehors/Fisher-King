@@ -67,6 +67,11 @@ public class Ennemi : MonoBehaviour
     public virtual void Death()
     {
         gameManager.numberOfEnnemiKilled++;
+
+        if (dropMoney)
+        {
+            gameManager.player.playerMoney += moneyLoot;
+        }
         
         Instantiate(xpPrefab,transform.position,transform.rotation); //j'ai ajouté un truc pour que ça spawn aux pos de l'ennemi
         gameManager.NukeMe(gameObject);
