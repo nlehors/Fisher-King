@@ -37,7 +37,7 @@ public class NewShopManager : MonoBehaviour
         { "flintlock", 0 },
         //{ "canon", 0 },
         //
-        //{ "turret", 0 },
+        { "turret", 0 },
         //{ "torpedo", 0 },
         { "seaMine", 0 },
         //{ "propeller", 0 }
@@ -54,7 +54,7 @@ public class NewShopManager : MonoBehaviour
         { "flintlock", 7 },
         //{ "canon", 8 },
         //
-        //{ "turret", 9 },
+        { "turret", 9 },
         //{ "torpedo", 10 },
         { "seaMine", 11 },
         //{ "propeller", 12 }
@@ -72,7 +72,7 @@ public class NewShopManager : MonoBehaviour
         "flintlock",
         //"canon",
         //
-        //"turret",
+        "turret",
         //"torpedo",
         "seaMine",
         //"propeller"
@@ -90,7 +90,7 @@ public class NewShopManager : MonoBehaviour
         "Flintlock",
         //"Canon",
         //
-        //"Turret",
+        "Turret",
         //"Torpedo",
         "SeaMine",
         //"Propeller"
