@@ -108,9 +108,6 @@ public class FishingManager : MonoBehaviour
         
         gottenFishList.Add(fishIndex);
         
-        Debug.Log(fishEncyclopedy.FishDictionary["fishStatBuffed"][fishIndex]);
-        Debug.Log(fishEncyclopedy.fishBuffNameList.Count);
-        
         fishImage.GetComponent<RawImage>().texture = fishEncyclopedy.fishImagesList[fishIndex];
         fishName.text = fishEncyclopedy.fishNameList[fishIndex];
         upgradeText.text = fishEncyclopedy.fishBuffNameList[fishEncyclopedy.FishDictionary["fishStatBuffed"][fishIndex]];
