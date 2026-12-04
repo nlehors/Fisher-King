@@ -5,53 +5,76 @@ public class BulletParent : MonoBehaviour
 {
     public WeaponParent weaponScript;
     public float lifeTime = 10f;
-    
-    private float bulletSpeed = 1f;
-    private Vector2 dirVector;
-    
-    
-    private Player player;
+
+
+    protected float bulletSpeed = 1f;
+    protected Vector3 dirVector;
+
+
+    protected Player player;
     
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        Setup();
+       
+    }
+
+    // Update is called once per frame
+  
+    void OnTriggerEnter2D(Collider2D collision)
+    {
+       TriggerEnter(collision);
+       
+        
+    }
+
+    public virtual void Setup()
+    {
         player = FindAnyObjectByType<Player>();
         Destroy(gameObject,lifeTime);
     }
 
-    // Update is called once per frame
-    void FixedUpdate()
-    { 
-        transform.position += new Vector3(dirVector.x,dirVector.y,0) * Time.deltaTime;
-    }
-
-    void OnTriggerEnter2D(Collider2D collision)
+    public virtual void TriggerEnter(Collider2D collision)
     {
         if (collision.CompareTag("Ennemi"))
         {
             Ennemi ennemiScript = collision.GetComponent<Ennemi>();
-
+        
             weaponScript.Damage(ennemiScript);
-
+        
             if (ennemiScript.ennemiLife <= 0)
             {
                 ennemiScript.Death();
             }
-
             Destroy(gameObject);
         }
-
+    }
+    
+    // ReSharper disable Unity.PerformanceAnalysis
+    public virtual void Shoot(Vector3 target)
+    {
+        if (player == null) player = FindAnyObjectByType<Player>();
+        dirVector = new Vector2(target.x - transform.position.x, target.y - transform.position.y);
+        dirVector = Vector2.Normalize(dirVector) * (bulletSpeed * player.GetComponent<Player>().playerStatsDictionary["playerSpeed"]);
+        
+       
+        //print(dirVector);
+        
     }
 
-    public void Shoot(Transform target)
+    public void Move(Transform target)
     {
-        dirVector = new Vector2(target.position.x - transform.position.x, target.position.y - transform.position.y).normalized;
-        dirVector *= bulletSpeed;
-        if (transform.CompareTag("Player"))
-        {
-            dirVector *= player.GetComponent<Player>().playerStatsDictionary["playerSpeed"];
-        }
+        target.position += new Vector3(dirVector.x,dirVector.y,0) * Time.deltaTime;
+    }
+
+    public void ChangeDirectionToRandom(Transform target, float range)
+    {
+        Vector3 tempPos = new Vector3(Random.Range(-range, range), Random.Range(-range, range),0);
+        target.position += Vector3.ClampMagnitude(tempPos, range);
+
+
     }
     
 }

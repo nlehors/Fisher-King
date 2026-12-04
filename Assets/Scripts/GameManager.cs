@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 using System.Collections.Generic;
@@ -10,38 +9,80 @@ public class GameManager : MonoBehaviour
 {
     public Player player;
 
+    //ennemi management
+    [Header("ennemi management")]
     public List<GameObject> ennemiList = new List<GameObject>();
-    public GameObject ennemiPrefab;
-    public GameObject BossEnnemiPrefab;
     
-    [Header("save data")] //save data
-    public float gameTime;
-    public int ennemiKilled;
-    public int numberOfGame;
-    public int numberOfwin;
+    public Ennemi crawlerPrefab;
+    public Ennemi spitterPrefab;
+    public Ennemi chargerPrefab;
     
-    public float volume;
-
-    public bool[] fishCollection;
-    [Space(20f)] //end of save data
-
-    public TMP_Text moneyDisplay;
-
-    public int ennemiCap = 10;
-
+    public Ennemi eliteCrawlerPrefab;
+    public Ennemi eliteSpitterPrefab;
+    public Ennemi eliteChargerPrefab;
+    
+    public Ennemi Boss1Prefab;
+    
     public int numberOfEnnemiKilled;
-    public int numberOfEnnemiToKill;
+    
     public bool isBossKilled;
     bool isBossAlive;
     
-    [SerializeField] GameObject uiWin;
-
-    public TMP_Text timeOfRunDisplay;
-    float timeOfRun;
+    public float waveIntervalTime;
     
+    public int waveNumber;
+    int waveNumberMemory = -1;
+    
+    Vector2 ennemiSpawningRadius;
+
+    public int lastWaveNumber;
+    
+    public float ennemiDespawnRadius;
+    
+    public Dictionary<string, List<int>> wavesData = new Dictionary<string, List<int>>
+    {
+        {"ennemiNumber",       new List<int>{3 ,10,15,25,35,50,60,70,80,90,50}},
+        {"interval",           new List<int>{15,15,10,10,10,10,10,10,10,10,15}},
+        {"numberOfEnnemiTypes",new List<int>{1 ,1 ,1 ,2 ,2 ,2 ,3 ,3 ,3 ,3 ,3}},
+        {"numberOfElite1",     new List<int>{0 ,0 ,1 ,0 ,0 ,1 ,0 ,2 ,0 ,0 ,1}},
+        {"numberOfElite2",     new List<int>{0 ,0 ,0 ,0 ,0 ,1 ,0 ,1 ,2 ,0 ,1}},
+        {"numberOfElite3",     new List<int>{0 ,0 ,0 ,0 ,0 ,0 ,0 ,0 ,0 ,1 ,1}},
+    };
+    
+    //save data
+    //[Header("save data")]
+    //public float saveGameTime;
+    //public int saveEnnemiKilled;
+    //public int sveNumberOfGame;
+    //public int saveNumberOfwin;
+    //
+    //public float saveVolume;
+    //
+    //public bool[] saveFishCollection = new bool[48];
+    //
+    //public bool killSave;
+    
+    [Space(20f)]
+    public TMP_Text moneyDisplay;
+    
+    [SerializeField] GameObject uiWin;
+    
+    public TMP_Text timeOfRunDisplay;
+    
+    float timeOfRun;
+
+    public FishingManager fishingManager;
+
+    public Camera mainCamera;
+
+    public SaveManager saveManager;
+    
+    //fonctions
     void Start()
     {
         uiWin.SetActive(false);
+
+        ennemiSpawningRadius = new Vector2((float)Screen.width / (float)Screen.height * mainCamera.orthographicSize, mainCamera.orthographicSize);
     }
     
     void Update()
@@ -50,83 +91,140 @@ public class GameManager : MonoBehaviour
         
         timeOfRun += Time.deltaTime;
         timeOfRunDisplay.text = (int)timeOfRun / 60 + ":" + math.round(timeOfRun) % 60;
-
-        if (numberOfEnnemiToKill <= numberOfEnnemiKilled)
-        {
-            if (!isBossAlive)
-            {
-                SpawnEnnemi(BossEnnemiPrefab,new Vector3());
-                isBossAlive = true;
-            }
-        }
-        else
-        {
-            EnnemiSpawnPatern1();
-        }
+        
+        EnnemiSpawnPatern();
 
         if (isBossKilled)
         {
             Time.timeScale = 0;
             uiWin.SetActive(true);
         }
+
+        if (waveNumber < lastWaveNumber)
+        {
+            waveNumber = (int)timeOfRun / (int)waveIntervalTime;
+        }
     }
     
-    void SpawnEnnemi(GameObject ennemiPrefab, Vector3 spawnPosition)
+    void SpawnEnnemi(Ennemi ennemiPrefab, Vector3 spawnPosition)
     {
-        ennemiList.Add(Instantiate(ennemiPrefab, spawnPosition, Quaternion.identity));
+        ennemiList.Add(Instantiate(ennemiPrefab.gameObject, spawnPosition, Quaternion.identity));
         ennemiList[ennemiList.Count-1].transform.SetParent(transform);
     }
 
-    void EnnemiSpawnPatern1()
+    void EnnemiSpawnPatern()
     {
-        if (ennemiList.Count < ennemiCap)
+        if ((int)timeOfRun % waveIntervalTime == 0 && waveNumber > waveNumberMemory)
         {
-            switch (Random.Range(1,4))
+            for (int i = 0; i < wavesData["numberOfElite1"][waveNumber]; i++)
             {
-                case 1:
-                    SpawnEnnemi(ennemiPrefab,new Vector3(Random.Range(-10,10)+player.transform.position.x,6+player.transform.position.y,0));
-                    break;
-                case 2:
-                    SpawnEnnemi(ennemiPrefab,new Vector3(Random.Range(-10,10)+player.transform.position.x,-6+player.transform.position.y,0));
-                    break;
-                case 3:
-                    SpawnEnnemi(ennemiPrefab,new Vector3(-10+player.transform.position.x, Random.Range(-6,6)+player.transform.position.y,0));
-                    break;
-                case 4:
-                    SpawnEnnemi(ennemiPrefab,new Vector3(10+player.transform.position.x, Random.Range(-6,6)+player.transform.position.y,0));
-                    break;
+                EnnemiSpawnPlacement(eliteCrawlerPrefab);
             }
+            for (int i = 0; i < wavesData["numberOfElite2"][waveNumber]; i++)
+            {
+                EnnemiSpawnPlacement(eliteSpitterPrefab);
+            }
+            for (int i = 0; i < wavesData["numberOfElite3"][waveNumber]; i++)
+            {
+                EnnemiSpawnPlacement(eliteChargerPrefab);
+            }
+            
+            if (waveNumber == lastWaveNumber)
+            {
+                EnnemiSpawnPlacement(Boss1Prefab);
+            }
+
+            waveNumberMemory = waveNumber;
+        }
+        
+        if ((int)timeOfRun % wavesData["interval"][waveNumber] == 0 || (int)timeOfRun % waveIntervalTime == 0)
+        {
+            if (ennemiList.Count < wavesData["ennemiNumber"][waveNumber])
+            {
+                for (int i = 0; i < wavesData["ennemiNumber"][waveNumber] - ennemiList.Count; i++)
+                {
+                    Ennemi ennemiToSpawn = null;
+                    switch (Random.Range(1,wavesData["numberOfEnnemiTypes"][waveNumber]+1))
+                    {
+                        case 1:
+                            ennemiToSpawn = crawlerPrefab;
+                            break;
+                        case 2:
+                            ennemiToSpawn = spitterPrefab;
+                            break;
+                        case 3:
+                            ennemiToSpawn = chargerPrefab;
+                            break;
+                    }
+                    
+                    EnnemiSpawnPlacement(ennemiToSpawn);
+                }
+            }
+            else
+            {
+                for (int i = 1; i < wavesData["numberOfEnnemiTypes"][waveNumber]; i++)
+                {
+                    Ennemi ennemiToSpawn = null;
+                    switch (i)
+                    {
+                        case 1:
+                            ennemiToSpawn = crawlerPrefab;
+                            break;
+                        case 2:
+                            ennemiToSpawn = spitterPrefab;
+                            break;
+                        case 3:
+                            ennemiToSpawn = chargerPrefab;
+                            break;
+                    }
+
+                    EnnemiSpawnPlacement(ennemiToSpawn);
+                }
+            }
+        }
+    }
+
+    public void EnnemiSpawnPlacement(Ennemi ennemiToSpawn)
+    {
+        switch (Random.Range(1,5))
+        {
+            case 1: //up
+                SpawnEnnemi(ennemiToSpawn, new Vector3(Random.Range(-ennemiSpawningRadius.x, ennemiSpawningRadius.x) + player.transform.position.x, ennemiSpawningRadius.y + ennemiToSpawn.ennemiSize.y + player.transform.position.y, 0));
+                break;
+            case 2: //down
+                SpawnEnnemi(ennemiToSpawn, new Vector3(Random.Range(-ennemiSpawningRadius.x, ennemiSpawningRadius.x) + player.transform.position.x, -ennemiSpawningRadius.y - ennemiToSpawn.ennemiSize.y + player.transform.position.y, 0));
+                break;
+            case 3: //left
+                SpawnEnnemi(ennemiToSpawn, new Vector3(-ennemiSpawningRadius.x - ennemiToSpawn.ennemiSize.x + player.transform.position.x, Random.Range(-ennemiSpawningRadius.y, ennemiSpawningRadius.y) + player.transform.position.y, 0));
+                break;
+            case 4: //right
+                SpawnEnnemi(ennemiToSpawn, new Vector3(ennemiSpawningRadius.x + ennemiToSpawn.ennemiSize.x + player.transform.position.x, Random.Range(-ennemiSpawningRadius.y, ennemiSpawningRadius.y) + player.transform.position.y, 0));
+                break;
         }
     }
 
     public void NukeMe(GameObject ennemi)
     {
         ennemiList.Remove(ennemi);
-        ennemiKilled++;
-    }
-
-    public void ChargeTheGame()
-    {
-        SaveData data = SaveSystem.LoadPlayer();
-        
-        gameTime = data.gameTime;
-        ennemiKilled = data.ennemiKilled;
-        numberOfGame = data.numberOfGame;
-        numberOfwin = data.numberOfwin;
-        
-        volume = data.volume;
-        
-        fishCollection = data.fishCollection;
+        numberOfEnnemiKilled++;
     }
     
     public void SaveTheGame()
     {
-        SaveSystem.SaveData(this);
-    }
+        saveManager.saveGameTime += timeOfRun;
+        saveManager.saveEnnemiKilled += numberOfEnnemiKilled;
+        saveManager.saveNumberOfGame++;
+        if (isBossKilled)
+        {
+            saveManager.saveNumberOfwin++;
+        }
 
-    public void EraseSave()
-    {
-        SaveSystem.DestroySave();
+        foreach (int fishedFish in fishingManager.gottenFishList)
+        {
+            saveManager.saveFishCollection[fishedFish] = true;
+        }
+        
+        SaveSystem.SaveData(saveManager);
     }
 }
 
@@ -218,3 +316,6 @@ public class GameManager : MonoBehaviour
 //[Outro]
 //(And all that glitters is gold)
 //Only shootin' stars break the mold
+
+
+//shrek is love, shrek is life

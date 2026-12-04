@@ -7,9 +7,10 @@ public class WeaponShooterParent : WeaponParent
 {
     
     [SerializeField] public GameObject bulletPrefab;
-
+    
     public float bulletRound; //nb bullet
-
+    
+    
     protected float tempBulletRound;
     protected GameObject lastBulletShot;
     
@@ -27,6 +28,16 @@ public class WeaponShooterParent : WeaponParent
     public void CreateProjectile()
     {
         lastBulletShot = Instantiate(bulletPrefab, transform.position, transform.rotation);
-        lastBulletShot.GetComponent<BulletParent>().weaponScript = this;
+        lastBulletShot.GetComponentInChildren<BulletParent>().weaponScript = this;
+        
     }
+
+    public bool TryShoot(GameObject target)
+    {
+        if (target == null) return false;
+        Orientate(target.transform.position);
+        CreateProjectile();
+        return true;
+    }
+    
 }

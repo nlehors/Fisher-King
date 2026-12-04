@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
 using TMPro;
+using UnityEngine.InputSystem.HID;
+using UnityEngine.UI;
 
 public class NewShopManager : MonoBehaviour
 {
@@ -10,21 +12,19 @@ public class NewShopManager : MonoBehaviour
     
     public GameObject openShopUI;
 
-    public Player Player;
+    public Player player;
 
     public bool shopActive;
     GameObject activeShop;
     
-    InputAction interaction = InputSystem.actions.FindAction("Interaction");
     InputAction callShop = InputSystem.actions.FindAction("CallShop");
     
-    int randomButton1;
-    int randomButton2;
-    int randomButton3;
-
-    public TMP_Text button1;
-    public TMP_Text button2;
-    public TMP_Text button3;
+    public List<GameObject> buttonList = new List<GameObject>();
+    public List<TMP_Text> costIndicatorsList = new List<TMP_Text>();
+    
+    List<bool> buttonWasUsedList = new List<bool> { false, false, false };
+    
+    List<int> randomButtonList = new List<int>{ 0, 0, 0 };
     
     public Dictionary <string,float> weaponsDictionary = new Dictionary <string,float> {
         { "katana", 0 },
@@ -103,15 +103,22 @@ public class NewShopManager : MonoBehaviour
 
     bool poorShaming;
     public GameObject poorShamingDisplay;
-    
+
+    public List<int> buyedWeaponsList = new List<int>();
+    public int maxNumberOfWeapons;
+    public bool IsMaxNumberOfWeaponsReached;
+
+    public int weaponMaxLevel;
+
     void Start()
     {
         shopUI.SetActive(false);
+        openShopUI.SetActive(false);
     }
     
     void Update()
     {
-        openShopUI.SetActive(Player.isOnShop);
+        //openShopUI.SetActive(player.isOnShop);
         
         /*
         if (shopActive)
@@ -137,27 +144,52 @@ public class NewShopManager : MonoBehaviour
         poorShamingDisplay.SetActive(shopActive && poorShaming);
     }
 
-    public void ShopActivateFromAnywhere()
+    public void ShopActivateFromAnywhere()//not tested
     {
         List<int> indexMadnessInst = new List<int>();
-        foreach (int progIsPain in indexMadness)
+        
+        if (IsMaxNumberOfWeaponsReached)
         {
-            indexMadnessInst.Add(progIsPain);
+            foreach (int progIsPain in buyedWeaponsList)
+            {
+                indexMadnessInst.Add(progIsPain);
+            }
         }
-        
-        randomButton1 = indexMadnessInst[Random.Range(0, indexMadnessInst.Count)];
-        indexMadnessInst.Remove(randomButton1);
-        randomButton2 = indexMadnessInst[Random.Range(0, indexMadnessInst.Count)];
-        indexMadnessInst.Remove(randomButton2);
-        randomButton3 = indexMadnessInst[Random.Range(0, indexMadnessInst.Count)];
-        
-        button1.text = shopWeaponTextList[randomButton1] + " cost : "+ weaponsCostDictionary[weaponsNames[randomButton1]];
-        button2.text = shopWeaponTextList[randomButton2] + " cost : "+ weaponsCostDictionary[weaponsNames[randomButton2]];
-        button3.text = shopWeaponTextList[randomButton3] + " cost : "+ weaponsCostDictionary[weaponsNames[randomButton3]];
-        
-        Time.timeScale = 0;
-        shopUI.SetActive(true);
-        openShopUI.SetActive(false);
+        else
+        {
+            foreach (int progIsPain in indexMadness)
+            {
+                indexMadnessInst.Add(progIsPain);
+            }
+        }
+
+        for (int i = 0; i < randomButtonList.Count; i++)
+        {
+            if (indexMadnessInst.Count > 0)
+            {
+                randomButtonList[i] = indexMadnessInst[Random.Range(0, indexMadnessInst.Count)];
+                indexMadnessInst.Remove(randomButtonList[i]);
+            }
+            else
+            {
+                randomButtonList[i] = -1;
+            }
+
+            if (randomButtonList[i] != -1)
+            {
+                buttonList[i].GetComponentInChildren<TMP_Text>().text = shopWeaponTextList[randomButtonList[i]];
+                costIndicatorsList[i].text = weaponsCostDictionary[weaponsNames[randomButtonList[i]]] + "$";
+            }
+            else
+            {
+                buttonList[i].GetComponentInChildren<TMP_Text>().text = "nothing";
+                costIndicatorsList[i].text = "out of order";
+            }
+
+            Time.timeScale = 0;
+            shopUI.SetActive(true);
+            openShopUI.SetActive(false);
+        }
     }
     
     /*
@@ -197,56 +229,69 @@ public class NewShopManager : MonoBehaviour
             activeShop = null;
         }
         
-        Player.isOnShop = false;
+        player.isOnShop = false;
         
         shopActive = false;
 
         poorShaming = false;
+
+        buttonWasUsedList = new List<bool> { false, false, false };
     }
 
-    public void Button1()
+    public void BuyingButton(int buttonNumber)
     {
-        if (Player.playerMoney >= weaponsCostDictionary[weaponsNames[randomButton1]])
+        if (!buttonWasUsedList[buttonNumber] && randomButtonList[buttonNumber] != -1)
         {
-            weaponsDictionary[weaponsNames[randomButton1]]++;
-            Player.playerMoney -= weaponsCostDictionary[weaponsNames[randomButton1]];
-            
-            ShopDeactivate();
-        }
-        else
-        {
-            poorShaming = true;
+            if (player.playerMoney >= weaponsCostDictionary[weaponsNames[randomButtonList[buttonNumber]]])
+            {
+                weaponsDictionary[weaponsNames[randomButtonList[buttonNumber]]]++;
+                
+                player.playerMoney -= weaponsCostDictionary[weaponsNames[randomButtonList[buttonNumber]]];
+
+                costIndicatorsList[buttonNumber].text = "buyed";
+
+                buttonWasUsedList[buttonNumber] = true;
+                
+                //removing items from the shop
+                if (IsMaxNumberOfWeaponsReached)
+                {
+                    if (weaponsDictionary[weaponsNames[randomButtonList[buttonNumber]]] >= weaponMaxLevel)
+                    {
+                        buyedWeaponsList.Remove(randomButtonList[buttonNumber]);
+                    }
+                }
+                else
+                {
+                    if (weaponsDictionary[weaponsNames[randomButtonList[buttonNumber]]] == 1)
+                    {
+                        buyedWeaponsList.Add(randomButtonList[buttonNumber]);
+                    }
+                    else if (weaponsDictionary[weaponsNames[randomButtonList[buttonNumber]]] >= weaponMaxLevel)
+                    {
+                        indexMadness.Remove(randomButtonList[buttonNumber]);
+                    }
+                }
+
+                if (buyedWeaponsList.Count >= maxNumberOfWeapons)
+                {
+                    if (!IsMaxNumberOfWeaponsReached)
+                    {
+                        ShopDeactivate();//je trouverais une vrai solution plus tard
+                    }
+                    
+                    IsMaxNumberOfWeaponsReached = true;
+                }
+            }
+            else
+            {
+                poorShaming = true;
+            }
         }
     }
-    
-    public void Button2()
+
+    public void buttonQuitShop()
     {
-        if (Player.playerMoney >= weaponsCostDictionary[weaponsNames[randomButton2]])
-        {
-            weaponsDictionary[weaponsNames[randomButton2]]++;
-            Player.playerMoney -= weaponsCostDictionary[weaponsNames[randomButton2]];
-            
-            ShopDeactivate();
-        }
-        else
-        {
-            poorShaming = true;
-        }
-    }
-    
-    public void Button3()
-    {
-        if (Player.playerMoney >= weaponsCostDictionary[weaponsNames[randomButton3]])
-        {
-            weaponsDictionary[weaponsNames[randomButton3]]++;
-            Player.playerMoney -= weaponsCostDictionary[weaponsNames[randomButton3]];
-            
-            ShopDeactivate();
-        }
-        else
-        {
-            poorShaming = true;
-        }
+        ShopDeactivate();
     }
 }
 

@@ -22,6 +22,8 @@ public class LevelingUp : MonoBehaviour
     public TMP_Text button1;
     public TMP_Text button2;
     public TMP_Text button3;
+
+    public BullshitFishCollection fishEncyclopedy;
     
     private void OnTriggerEnter2D(Collider2D other)
     {
@@ -56,9 +58,9 @@ public class LevelingUp : MonoBehaviour
             randomButton3 = Random.Range(randomButton2 + 1, playerScript.playerStatsDictionary.Count);
             randomButton1 = Random.Range(0, randomButton2);
             
-            button1.text = playerScript.uprgradeButtonTextList[randomButton1];
-            button2.text = playerScript.uprgradeButtonTextList[randomButton2];
-            button3.text = playerScript.uprgradeButtonTextList[randomButton3];
+            button1.text = fishEncyclopedy.fishBuffNameList[randomButton1];
+            button2.text = fishEncyclopedy.fishBuffNameList[randomButton2];
+            button3.text = fishEncyclopedy.fishBuffNameList[randomButton3];
             
             UpgradeMenuActivation();
         }
