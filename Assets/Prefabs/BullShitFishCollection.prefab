@@ -142,3 +142,26 @@ MonoBehaviour:
   - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
   - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
   - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
+  fishSourceNameList:
+  - Green
+  - Red
+  - Blue
+  - Yellow
+  fishBuffNameList:
+  - max Health
+  - player speed
+  - damage modifier
+  - attack speed modifier
+  - crit chance
+  - crit damage
+  - attack area size
+  - knockback
+  - regeneration
+  - armor
+  - effect duration
+  - luck
+  fishRarityNameList:
+  - Common
+  - Rare
+  - Epic
+  - Legendary

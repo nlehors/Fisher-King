@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 1747911717289628443}
   - component: {fileID: 8774054739754791460}
   - component: {fileID: 8376769699474456479}
-  - component: {fileID: 3780730108335701833}
+  - component: {fileID: 2159825767104290749}
   m_Layer: 0
   m_Name: EnnemiBullet
   m_TagString: EnnemiBullet
@@ -85,7 +85,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2413806693520163455, guid: ebe73ca9363db456bacf42c025bb4847, type: 3}
-  m_Color: {r: 0.74509805, g: 0, b: 0, a: 0.7607843}
+  m_Color: {r: 0.74509805, g: 0, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -158,7 +158,7 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.5
---- !u!114 &3780730108335701833
+--- !u!114 &2159825767104290749
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -167,8 +167,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 6339518754052386969}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1137394c58fdbe743b2021bd7c7a19b8, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c9e5558b6ccf84782ad504f7aefff8, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BulletParent
+  m_EditorClassIdentifier: Assembly-CSharp::SpitterBullet
   weaponScript: {fileID: 0}
   lifeTime: 10

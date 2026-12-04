@@ -1,5 +1,37 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1724192811417483078
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7932312706423114531}
+  m_Layer: 0
+  m_Name: spitter parent
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7932312706423114531
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1724192811417483078}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 8834041476753284433}
+  m_Father: {fileID: 2474321692045577457}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7897076867823202234
 GameObject:
   m_ObjectHideFlags: 0
@@ -34,7 +66,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 8834041476753284433}
+  - {fileID: 7932312706423114531}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &518723970441985104
@@ -109,7 +141,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d29262dfb6658694daffdcfa56256650, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ennemi
-  ennemiSpeed: 3
+  ennemiSpeed: 1
   ennemiLife: 10
   ennemiContactDamage: 5
   xpPrefab: {fileID: 5972348768788971975, guid: 08ea343dd3690744590d97505165313a, type: 3}
@@ -117,6 +149,8 @@ MonoBehaviour:
   doItTurn: 0
   lookRight: 0
   ennemiSize: {x: 2, y: 2}
+  dropMoney: 0
+  moneyLoot: 0
 --- !u!61 &3512589226251973923
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -245,9 +279,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8834041476753284433}
-  - component: {fileID: 3525452034706624495}
   - component: {fileID: 7422761798465874610}
   - component: {fileID: 9028900789794601733}
+  - component: {fileID: 2837668868957669501}
   m_Layer: 0
   m_Name: SpitterChild
   m_TagString: Untagged
@@ -263,35 +297,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8680852915235184779}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2474321692045577457}
+  m_Father: {fileID: 7932312706423114531}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3525452034706624495
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8680852915235184779}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 375afff998b9a5a48aec72e745bff7a0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WeaponShooterParent
-  damage: 10
-  cooldown: 10
-  durationEffect: 0
-  timer: 0
-  detectionDistance: 0
-  isActive: 0
-  parent: {fileID: 7897076867823202234}
-  gameManager: {fileID: 0}
-  bulletPrefab: {fileID: 6339518754052386969, guid: a1b95707e4083e54aa084eab50ce2663, type: 3}
-  bulletRound: 0
 --- !u!61 &7422761798465874610
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -398,3 +410,25 @@ SpriteRenderer:
   m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &2837668868957669501
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8680852915235184779}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c97edddd4e2309d47ad67393fd66f9ef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpitterWeapon
+  damage: 10
+  cooldown: 3
+  durationEffect: 0
+  timer: 0
+  detectionDistance: 10
+  isActive: 0
+  parent: {fileID: 1724192811417483078}
+  gameManager: {fileID: 0}
+  bulletPrefab: {fileID: 6339518754052386969, guid: a1b95707e4083e54aa084eab50ce2663, type: 3}
+  bulletRound: 1

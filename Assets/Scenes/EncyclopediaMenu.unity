@@ -1309,7 +1309,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EncyclopediaManager
   saveManager: {fileID: 147299059}
-  fishEncyclopedy: {fileID: 2140263076}
+  fishEncyclopedy: {fileID: 1316157145}
   completionPourcentageText: {fileID: 359484571}
   gameTimeDisplay: {fileID: 132988688}
   ennemiKilledDisplay: {fileID: 1379787703}
@@ -7764,6 +7764,74 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1257415439}
   m_CullTransparentMesh: 1
+--- !u!1001 &1316157144
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1764666222983393397, guid: a7ee93a9ecd4c7040932e55272451d5a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1764666222983393397, guid: a7ee93a9ecd4c7040932e55272451d5a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1764666222983393397, guid: a7ee93a9ecd4c7040932e55272451d5a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1764666222983393397, guid: a7ee93a9ecd4c7040932e55272451d5a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1764666222983393397, guid: a7ee93a9ecd4c7040932e55272451d5a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1764666222983393397, guid: a7ee93a9ecd4c7040932e55272451d5a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1764666222983393397, guid: a7ee93a9ecd4c7040932e55272451d5a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1764666222983393397, guid: a7ee93a9ecd4c7040932e55272451d5a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1764666222983393397, guid: a7ee93a9ecd4c7040932e55272451d5a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1764666222983393397, guid: a7ee93a9ecd4c7040932e55272451d5a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3694802512362173067, guid: a7ee93a9ecd4c7040932e55272451d5a, type: 3}
+      propertyPath: m_Name
+      value: BullShitFishCollection
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a7ee93a9ecd4c7040932e55272451d5a, type: 3}
+--- !u!114 &1316157145 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1104814368966260891, guid: a7ee93a9ecd4c7040932e55272451d5a, type: 3}
+  m_PrefabInstance: {fileID: 1316157144}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50ce86b29aedec848b3667ffa3a2e5b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BullshitFishCollection
 --- !u!1 &1319715424
 GameObject:
   m_ObjectHideFlags: 0
@@ -11626,74 +11694,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2103178017}
   m_CullTransparentMesh: 1
---- !u!1001 &2140263075
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 1764666222983393397, guid: a7ee93a9ecd4c7040932e55272451d5a, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1764666222983393397, guid: a7ee93a9ecd4c7040932e55272451d5a, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1764666222983393397, guid: a7ee93a9ecd4c7040932e55272451d5a, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1764666222983393397, guid: a7ee93a9ecd4c7040932e55272451d5a, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1764666222983393397, guid: a7ee93a9ecd4c7040932e55272451d5a, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1764666222983393397, guid: a7ee93a9ecd4c7040932e55272451d5a, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1764666222983393397, guid: a7ee93a9ecd4c7040932e55272451d5a, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1764666222983393397, guid: a7ee93a9ecd4c7040932e55272451d5a, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1764666222983393397, guid: a7ee93a9ecd4c7040932e55272451d5a, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1764666222983393397, guid: a7ee93a9ecd4c7040932e55272451d5a, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3694802512362173067, guid: a7ee93a9ecd4c7040932e55272451d5a, type: 3}
-      propertyPath: m_Name
-      value: BullShitFishCollection
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: a7ee93a9ecd4c7040932e55272451d5a, type: 3}
---- !u!114 &2140263076 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1104814368966260891, guid: a7ee93a9ecd4c7040932e55272451d5a, type: 3}
-  m_PrefabInstance: {fileID: 2140263075}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 50ce86b29aedec848b3667ffa3a2e5b7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BullshitFishCollection
 --- !u!1 &2140351772
 GameObject:
   m_ObjectHideFlags: 0
@@ -11854,4 +11854,4 @@ SceneRoots:
   - {fileID: 371135423}
   - {fileID: 475342595}
   - {fileID: 147299057}
-  - {fileID: 2140263075}
+  - {fileID: 1316157144}

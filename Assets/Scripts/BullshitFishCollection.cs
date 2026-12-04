@@ -84,11 +84,6 @@ public class BullshitFishCollection : MonoBehaviour
     
     public List<string> fishBuffNameList = new List<string>
     {
-        "Green","Red","Blue","Yellow"
-    };
-    
-    public List<string> fishRarityNameList = new List<string>
-    {
         "max Health",
         "player speed",
         "damage modifier",
@@ -101,5 +96,10 @@ public class BullshitFishCollection : MonoBehaviour
         "armor",
         "effect duration",
         "luck"
+    };
+    
+    public List<string> fishRarityNameList = new List<string>
+    {
+        "Common","Rare","Epic","Legendary"
     };
 }
