@@ -28,7 +28,7 @@ public class KatanaScript : WeaponParent
                 GetNearestEnnemy();
                 if (nearestEnnemy != null)
                 {
-                    Orientate(nearestEnnemy.transform);
+                    Orientate(nearestEnnemy.transform.position);
                 }
             }
             Slash();

@@ -22,6 +22,7 @@ public class WeaponParent : MonoBehaviour
     protected Player playerScript;
     protected List<GameObject> ennemisList;
     protected GameObject nearestEnnemy;
+    protected GameObject secondNearestEnnemy;
     protected Collider2D collider;
     protected SpriteRenderer sprite;
     [HideInInspector]public GameManager gameManager;
@@ -66,6 +67,7 @@ public class WeaponParent : MonoBehaviour
     public void GetNearestEnnemy()
     {
         //jpp de ce code de con
+        nearestEnnemy = null;
         float distanceMinPlayer = detectionDistance;
         foreach (GameObject ennemi in gameManager.ennemiList)
         { 
@@ -79,15 +81,32 @@ public class WeaponParent : MonoBehaviour
         }
     }
     
+    public void GetSecondNearestEnnemy()
+    {
+        secondNearestEnnemy = null;
+        GetNearestEnnemy();
+        float secondDistanceMinPlayer = detectionDistance;
+        foreach (GameObject ennemi in gameManager.ennemiList)
+        { 
+            if (Vector3.Distance(ennemi.transform.position,playerScript.transform.position) < secondDistanceMinPlayer && ennemi != nearestEnnemy)
+            {
+                secondDistanceMinPlayer = Vector3.Distance(ennemi.transform.position, playerScript.transform.position);
+              
+                secondNearestEnnemy = ennemi;
+            }
+        }
+    }
+    
+    
     public void Damage(Ennemi target)
     {
         totalDamage = damage + playerScript.baseDamage;
         target.ennemiLife -= totalDamage;
     }
     
-    public void Orientate(Transform target)
+    public void Orientate(Vector3 target)
     {
-        Vector2 dirNearestEnnemy = target.position - parent.transform.position;
+        Vector2 dirNearestEnnemy = target - parent.transform.position;
         if (dirNearestEnnemy != Vector2.zero)
         {
             parent.transform.up = dirNearestEnnemy;

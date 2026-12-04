@@ -8,7 +8,7 @@ public class BulletParent : MonoBehaviour
 
 
     protected float bulletSpeed = 1f;
-    private Vector2 dirVector;
+    private Vector3 dirVector;
 
 
     protected Player player;
@@ -53,15 +53,28 @@ public class BulletParent : MonoBehaviour
     }
     
     // ReSharper disable Unity.PerformanceAnalysis
-    public void Shoot(Transform target)
+    public void Shoot(Vector3 target)
     {
-        dirVector = new Vector2(target.position.x - transform.position.x, target.position.y - transform.position.y);
+        if (player == null) player = FindAnyObjectByType<Player>();
+        dirVector = new Vector2(target.x - transform.position.x, target.y - transform.position.y);
         dirVector = Vector2.Normalize(dirVector) * (bulletSpeed * player.GetComponent<Player>().playerStatsDictionary["playerSpeed"]);
+        
+       
+        //print(dirVector);
+        
     }
 
     public void Move(Transform target)
     {
         target.position += new Vector3(dirVector.x,dirVector.y,0) * Time.deltaTime;
+    }
+
+    public void ChangeDirectionToRandom(Transform target, float range)
+    {
+        Vector3 tempPos = new Vector3(Random.Range(-range, range), Random.Range(-range, range),0);
+        target.position += Vector3.ClampMagnitude(tempPos, range);
+
+
     }
     
 }
