@@ -107,7 +107,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TurretBullet
   weaponScript: {fileID: 0}
-  lifeTime: 120
+  lifeTime: 10
   pierceCount: 0
 --- !u!70 &3058026465087879145
 CapsuleCollider2D:

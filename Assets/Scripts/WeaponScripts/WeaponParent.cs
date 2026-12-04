@@ -33,7 +33,6 @@ public class WeaponParent : MonoBehaviour
     {
         Setup();
         
-        GetNearestEnnemy();
     }
     
     void OnTriggerEnter2D(Collider2D collision)
@@ -53,7 +52,7 @@ public class WeaponParent : MonoBehaviour
     public virtual void Setup()
     {
         gameManager = FindAnyObjectByType<GameManager>();
-        playerScript = GetComponentInParent<Player>();
+        playerScript = FindAnyObjectByType<Player>();
         timer = cooldown;
         tempDuration = durationEffect;
         collider = GetComponent<Collider2D>();

@@ -12,17 +12,17 @@ public class SaveData
     
     public float volume;
 
-    public bool[] fishCollection;
+    public bool[] fishCollection = new bool[48];
 
-    public SaveData(GameManager gameManager)
+    public SaveData(SaveManager saveManager)
     {
-        gameTime = gameManager.gameTime;
-        ennemiKilled = gameManager.ennemiKilled;
-        numberOfGame = gameManager.numberOfGame;
-        numberOfwin = gameManager.numberOfwin;
+        gameTime = saveManager.saveGameTime;
+        ennemiKilled = saveManager.saveEnnemiKilled;
+        numberOfGame = saveManager.saveNumberOfGame;
+        numberOfwin = saveManager.saveNumberOfwin;
         
-        volume = gameManager.volume;
+        volume = saveManager.saveVolume;
         
-        fishCollection = gameManager.fishCollection;
+        fishCollection = saveManager.saveFishCollection;
     }
 }

@@ -2,31 +2,15 @@ using System;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.UIElements;
+using UnityEngine.UI;
 using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour
 {
+    public GameManager gameManager;
+    
     float playerHealth;
     public float baseDamage = 5;//à remplacer
-    
-    //stats améliorables
-    //[Header("stats améliorables")] 
-    //public float playerMaxHealth;
-    //public float playerSpeed;
-    //
-    //public float playerDamageModifier;
-    //public float playerAttackSpeedModifer;
-    //public float playerCritChance;
-    //public float playerCritDamage;
-    //public float playerAttackAreaSize;
-    //public float playerKnockback;
-    //
-    //public float playerRegeneration;
-    //public float playerArmor;
-    //public float playerEffectDuration;//c'est censé servir à quelque chose askip
-    //public float playerLuck;
-    //[Space(10f)] 
     
     [SerializeField] public Dictionary <string,float> playerStatsDictionary = new Dictionary <string,float> {
         { "playerMaxHealth", 0 },
@@ -61,22 +45,6 @@ public class Player : MonoBehaviour
         "playerLuck"
     };
     
-    public List<string> uprgradeButtonTextList = new List<string>
-    {
-        "max Health",
-        "player speed",
-        "damage modifier",
-        "attack speed modifier",
-        "crit chance",
-        "crit damage",
-        "attack area size",
-        "knockback",
-        "regeneration",
-        "armor",
-        "effect duration",
-        "luck"
-    };
-    
     public float invincibilityTime;
     float invincibilityTimeRemaining;
 
@@ -89,20 +57,24 @@ public class Player : MonoBehaviour
     InputAction moveRight = InputSystem.actions.FindAction("MoveRight");
     InputAction moveUp = InputSystem.actions.FindAction("MoveUp");
     InputAction moveDown = InputSystem.actions.FindAction("MoveDown");
-    
     InputAction interaction = InputSystem.actions.FindAction("Interaction");
 
     public string fishingZoneTag = "Fishing Zone";
     public string shopTag = "Shop";
     public string ennemiTag = "Ennemi";
+    public string ennemiBulletTag = "EnnemiBullet";
 
     public bool isOnFishingZone;
     public bool isOnShop;
 
     public Collider2D zoneWhereIam;
 
-    public NewShopManager shopManager;
     public MenuManager MenuManager;
+
+    public GameObject boatSprite;
+    int rotationFix;
+    
+    public Image lifeBar;
     
     void Start()
     {
@@ -115,18 +87,16 @@ public class Player : MonoBehaviour
 
         invincibilityTimeRemaining -= Time.deltaTime;
 
-        if (playerHealth == 0)
+        if (playerHealth <= 0)
         {
+            gameManager.SaveTheGame();
+            
             MenuManager.ReturnToMenu();
         }
 
-        regenTimeRemaining -= Time.deltaTime;
-        if (regenTimeRemaining < 0 && playerHealth < playerStatsDictionary["playerMaxHealth"])
-        {
-            playerHealth += playerStatsDictionary["playerRegeneration"];
-            
-            regenTimeRemaining = regenTime;
-        }
+        PlayerRegen();
+        
+        lifeBar.fillAmount = playerHealth / playerStatsDictionary["playerMaxHealth"];
     }
     
     void OnTriggerEnter2D(Collider2D other)
@@ -140,8 +110,12 @@ public class Player : MonoBehaviour
         else if (other.CompareTag(shopTag))
         {
             isOnShop = true;
-
+        
             zoneWhereIam = other;
+        }
+        else if (other.CompareTag(ennemiBulletTag))
+        {
+            PlayerTakeDamage(other.GetComponent<BulletParent>().weaponScript.damage);
         }
     }
 
@@ -165,11 +139,7 @@ public class Player : MonoBehaviour
     {
         if (other.CompareTag(ennemiTag))
         {
-            if (invincibilityTimeRemaining < 0)
-            {
-                playerHealth--;
-                invincibilityTimeRemaining = invincibilityTime;
-            }
+            PlayerTakeDamage(other.GetComponent<Ennemi>().ennemiContactDamage);
         }
     }
 
@@ -179,10 +149,16 @@ public class Player : MonoBehaviour
         if (moveLeft.IsPressed())
         {
             mouvement.x = - 1;
+            rotationFix = 1;
         }
         else if (moveRight.IsPressed())
         {
             mouvement.x = 1;
+            rotationFix = -1;
+        }
+        else
+        {
+            rotationFix = 1;
         }
         
         if (moveUp.IsPressed())
@@ -196,8 +172,35 @@ public class Player : MonoBehaviour
 
         mouvement = Vector2.Normalize(mouvement) * playerStatsDictionary["playerSpeed"] * Time.deltaTime;
 
+        if (moveLeft.IsPressed() || moveRight.IsPressed() || moveUp.IsPressed() || moveDown.IsPressed())
+        {
+            boatSprite.transform.rotation = Quaternion.Euler(0, 0, Vector2.Angle(new Vector2(0, 1), mouvement) * rotationFix);
+        }
+        
         transform.position += new Vector3(mouvement.x,mouvement.y, 0);
     }
 
-    
+    void PlayerTakeDamage(float damageForce)
+    {
+        if (invincibilityTimeRemaining < 0)
+        {
+            playerHealth -= damageForce;
+            invincibilityTimeRemaining = invincibilityTime;
+
+            boatSprite.GetComponent<Animation>().Play("player damage");
+        }
+    }
+
+    void PlayerRegen()
+    {
+        regenTimeRemaining -= Time.deltaTime;
+        if (regenTimeRemaining < 0 && playerHealth < playerStatsDictionary["playerMaxHealth"])
+        {
+            playerHealth += playerStatsDictionary["playerRegeneration"];
+            
+            regenTimeRemaining = regenTime;
+            
+            boatSprite.GetComponent<Animation>().Play("player regen");
+        }
+    }
 }

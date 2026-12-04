@@ -6,16 +6,21 @@ using System.Runtime.Serialization.Formatters.Binary;
 
 public static class SaveSystem
 {
-    public static void SaveData(GameManager gameManager)
+    public static void SaveData(SaveManager saveManager)
     {
         BinaryFormatter formatter = new BinaryFormatter();
         string path = Application.persistentDataPath + "/SaveData.fish";
         FileStream stream = new FileStream(path, FileMode.Create);
 
-        SaveData data = new SaveData(gameManager);
+        SaveData data = new SaveData(saveManager);
 
         formatter.Serialize(stream, data);
         stream.Close();
+        
+        if (!File.Exists(Application.persistentDataPath + "/SaveData.fish"))
+        {
+            File.Create(Application.persistentDataPath + "/SaveData.fish");
+        }
     }
 
     public static SaveData LoadPlayer()

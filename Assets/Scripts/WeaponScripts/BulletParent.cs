@@ -8,7 +8,7 @@ public class BulletParent : MonoBehaviour
 
 
     protected float bulletSpeed = 1f;
-    private Vector3 dirVector;
+    protected Vector3 dirVector;
 
 
     protected Player player;
@@ -53,7 +53,7 @@ public class BulletParent : MonoBehaviour
     }
     
     // ReSharper disable Unity.PerformanceAnalysis
-    public void Shoot(Vector3 target)
+    public virtual void Shoot(Vector3 target)
     {
         if (player == null) player = FindAnyObjectByType<Player>();
         dirVector = new Vector2(target.x - transform.position.x, target.y - transform.position.y);
