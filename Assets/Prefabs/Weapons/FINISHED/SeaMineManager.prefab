@@ -327,6 +327,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SeaMine (Legendary)
       objectReference: {fileID: 0}
+    - target: {fileID: 6454613569876046083, guid: c6a2d95b39e772d42aa8ecdbd019ca17, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
