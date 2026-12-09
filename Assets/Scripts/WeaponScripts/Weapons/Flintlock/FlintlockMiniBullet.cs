@@ -7,7 +7,7 @@ public class FlintlockMiniBullet : BulletParent
 {
     private void FixedUpdate()
     {
-        transform.localPosition += new Vector3(0, 1, 0) * (bulletSpeed * player.GetComponent<Player>().playerStatsDictionary["playerSpeed"]) * Time.fixedDeltaTime;
+        transform.localPosition += new Vector3(0, 1, 0) * (bulletSpeed * player.GetComponent<Player>().statsDico["playerSpeed"]) * Time.fixedDeltaTime;
     }
 
     public override void TriggerEnter(Collider2D collision)

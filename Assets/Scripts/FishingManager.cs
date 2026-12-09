@@ -2,14 +2,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
-using Unity.VisualScripting;
-
-using System;
-using UnityEngine;
-
-using System.Collections.Generic;
-using TMPro;
-using Unity.Mathematics;
 using Random = UnityEngine.Random;
 
 public class FishingManager : MonoBehaviour
@@ -30,7 +22,7 @@ public class FishingManager : MonoBehaviour
     
     GameObject activeFishingZone;
     
-    public BullshitFishCollection fishEncyclopedy;
+    public BullshitFishCollection fish;
     
     public List<int> gottenFishList = new List<int>();
 
@@ -45,6 +37,9 @@ public class FishingManager : MonoBehaviour
     public GameObject fishImage;
 
     public int FishZoneNumberOfUse;
+
+    public float fishingInterfaceTimeOnScreen;
+    float fishingInterfaceTimer;
     
     private void Start()
     {
@@ -62,17 +57,27 @@ public class FishingManager : MonoBehaviour
         {
             fishingController.Restart();
         }
+        
+        if (gotAfishUi.activeInHierarchy)
+        {
+            fishingInterfaceTimer -= Time.deltaTime;
+        }
+
+        if (fishingInterfaceTimer < 0)
+        {
+            FishInterfaceDeactivate();
+        }
     }
 
     public void GotAFishInterfaceActivate(int fishIndex)
     {
-        Time.timeScale = 0;
         gotAfishUi.SetActive(true);
+        
+        fishingInterfaceTimer = fishingInterfaceTimeOnScreen;
     }
     
     public void FishInterfaceDeactivate()
     {
-        Time.timeScale = 1;
         gotAfishUi.SetActive(false);
     }
 
@@ -101,18 +106,18 @@ public class FishingManager : MonoBehaviour
         {
             Debug.Log("bizarre : " + fishRarity);
         }
-
-        player.playerMoney += GoldLootList[fishRarity];
-        
         int fishIndex = (12 * fishRarity) + (3 * fishingZone.fishingZoneColorType) + Random.Range(0, 3);
+        
+        player.money += GoldLootList[fishRarity];
+        
+        player.statsDico[fish.upgradeNames[fish.dictionary["fishStatBuffed"][fishIndex]]] +=
+            fish.buffStrenghtByRarity[fish.upgradeNames[fish.dictionary["fishStatBuffed"][fishIndex]]][fishRarity];
         
         gottenFishList.Add(fishIndex);
         
-        fishImage.GetComponent<RawImage>().texture = fishEncyclopedy.fishImagesList[fishIndex];
-        fishName.text = fishEncyclopedy.fishNameList[fishIndex];
-        upgradeText.text = fishEncyclopedy.fishBuffNameList[fishEncyclopedy.FishDictionary["fishStatBuffed"][fishIndex]];
-        
-        player.playerStatsDictionary[player.upgradeNames[fishEncyclopedy.FishDictionary["fishStatBuffed"][fishIndex]]]++;
+        fishImage.GetComponent<RawImage>().texture = fish.imagesList[fishIndex];
+        fishName.text = fish.nameList[fishIndex];
+        upgradeText.text = fish.buffTextList[fish.dictionary["fishStatBuffed"][fishIndex]];
         
         GotAFishInterfaceActivate(fishIndex);
 

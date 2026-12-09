@@ -54,13 +54,13 @@ public class LevelingUp : MonoBehaviour
         {
             canUpgrade = false;
 
-            randomButton2 = Random.Range(1, playerScript.playerStatsDictionary.Count - 1);
-            randomButton3 = Random.Range(randomButton2 + 1, playerScript.playerStatsDictionary.Count);
+            randomButton2 = Random.Range(1, playerScript.statsDico.Count - 1);
+            randomButton3 = Random.Range(randomButton2 + 1, playerScript.statsDico.Count);
             randomButton1 = Random.Range(0, randomButton2);
             
-            button1.text = fishEncyclopedy.fishBuffNameList[randomButton1];
-            button2.text = fishEncyclopedy.fishBuffNameList[randomButton2];
-            button3.text = fishEncyclopedy.fishBuffNameList[randomButton3];
+            button1.text = fishEncyclopedy.buffTextList[randomButton1];
+            button2.text = fishEncyclopedy.buffTextList[randomButton2];
+            button3.text = fishEncyclopedy.buffTextList[randomButton3];
             
             UpgradeMenuActivation();
         }
@@ -82,21 +82,21 @@ public class LevelingUp : MonoBehaviour
     {
         UpgradeMenuDesactivation();
         
-        playerScript.playerStatsDictionary[playerScript.upgradeNames[randomButton1]]++;
+        playerScript.statsDico[fishEncyclopedy.upgradeNames[randomButton1]]++;
     }
     
     public void Button2()
     {
         UpgradeMenuDesactivation();
         
-        playerScript.playerStatsDictionary[playerScript.upgradeNames[randomButton2]]++;
+        playerScript.statsDico[fishEncyclopedy.upgradeNames[randomButton2]]++;
     }
     
     public void Button3()
     {
         UpgradeMenuDesactivation();
         
-        playerScript.playerStatsDictionary[playerScript.upgradeNames[randomButton3]]++;
+        playerScript.statsDico[fishEncyclopedy.upgradeNames[randomButton3]]++;
     }
 }
 

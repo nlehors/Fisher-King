@@ -57,7 +57,7 @@ public class BulletParent : MonoBehaviour
     {
         if (player == null) player = FindAnyObjectByType<Player>();
         dirVector = new Vector2(target.x - transform.position.x, target.y - transform.position.y);
-        dirVector = Vector2.Normalize(dirVector) * (bulletSpeed * player.GetComponent<Player>().playerStatsDictionary["playerSpeed"]);
+        dirVector = Vector2.Normalize(dirVector) * (bulletSpeed * player.GetComponent<Player>().statsDico["playerSpeed"]);
         
        
         //print(dirVector);

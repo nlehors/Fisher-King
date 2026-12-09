@@ -9,10 +9,10 @@ public class Player : MonoBehaviour
 {
     public GameManager gameManager;
     
-    float playerHealth;
+    float health;
     public float baseDamage = 5;//à remplacer
     
-    [SerializeField] public Dictionary <string,float> playerStatsDictionary = new Dictionary <string,float> {
+    [SerializeField] public Dictionary <string,float> statsDico = new Dictionary <string,float> {
         { "playerMaxHealth", 0 },
         { "playerSpeed", 0 },
         
@@ -29,21 +29,21 @@ public class Player : MonoBehaviour
         { "playerLuck", 0 }
     };//si vous changez les noms de ça le jeu explose
     
-    public List<string> upgradeNames = new List<string>
-    {
-        "playerMaxHealth",
-        "playerSpeed",
-        "playerDamageModifier",
-        "playerAttackSpeedModifer",
-        "playerCritChance",
-        "playerCritDamage",
-        "playerAttackAreaSize",
-        "playerKnockback",
-        "playerRegeneration",
-        "playerArmor",
-        "playerEffectDuration",
-        "playerLuck"
-    };
+    //public List<string> upgradeNames = new List<string>
+    //{
+    //    "playerMaxHealth",
+    //    "playerSpeed",
+    //    "playerDamageModifier",
+    //    "playerAttackSpeedModifer",
+    //    "playerCritChance",
+    //    "playerCritDamage",
+    //    "playerAttackAreaSize",
+    //    "playerKnockback",
+    //    "playerRegeneration",
+    //    "playerArmor",
+    //    "playerEffectDuration",
+    //    "playerLuck"
+    //};
     
     public float invincibilityTime;
     float invincibilityTimeRemaining;
@@ -51,7 +51,7 @@ public class Player : MonoBehaviour
     public float regenTime;
     public float regenTimeRemaining;
 
-    public int playerMoney;
+    public int money;
 
     InputAction moveLeft = InputSystem.actions.FindAction("MoveLeft");
     InputAction moveRight = InputSystem.actions.FindAction("MoveRight");
@@ -78,7 +78,7 @@ public class Player : MonoBehaviour
     
     void Start()
     {
-        playerHealth = playerStatsDictionary["playerMaxHealth"];
+        health = statsDico["playerMaxHealth"];
     }
 
     void Update()
@@ -87,7 +87,7 @@ public class Player : MonoBehaviour
 
         invincibilityTimeRemaining -= Time.deltaTime;
 
-        if (playerHealth <= 0)
+        if (health <= 0)
         {
             gameManager.SaveTheGame();
             
@@ -96,7 +96,7 @@ public class Player : MonoBehaviour
 
         PlayerRegen();
         
-        lifeBar.fillAmount = playerHealth / playerStatsDictionary["playerMaxHealth"];
+        lifeBar.fillAmount = health / statsDico["playerMaxHealth"];
     }
     
     void OnTriggerEnter2D(Collider2D other)
@@ -170,7 +170,7 @@ public class Player : MonoBehaviour
             mouvement.y = - 1;
         }
 
-        mouvement = Vector2.Normalize(mouvement) * playerStatsDictionary["playerSpeed"] * Time.deltaTime;
+        mouvement = Vector2.Normalize(mouvement) * statsDico["playerSpeed"] * Time.deltaTime;
 
         if (moveLeft.IsPressed() || moveRight.IsPressed() || moveUp.IsPressed() || moveDown.IsPressed())
         {
@@ -184,7 +184,7 @@ public class Player : MonoBehaviour
     {
         if (invincibilityTimeRemaining < 0)
         {
-            playerHealth -= damageForce;
+            health -= damageForce - statsDico["playerArmor"];
             invincibilityTimeRemaining = invincibilityTime;
 
             boatSprite.GetComponent<Animation>().Play("player damage");
@@ -194,9 +194,9 @@ public class Player : MonoBehaviour
     void PlayerRegen()
     {
         regenTimeRemaining -= Time.deltaTime;
-        if (regenTimeRemaining < 0 && playerHealth < playerStatsDictionary["playerMaxHealth"])
+        if (regenTimeRemaining < 0 && health < statsDico["playerMaxHealth"])
         {
-            playerHealth += playerStatsDictionary["playerRegeneration"];
+            health += statsDico["playerRegeneration"];
             
             regenTimeRemaining = regenTime;
             
