@@ -37,15 +37,7 @@ public class WeaponParent : MonoBehaviour
     
     void OnTriggerEnter2D(Collider2D collision)
     { 
-        if (collision.CompareTag("Ennemi"))
-        {
-            Ennemi ennemiScript = collision.GetComponent<Ennemi>();
-            Damage(ennemiScript);
-            if (ennemiScript.ennemiLife <= 0)
-            {
-                ennemiScript.Death();
-            }
-        }
+        TriggerEnter(collision);
     }
     
     // fonction globales :
@@ -59,6 +51,19 @@ public class WeaponParent : MonoBehaviour
         sprite = GetComponent<SpriteRenderer>();
         collider.enabled = false;
         sprite.enabled = false;
+    }
+
+    public virtual void TriggerEnter(Collider2D collision)
+    {
+        if (collision.CompareTag("Ennemi"))
+        {
+            Ennemi ennemiScript = collision.GetComponent<Ennemi>();
+            Damage(ennemiScript);
+            if (ennemiScript.ennemiLife <= 0)
+            {
+                ennemiScript.Death();
+            }
+        }
     }
     
     

@@ -129,7 +129,8 @@ MonoBehaviour:
   parent: {fileID: 2769489960380949290}
   gameManager: {fileID: 0}
   rotationSpeed: -40
-  knockbackForce: 5
+  knockbackForce: 1.5
+  knockbackTimer: 0.35
 --- !u!212 &5817622706339201581
 SpriteRenderer:
   serializedVersion: 3
@@ -319,7 +320,8 @@ MonoBehaviour:
   parent: {fileID: 2769489960380949290}
   gameManager: {fileID: 0}
   rotationSpeed: -40
-  knockbackForce: 5
+  knockbackForce: 1.5
+  knockbackTimer: 0.35
 --- !u!212 &8746509903542023545
 SpriteRenderer:
   serializedVersion: 3
@@ -546,7 +548,8 @@ MonoBehaviour:
   parent: {fileID: 2769489960380949290}
   gameManager: {fileID: 0}
   rotationSpeed: -40
-  knockbackForce: 5
+  knockbackForce: 1.5
+  knockbackTimer: 0.35
 --- !u!212 &955324986878223762
 SpriteRenderer:
   serializedVersion: 3
@@ -736,7 +739,8 @@ MonoBehaviour:
   parent: {fileID: 2769489960380949290}
   gameManager: {fileID: 0}
   rotationSpeed: -40
-  knockbackForce: 5
+  knockbackForce: 1.5
+  knockbackTimer: 0.35
 --- !u!212 &8173964226462054265
 SpriteRenderer:
   serializedVersion: 3
@@ -926,7 +930,8 @@ MonoBehaviour:
   parent: {fileID: 2769489960380949290}
   gameManager: {fileID: 0}
   rotationSpeed: -40
-  knockbackForce: 5
+  knockbackForce: 1.5
+  knockbackTimer: 0.35
 --- !u!212 &7341052376561018574
 SpriteRenderer:
   serializedVersion: 3
@@ -1116,7 +1121,8 @@ MonoBehaviour:
   parent: {fileID: 2769489960380949290}
   gameManager: {fileID: 0}
   rotationSpeed: -40
-  knockbackForce: 5
+  knockbackForce: 1.5
+  knockbackTimer: 0.35
 --- !u!212 &7009639523968144494
 SpriteRenderer:
   serializedVersion: 3

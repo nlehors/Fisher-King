@@ -19,15 +19,48 @@ public class Ennemi : MonoBehaviour
 
     public bool dropMoney;
     public int moneyLoot;
+
+    // var associé au Knockback
+    [HideInInspector] public float timerKB;
+    private float tempTimerKB;
+    private bool isKB = false;
+    private Vector3 targetKB;
+    private float _forceKB;
+    private Rigidbody2D rb;
+    
+    
     
     void Start()
     {
         gameManager = GetComponentInParent<GameManager>();
+        rb = GetComponent<Rigidbody2D>();
+        
     }
 
-    void Update()
+    void FixedUpdate()
     {
-        GoThere(gameManager.player.transform.position,ennemiSpeed);
+        if (!isKB)
+        {
+            GoThere(gameManager.player.transform.position,ennemiSpeed);
+            tempTimerKB = timerKB;
+        }
+        else
+        {
+            if (tempTimerKB > 0)
+            {
+                ApplyKnockback(targetKB,_forceKB);
+                tempTimerKB -= Time.fixedDeltaTime;
+            }
+            else
+            {
+                rb.linearVelocity = Vector3.zero;
+                isKB = false;
+                tempTimerKB = timerKB;
+            }
+        }
+        
+        
+        
 
         if (doItTurn)
         {
@@ -76,5 +109,15 @@ public class Ennemi : MonoBehaviour
         Instantiate(xpPrefab,transform.position,transform.rotation); //j'ai ajouté un truc pour que ça spawn aux pos de l'ennemi
         gameManager.NukeMe(gameObject);
         Destroy(gameObject);
+    }
+
+    public void ApplyKnockback(Vector3 target,float forceKB)
+    {
+        _forceKB = forceKB;
+        targetKB = target;
+        isKB = true;
+        Vector3 dirKB = (transform.position - target).normalized * forceKB;
+        rb.linearVelocity = Vector3.zero;
+        rb.AddForce(dirKB,ForceMode2D.Impulse);
     }
 }
