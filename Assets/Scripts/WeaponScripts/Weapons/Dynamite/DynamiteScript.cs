@@ -2,6 +2,9 @@ using UnityEngine;
 
 public class DynamiteScript : WeaponShooterParent
 {
+    public float waitForBoom = 1f;
+    public float delayBetweenBoom = 0.5f;
+    
     
     private bool hasShot = false;
     
@@ -18,6 +21,8 @@ public class DynamiteScript : WeaponShooterParent
                 isActive = true;
             }
             CreateProjectile();
+            lastBulletShot.GetComponentInChildren<DynamiteBullet>().waitForExplosion = waitForBoom;
+            lastBulletShot.GetComponentInChildren<DynamiteBullet>().delayBetweenExplosion = delayBetweenBoom;
             lastBulletShot.GetComponentInChildren<BulletParent>().ChangeDirectionToRandom(lastBulletShot.transform,detectionDistance);
 
         
