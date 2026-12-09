@@ -157,6 +157,7 @@ MonoBehaviour:
   cooldown: 3
   durationEffect: 0.7
   timer: 0
+  detectionDistance: 100
   isActive: 0
   parent: {fileID: 2971827116015983563}
   gameManager: {fileID: 0}
@@ -348,6 +349,7 @@ MonoBehaviour:
   cooldown: 3
   durationEffect: 0.7
   timer: 0
+  detectionDistance: 100
   isActive: 0
   parent: {fileID: 2971827116015983563}
   gameManager: {fileID: 0}
