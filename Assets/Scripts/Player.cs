@@ -29,22 +29,6 @@ public class Player : MonoBehaviour
         { "playerLuck", 0 }
     };//si vous changez les noms de ça le jeu explose
     
-    //public List<string> upgradeNames = new List<string>
-    //{
-    //    "playerMaxHealth",
-    //    "playerSpeed",
-    //    "playerDamageModifier",
-    //    "playerAttackSpeedModifer",
-    //    "playerCritChance",
-    //    "playerCritDamage",
-    //    "playerAttackAreaSize",
-    //    "playerKnockback",
-    //    "playerRegeneration",
-    //    "playerArmor",
-    //    "playerEffectDuration",
-    //    "playerLuck"
-    //};
-    
     public float invincibilityTime;
     float invincibilityTimeRemaining;
 
@@ -64,6 +48,7 @@ public class Player : MonoBehaviour
     public string ennemiTag = "Ennemi";
     public string ennemiBulletTag = "EnnemiBullet";
 
+    public bool isFishing;
     public bool isOnFishingZone;
     public bool isOnShop;
 
@@ -75,10 +60,17 @@ public class Player : MonoBehaviour
     int rotationFix;
     
     public Image lifeBar;
+
+    public float passiveIncomeWait;
+    public float passiveIncomeWaitRemaining;
+
+    public List<int> passiveIncomeMoney = new List<int>();
     
     void Start()
     {
         health = statsDico["playerMaxHealth"];
+        
+        passiveIncomeWaitRemaining = passiveIncomeWait;
     }
 
     void Update()
@@ -86,13 +78,15 @@ public class Player : MonoBehaviour
         Mouvement();
 
         invincibilityTimeRemaining -= Time.deltaTime;
-
+        
         if (health <= 0)
         {
             gameManager.SaveTheGame();
             
             MenuManager.ReturnToMenu();
         }
+
+        NauseaPassiveIncome();
 
         PlayerRegen();
         
@@ -103,6 +97,7 @@ public class Player : MonoBehaviour
     {
         if (other.CompareTag(fishingZoneTag))
         {
+            isFishing = true;
             isOnFishingZone = true;
             
             zoneWhereIam = other;
@@ -123,6 +118,7 @@ public class Player : MonoBehaviour
     {
         if (other.CompareTag(fishingZoneTag))
         {
+            isFishing = false;
             isOnFishingZone = false;
             
             zoneWhereIam = null;
@@ -180,13 +176,13 @@ public class Player : MonoBehaviour
         transform.position += new Vector3(mouvement.x,mouvement.y, 0);
     }
 
-    void PlayerTakeDamage(float damageForce)
+    public void PlayerTakeDamage(float damageForce)
     {
         if (invincibilityTimeRemaining < 0)
         {
-            health -= damageForce - statsDico["playerArmor"];
             invincibilityTimeRemaining = invincibilityTime;
-
+            
+            health -= damageForce - statsDico["playerArmor"];
             boatSprite.GetComponent<Animation>().Play("player damage");
         }
     }
@@ -196,11 +192,25 @@ public class Player : MonoBehaviour
         regenTimeRemaining -= Time.deltaTime;
         if (regenTimeRemaining < 0 && health < statsDico["playerMaxHealth"])
         {
-            health += statsDico["playerRegeneration"];
-            
             regenTimeRemaining = regenTime;
             
+            health += statsDico["playerRegeneration"];
             boatSprite.GetComponent<Animation>().Play("player regen");
+        }
+    }
+
+    void NauseaPassiveIncome()
+    {
+        if (isOnFishingZone)
+        {
+            passiveIncomeWaitRemaining -= Time.deltaTime;
+        }
+        
+        if (passiveIncomeWaitRemaining < 0)
+        {
+            passiveIncomeWaitRemaining = passiveIncomeWait;
+
+            money += passiveIncomeMoney[gameManager.fishingManager.fishingUpgradeLevelsDico["nausea"]];
         }
     }
 }

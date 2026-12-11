@@ -57,6 +57,36 @@
                     "priority": 0
                 },
                 {
+                    "name": "Interaction 2",
+                    "type": "Button",
+                    "id": "bceb77fe-6f16-4640-8683-3372ab36160b",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Interaction 3",
+                    "type": "Button",
+                    "id": "2570ae29-7ded-49bd-938a-dc4b26aa189c",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Interaction 4",
+                    "type": "Button",
+                    "id": "63b49054-952a-42bb-8187-9b851cf7b98e",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
                     "name": "CallShop",
                     "type": "Button",
                     "id": "854eebe9-b882-41f4-a8d3-4bf3e9375775",
@@ -213,19 +243,8 @@
                 },
                 {
                     "name": "",
-                    "id": "9bf1e9d1-4bbf-452f-b46f-8d016717bdbe",
-                    "path": "<Keyboard>/enter",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Interaction",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "7dd0896a-144c-4487-bfbd-ebe2d4bdc358",
-                    "path": "<XInputController>/buttonSouth",
+                    "path": "<Gamepad>/buttonSouth",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -241,6 +260,72 @@
                     "processors": "",
                     "groups": "",
                     "action": "CallShop",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "59956599-3042-463a-89e5-f7e5614159a1",
+                    "path": "<Keyboard>/f",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Interaction 2",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "0dc2be27-a597-40d9-af77-935e07f142bf",
+                    "path": "<Gamepad>/buttonWest",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Interaction 2",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "96df4665-f30d-44d0-ba64-3a084c0d130e",
+                    "path": "<Keyboard>/h",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Interaction 3",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "66526353-ace3-4611-9d24-82bd36f5b56f",
+                    "path": "<Gamepad>/buttonEast",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Interaction 3",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "83ce43cd-1e22-41a6-8bfd-5ae20aaf723f",
+                    "path": "<Keyboard>/k",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Interaction 4",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "c5576691-d47d-445f-970f-e25e8c08ba5c",
+                    "path": "<Gamepad>/buttonNorth",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Interaction 4",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
