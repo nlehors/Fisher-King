@@ -23,44 +23,8 @@ public class WeaponManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        currentWeaponLevel = shopManager.weaponsDictionary[weaponKeyName];
-        if (currentWeaponLevel == 0)
-        {
-            normal.SetActive(false);
-            rare.SetActive(false);
-            epic.SetActive(false);
-            legendary.SetActive(false);
-        }
-        else if (currentWeaponLevel == 1)
-        {
-            normal.SetActive(true);
-            rare.SetActive(false);
-            epic.SetActive(false);
-            legendary.SetActive(false);
-        }
-        else if(currentWeaponLevel == 2)
-        {
-            normal.SetActive(false);
-            rare.SetActive(true);
-            epic.SetActive(false);
-            legendary.SetActive(false);
-        }
-        else if(currentWeaponLevel == 3)
-        {
-            normal.SetActive(false);
-            rare.SetActive(false);
-            epic.SetActive(true);
-            legendary.SetActive(false);
-        }
-        else if(currentWeaponLevel == 4)
-        {
-            normal.SetActive(false);
-            rare.SetActive(false);
-            epic.SetActive(false);
-            legendary.SetActive(true);
-        }
-        
-        else if(currentWeaponLevel <= 0)
+        currentWeaponLevel = shopManager.weaponsDico[weaponKeyName];
+        if(currentWeaponLevel <= 0)
         {
             currentWeaponLevel = 0;
         }
@@ -68,6 +32,11 @@ public class WeaponManager : MonoBehaviour
         {
             currentWeaponLevel = 4;
         }
+        
+        normal.SetActive(currentWeaponLevel == 1);
+        rare.SetActive(currentWeaponLevel == 2);
+        epic.SetActive(currentWeaponLevel == 3);
+        legendary.SetActive(currentWeaponLevel == 4);
         
     }
 }

@@ -70,7 +70,7 @@ public class Ennemi : MonoBehaviour
 
         if (dropMoney)
         {
-            gameManager.player.playerMoney += moneyLoot;
+            gameManager.player.money += moneyLoot;
         }
         
         Instantiate(xpPrefab,transform.position,transform.rotation); //j'ai ajouté un truc pour que ça spawn aux pos de l'ennemi

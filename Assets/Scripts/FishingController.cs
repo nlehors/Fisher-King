@@ -1,97 +1,130 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections.Generic;
 
 public class FishingController : MonoBehaviour
 {
     public Transform pointA;
     public Transform pointB;
-    public RectTransform[] safeZones;
-    public float moveSpeed = 100f;
+    public RectTransform SafeZoneRectTransform;
+    public float shrinkFactor;
+    public float moveSpeed;
     public GameObject fishingUI;
     public FishingManager fishingManager;
+    public Transform spawnPosition;
+
+    public int numberOfSteps;
+    public int numberOfErrorsAllowed;
+    int numberOfErrors;
     
-    private RectTransform pointerTransform;
-    private Vector3 targetPosition;
-    private int successCount = 0;
-    private int qteCount = 0;
+    public float bufferTime;
+    float bufferTimeLeft;
+    
+    Vector3 targetPosition;
+    private int successCount;
     
     public Player player;
     
     InputAction interaction = InputSystem.actions.FindAction("Interaction");
+
+    private List<InputAction> interactionList = new List<InputAction>
+    {
+        InputSystem.actions.FindAction("Interaction"),
+        InputSystem.actions.FindAction("Interaction 2"),
+        InputSystem.actions.FindAction("Interaction 3"),
+        InputSystem.actions.FindAction("Interaction 4"),
+    };
+    
+    List<float> thunderStormLevelStrenghtList = new List<float>
+    {
+        0,10,20,30
+    };
     
     void Start()
     {
-        pointerTransform = GetComponent<RectTransform>();
-        targetPosition = pointB.position;
-        for (int i = 0; i < safeZones.Length; i++)
-        {
-            safeZones[i].gameObject.SetActive(false);
-        }
-        safeZones[0].gameObject.SetActive(true);
         Restart();
     }
     
    public void QTE (FishingZone fishingZone)
     {
+        //mouvement
+        transform.localPosition = Vector3.MoveTowards(transform.localPosition, targetPosition,
+            (moveSpeed + fishingManager.fishingUpgradeLevelsDico["reel"]) * Time.deltaTime *
+            fishingUI.transform.localScale.x);
         
-        pointerTransform.position = Vector3.MoveTowards(pointerTransform.position, targetPosition, moveSpeed * Time.deltaTime*fishingUI.transform.localScale.x);
-
-        if (Vector3.Distance(pointerTransform.position, pointA.position) < 0.1f) 
+        if (Vector3.Distance(transform.localPosition, pointA.localPosition) < 1f) 
         {
-            targetPosition = pointB.position;
+            targetPosition = pointB.localPosition;
         }
-        else if (Vector3.Distance(pointerTransform.position, pointB.position) < 0.1f) 
+        else if (Vector3.Distance(transform.localPosition, pointB.localPosition) < 1f) 
         {
-            targetPosition = pointA.position;
+            targetPosition = pointA.localPosition;
         }
-       
-        if (interaction.WasReleasedThisDynamicUpdate())
+        //mouvement
+        
+        bufferTimeLeft -= Time.deltaTime;
+        if (bufferTimeLeft < 0)
         {
-            CheckSuccess();
-            qteCount++;
-            if (qteCount >= 3)
+            if (interactionList[fishingManager.inputIndex].WasReleasedThisDynamicUpdate())
             {
-                if (successCount>=1)
+                bufferTimeLeft = bufferTime;
+            
+                if (RectTransformUtility.RectangleContainsScreenPoint(SafeZoneRectTransform, transform.position, null))
+                {
+                    if (successCount <= numberOfSteps)
+                    {
+                        SafeZoneRectTransform.localScale = new Vector3(SafeZoneRectTransform.localScale.x*shrinkFactor,
+                            SafeZoneRectTransform.localScale.y, SafeZoneRectTransform.localScale.z);
+                    }
+                    
+                    successCount++;
+                    
+                    SafeZoneRectTransform.GetComponent<Animation>().Play("qte success");
+
+                    fishingManager.inputIndex =
+                        Random.Range(0, fishingManager.fishingUpgradeLevelsDico["tangle"] + 1);
+                }
+                else
+                {
+                    numberOfErrors++;
+
+                    if (numberOfErrors >= numberOfErrorsAllowed)
+                    {
+                        fishingUI.SetActive(false);
+                        player.isFishing = false;
+                        Restart();
+                    }
+                
+                    SafeZoneRectTransform.GetComponent<Animation>().Play("qte fail");
+
+                    if (fishingManager.fishingUpgradeLevelsDico["thunderStorm"] > 0)
+                    {
+                        player.PlayerTakeDamage(thunderStormLevelStrenghtList[fishingManager.fishingUpgradeLevelsDico["thunderStorm"]]);
+                    }
+                }
+
+                if (successCount >= numberOfSteps + fishingManager.fishingUpgradeLevelsDico["bigBait"])
                 {
                     fishingManager.FishingSucess(fishingZone);
-                }
                 
-                fishingUI.SetActive(false);
-                player.isOnFishingZone = false;
-                Restart();
+                    fishingUI.SetActive(false);
+                    player.isFishing = false;
+                    Restart();
+                }
             }
-        }
-    }
-   
-    void CheckSuccess()
-    {
-        if (RectTransformUtility.RectangleContainsScreenPoint(safeZones[successCount], pointerTransform.position, null)) 
-        {
-            safeZones[successCount].gameObject.SetActive(false);
-            successCount++;
-
-            if (successCount < safeZones.Length)
-            {
-                safeZones[successCount].gameObject.SetActive(true);
-            }
-
         }
     }
     
     public void Restart()
     {
-        if (!player.isOnFishingZone)
-        {
-            qteCount = 0;
-            successCount = 0;
-            
-            for (int i = 0; i < safeZones.Length; i++)
-            {
-                safeZones[i].gameObject.SetActive(false);
-            }
-            safeZones[0].gameObject.SetActive(true);
-        }
-    }    
+        transform.localPosition = spawnPosition.localPosition;
+        targetPosition = pointB.localPosition;
+
+        numberOfErrors = 0;
+        successCount = 0;
+        
+        SafeZoneRectTransform.localScale = new Vector3(1, SafeZoneRectTransform.localScale.y, SafeZoneRectTransform.localScale.z);
+    }
 }
 
 //[Intro]

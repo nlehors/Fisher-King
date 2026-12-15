@@ -87,7 +87,7 @@ public class GameManager : MonoBehaviour
     
     void Update()
     {
-        moneyDisplay.text = "Money : " + player.playerMoney;
+        moneyDisplay.text = "Money : " + player.money;
         
         timeOfRun += Time.deltaTime;
         timeOfRunDisplay.text = (int)timeOfRun / 60 + ":" + math.round(timeOfRun) % 60;

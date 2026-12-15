@@ -5,7 +5,7 @@ using UnityEngine.UIElements;
 
 public class BullshitFishCollection : MonoBehaviour
 {
-    public Dictionary<string, List<int>> FishDictionary = new Dictionary<string, List<int>>
+    public Dictionary<string, List<int>> dictionary = new Dictionary<string, List<int>>
     {
         {
             "fishIndex", new List<int>
@@ -62,7 +62,7 @@ public class BullshitFishCollection : MonoBehaviour
         },
     };
 
-    public List<string> fishNameList = new List<string>
+    public List<string> nameList = new List<string>
     {
         "Cat Fish", "Flounder", "Tuna", "Pufferfish", "Lionfish", "piranha", "Flying Fish", "Swordfish", "Tiger Shark",
         "Grouper", "anglerfish", "Sunfish",
@@ -75,14 +75,14 @@ public class BullshitFishCollection : MonoBehaviour
         "Grouper LEGENDARY", "anglerfish LEGENDARY", "Sunfish LEGENDARY",
     };
 
-    public List<Texture> fishImagesList = new List<Texture>(48);
+    public List<Texture> imagesList = new List<Texture>(48);
 
-    public List<string> fishSourceNameList = new List<string>
+    public List<string> sourceNameList = new List<string>
     {
         "Green","Red","Blue","Yellow"
     };
     
-    public List<string> fishBuffNameList = new List<string>
+    public List<string> buffTextList = new List<string>
     {
         "max Health",
         "player speed",
@@ -98,8 +98,57 @@ public class BullshitFishCollection : MonoBehaviour
         "luck"
     };
     
-    public List<string> fishRarityNameList = new List<string>
+    public List<string> rarityNameList = new List<string>
     {
         "Common","Rare","Epic","Legendary"
+    };
+
+    public Dictionary<string, List<int>> buffStrenghtByRarity = new Dictionary<string, List<int>>
+    {
+        {"playerMaxHealth", new List<int>           {10,15,25,35}},
+        {"playerSpeed", new List<int>               {3 ,5 ,10,15}},
+        {"playerDamageModifier", new List<int>      {1 ,3 ,6 ,10}},
+        {"playerAttackSpeedModifer", new List<int>  {3 ,5 ,10,15}},
+        
+        {"playerCritChance", new List<int>          {1 ,3 ,5 ,10}},
+        {"playerCritDamage", new List<int>          {5 ,10,20,30}},
+        {"playerAttackAreaSize", new List<int>      {3 ,5 ,10,15}},
+        {"playerKnockback", new List<int>           {3 ,5 ,7 ,10}},
+        
+        {"playerRegeneration", new List<int>        {1 ,3 ,6 ,10}},
+        {"playerArmor", new List<int>               {1 ,3 ,6 ,10}},
+        {"playerEffectDuration", new List<int>      {3 ,5 ,10,15}},
+        {"playerLuck", new List<int>                {1 ,3 ,5 ,10}}
+    };
+    
+    public List<string> upgradeNames = new List<string>
+    {
+        "playerMaxHealth",
+        "playerSpeed",
+        "playerDamageModifier",
+        "playerAttackSpeedModifer",
+        "playerCritChance",
+        "playerCritDamage",
+        "playerAttackAreaSize",
+        "playerKnockback",
+        "playerRegeneration",
+        "playerArmor",
+        "playerEffectDuration",
+        "playerLuck"
+    };
+    
+    public Dictionary<string, List<int>> weaponsClassBuff = new Dictionary<string, List<int>>
+    {
+        {"playerMaxHealth", new List<int>           {10,15,25,35}},
+        {"playerSpeed", new List<int>               {3 ,5 ,10,15}},
+        {"playerDamageModifier", new List<int>      {1 ,3 ,6 ,10}},
+        
+        {"playerAttackSpeedModifer", new List<int>  {3 ,5 ,10,15}},
+        {"playerCritChance", new List<int>          {1 ,3 ,5 ,10}},
+        {"playerCritDamage", new List<int>          {5 ,10,20,30}},
+        
+        {"playerAttackAreaSize", new List<int>      {3 ,5 ,10,15}},
+        {"playerKnockback", new List<int>           {3 ,5 ,7 ,10}},
+        {"playerRegeneration", new List<int>        {1 ,3 ,6 ,10}}
     };
 }

@@ -2,19 +2,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
-using Unity.VisualScripting;
-
-using System;
-using UnityEngine;
-
-using System.Collections.Generic;
-using TMPro;
-using Unity.Mathematics;
 using Random = UnityEngine.Random;
 
 public class FishingManager : MonoBehaviour
 {
     public GameObject fishingUI;
+    public GameObject fishingInterface;
     public FishingController fishingController;
     
     [SerializeField] private List<FishData> fishDataList;
@@ -30,7 +23,7 @@ public class FishingManager : MonoBehaviour
     
     GameObject activeFishingZone;
     
-    public BullshitFishCollection fishEncyclopedy;
+    public BullshitFishCollection fish;
     
     public List<int> gottenFishList = new List<int>();
 
@@ -45,6 +38,51 @@ public class FishingManager : MonoBehaviour
     public GameObject fishImage;
 
     public int FishZoneNumberOfUse;
+
+    public float fishingInterfaceTimeOnScreen;
+    float fishingInterfaceTimer;
+    
+    public Dictionary <string,int> fishingUpgradeLevelsDico = new Dictionary <string,int> {
+        { "nausea", 0 },
+        { "tangle", 0 },
+        { "turbulence", 0 },
+        { "bobber", 0 },
+        
+        { "reel", 0 },
+        { "lowTide", 0 },
+        { "bigBait", 0 },
+        { "thunderStorm", 0 }
+    };//si vous changez les noms de ça le jeu explose
+
+    List<float> nauseaLevelStrenghtList = new List<float>
+    {
+        0,100,200,500
+    };
+
+    List<float> turbulenceLevelStrenghtList = new List<float>
+    {
+        0,0.1f,0.2f,0.5f
+    };
+
+    List<float> bobberLevelStrenghtList = new List<float>
+    {
+        0,25,50,100
+    };
+
+    public List<Transform> nauseaPointList = new List<Transform>(3);
+    Vector3 nauseaTargetPosition;
+    
+    public Transform safeZoneParent;
+    
+    public float turbulenceScaleMin;
+    bool shrinking;
+
+    public int bobberRadius;
+    bool goingRight;
+    
+    public int inputIndex;
+
+    public List<GameObject> inputDisplayList = new List<GameObject>();
     
     private void Start()
     {
@@ -53,32 +91,44 @@ public class FishingManager : MonoBehaviour
 
     void Update()
     {
-        fishingUI.SetActive(player.isOnFishingZone);
-        if (player.isOnFishingZone)
+        fishingUI.SetActive(player.isFishing);
+        for (int i = 0; i < inputDisplayList.Count; i++)
+        {
+            inputDisplayList[i].SetActive(i == inputIndex);
+        }
+        
+        if (player.isFishing)
         {
             fishingController.QTE(player.zoneWhereIam.gameObject.GetComponent<FishingZone>());
+            
+            Nausea();
+            Turbulence();
+            Bobber();
         }
         else
         {
             fishingController.Restart();
+            SideEffectsReset();
+        }
+        
+        if (gotAfishUi.activeInHierarchy)
+        {
+            fishingInterfaceTimer -= Time.deltaTime;
+        }
+        if (fishingInterfaceTimer < 0)
+        {
+            FishInterfaceDeactivate();
         }
     }
 
-    public void GotAFishInterfaceActivate(int fishIndex)
-    {
-        Time.timeScale = 0;
-        gotAfishUi.SetActive(true);
-    }
-    
     public void FishInterfaceDeactivate()
     {
-        Time.timeScale = 1;
         gotAfishUi.SetActive(false);
     }
 
     public void FishingSucess(FishingZone fishingZone)
     {
-        int fishRarity = Random.Range(1, commonChances + rareChances + epicChances + legendaryChances + 1);
+        int fishRarity = Random.Range(0, commonChances + rareChances + epicChances + legendaryChances);
 
         if (fishRarity < commonChances)
         {
@@ -101,21 +151,105 @@ public class FishingManager : MonoBehaviour
         {
             Debug.Log("bizarre : " + fishRarity);
         }
-
-        player.playerMoney += GoldLootList[fishRarity];
-        
         int fishIndex = (12 * fishRarity) + (3 * fishingZone.fishingZoneColorType) + Random.Range(0, 3);
+        
+        player.money += GoldLootList[fishRarity];
+        
+        player.statsDico[fish.upgradeNames[fish.dictionary["fishStatBuffed"][fishIndex]]] +=
+            fish.buffStrenghtByRarity[fish.upgradeNames[fish.dictionary["fishStatBuffed"][fishIndex]]][fishRarity];
         
         gottenFishList.Add(fishIndex);
         
-        fishImage.GetComponent<RawImage>().texture = fishEncyclopedy.fishImagesList[fishIndex];
-        fishName.text = fishEncyclopedy.fishNameList[fishIndex];
-        upgradeText.text = fishEncyclopedy.fishBuffNameList[fishEncyclopedy.FishDictionary["fishStatBuffed"][fishIndex]];
+        fishImage.GetComponent<RawImage>().texture = fish.imagesList[fishIndex];
+        fishName.text = fish.nameList[fishIndex];
+        upgradeText.text = fish.buffTextList[fish.dictionary["fishStatBuffed"][fishIndex]];
         
-        player.playerStatsDictionary[player.upgradeNames[fishEncyclopedy.FishDictionary["fishStatBuffed"][fishIndex]]]++;
+        gotAfishUi.SetActive(true);
         
-        GotAFishInterfaceActivate(fishIndex);
-
+        fishingInterfaceTimer = fishingInterfaceTimeOnScreen;
+        
         fishingZone.numberOfUtilisationUsed++;
+    }
+
+    void Nausea()
+    {
+        fishingInterface.transform.localPosition = Vector3.MoveTowards(fishingInterface.transform.localPosition, nauseaTargetPosition,
+            nauseaLevelStrenghtList[fishingUpgradeLevelsDico["nausea"]] * Time.deltaTime);
+        
+        if (Vector3.Distance(fishingInterface.transform.localPosition, nauseaPointList[0].localPosition) < 0.1f)
+        {
+            nauseaTargetPosition = nauseaPointList[1].localPosition;
+        }
+        else if (Vector3.Distance(fishingInterface.transform.localPosition, nauseaPointList[1].localPosition) < 0.1f) 
+        {
+            nauseaTargetPosition = nauseaPointList[2].localPosition;
+        }
+        else if (Vector3.Distance(fishingInterface.transform.localPosition, nauseaPointList[2].localPosition) < 0.1f) 
+        {
+            nauseaTargetPosition = nauseaPointList[0].localPosition;
+        }
+    }
+
+    void Turbulence()
+    {
+        if (shrinking)
+        {
+            if (safeZoneParent.localScale.x >= turbulenceScaleMin)
+            {
+                safeZoneParent.localScale -= new Vector3(turbulenceLevelStrenghtList[fishingUpgradeLevelsDico["turbulence"]] * Time.deltaTime, 0, 0);
+            }
+            else
+            {
+                shrinking = false;
+            }
+        }
+        else
+        {
+            if (safeZoneParent.localScale.x <= 1)
+            {
+                safeZoneParent.localScale += new Vector3(turbulenceLevelStrenghtList[fishingUpgradeLevelsDico["turbulence"]] * Time.deltaTime, 0, 0);
+            }
+            else
+            {
+                shrinking = true;
+            }
+        }
+    }
+    
+    void Bobber()
+    {
+        if (goingRight)
+        {
+            if (safeZoneParent.localPosition.x <= bobberRadius)
+            {
+                safeZoneParent.localPosition += new Vector3(bobberLevelStrenghtList[fishingUpgradeLevelsDico["bobber"]] * Time.deltaTime, 0, 0);
+            }
+            else
+            {
+                goingRight = false;
+            }
+        }
+        else
+        {
+            if (safeZoneParent.localPosition.x >= -bobberRadius)
+            {
+                safeZoneParent.localPosition -= new Vector3(bobberLevelStrenghtList[fishingUpgradeLevelsDico["bobber"]] * Time.deltaTime, 0, 0);
+            }
+            else
+            {
+                goingRight = true;
+            }
+        }
+    }
+    
+    void SideEffectsReset()
+    {
+        fishingInterface.transform.localPosition = new Vector3(0, 0, 0);
+        nauseaTargetPosition = nauseaPointList[Random.Range(0,3)].localPosition;
+        
+        safeZoneParent.localScale = new Vector3(1, 1, 1);
+        shrinking = false;
+        
+        safeZoneParent.localPosition = new Vector3(0, 0, 0);
     }
 }
