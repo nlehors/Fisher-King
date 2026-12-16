@@ -8,6 +8,7 @@ using UnityEngine.InputSystem;
 public class Player : MonoBehaviour
 {
     public GameManager gameManager;
+    public FishingManager fishingManager;
     
     float health;
     public float baseDamage = 5;//à remplacer
@@ -28,6 +29,8 @@ public class Player : MonoBehaviour
         { "playerEffectDuration", 0 },
         { "playerLuck", 0 }
     };//si vous changez les noms de ça le jeu explose
+    
+    public float dammageBuff;
     
     public float invincibilityTime;
     float invincibilityTimeRemaining;
@@ -81,9 +84,7 @@ public class Player : MonoBehaviour
         
         if (health <= 0)
         {
-            gameManager.SaveTheGame();
-            
-            MenuManager.ReturnToMenu();
+            gameManager.EndOfRun();
         }
 
         NauseaPassiveIncome();
@@ -101,6 +102,8 @@ public class Player : MonoBehaviour
             isOnFishingZone = true;
             
             zoneWhereIam = other;
+
+            dammageBuff = fishingManager.bobberBonusList[fishingManager.fishingUpgradeLevelsDico["bobber"]];//mettre une anim avec ?
         }
         else if (other.CompareTag(shopTag))
         {
@@ -122,6 +125,8 @@ public class Player : MonoBehaviour
             isOnFishingZone = false;
             
             zoneWhereIam = null;
+
+            dammageBuff = 1;
         }
         else if (other.CompareTag(shopTag))
         {
@@ -170,7 +175,10 @@ public class Player : MonoBehaviour
 
         if (moveLeft.IsPressed() || moveRight.IsPressed() || moveUp.IsPressed() || moveDown.IsPressed())
         {
-            boatSprite.transform.rotation = Quaternion.Euler(0, 0, Vector2.Angle(new Vector2(0, 1), mouvement) * rotationFix);
+            if (Time.timeScale != 0)
+            {
+                boatSprite.transform.rotation = Quaternion.Euler(0, 0, Vector2.Angle(new Vector2(0, 1), mouvement) * rotationFix);
+            }
         }
         
         transform.position += new Vector3(mouvement.x,mouvement.y, 0);

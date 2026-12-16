@@ -24,7 +24,7 @@ public class NewShopManager : MonoBehaviour
     
     List<bool> buttonWasUsedList = new List<bool> { false, false, false };
     
-    List<int> randomButtonList = new List<int>{ 0, 0, 0 };
+    List<int> randomButtonList = new List<int>{0,0,0};
     
     public Dictionary <string,float> weaponsDico = new Dictionary <string,float> {
         { "katana", 0 },
@@ -177,23 +177,6 @@ public class NewShopManager : MonoBehaviour
     
     void Update()
     {
-        //openShopUI.SetActive(player.isOnShop);
-        
-        /*
-        if (shopActive)
-        {
-            openShopUI.SetActive(false);
-        }
-        else
-        {
-            openShopUI.SetActive(Player.isOnShop);
-        }
-
-        if (interaction.WasPerformedThisFrame() && Player.isOnShop && !shopActive)
-        {
-            ShopActivate(Player.zoneWhereIam.gameObject);
-        }*/
-
         if (callShop.WasPerformedThisFrame() && !shopActive)
         {
             shopActive = true;
@@ -205,6 +188,10 @@ public class NewShopManager : MonoBehaviour
 
     public void ShopActivateFromAnywhere()//not tested
     {
+        Time.timeScale = 0;
+        shopUI.SetActive(true);
+        openShopUI.SetActive(false);
+        
         List<int> indexMadnessInst = new List<int>();
         
         if (IsMaxNumberOfWeaponsReached)
@@ -241,40 +228,11 @@ public class NewShopManager : MonoBehaviour
             }
             else
             {
-                buttonList[i].GetComponentInChildren<TMP_Text>().text = "nothing";
-                costIndicatorsList[i].text = "out of order";
+                buttonList[i].GetComponentInChildren<TMP_Text>().text = "out of stocks";
+                costIndicatorsList[i].text = "out of stocks";
             }
-
-            Time.timeScale = 0;
-            shopUI.SetActive(true);
-            openShopUI.SetActive(false);
         }
     }
-    
-    /*
-    public void ShopActivate(GameObject shop)
-    {
-        randomButton1 = Random.Range(0, weaponsDictionary.Count);
-        randomButton2 = Random.Range(0, weaponsDictionary.Count);
-        //while (randomButton1 == randomButton2)
-        //{
-        //    randomButton2 = Random.Range(0, weaponsDictionary.Count);
-        //}
-        randomButton3 = Random.Range(0, weaponsDictionary.Count);
-        //while (randomButton1 == randomButton3 | randomButton2 == randomButton3)
-        //{
-        //    randomButton2 = Random.Range(0, weaponsDictionary.Count);
-        //}
-            
-        button1.text = shopWeaponTextList[randomButton1] + " cost : "+ weaponsCostDictionary[weaponsNames[randomButton1]];
-        button2.text = shopWeaponTextList[randomButton2] + " cost : "+ weaponsCostDictionary[weaponsNames[randomButton2]];
-        button3.text = shopWeaponTextList[randomButton3] + " cost : "+ weaponsCostDictionary[weaponsNames[randomButton3]];
-        
-        Time.timeScale = 0;
-        shopUI.SetActive(true);
-        openShopUI.SetActive(false);
-        activeShop = shop;
-    }*/
     
     public void ShopDeactivate()
     {

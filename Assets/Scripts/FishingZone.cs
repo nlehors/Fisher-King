@@ -10,9 +10,13 @@ public class FishingZone : MonoBehaviour
     
     public FishingManager fishingManager;
 
+    Vector3 originalScale;
+
     private void Start()
     {
         fishingManager = GetComponentInParent<FishingManager>();
+
+        originalScale = new Vector3(transform.localScale.x, transform.localScale.x,transform.localScale.z);
     }
 
     public void Update()
@@ -21,7 +25,7 @@ public class FishingZone : MonoBehaviour
         gameObject.GetComponent<CircleCollider2D>().enabled = isActive;
         gameObject.transform.GetChild(0).gameObject.SetActive(isActive);
         
-        if (numberOfUtilisationUsed >= fishingManager.FishZoneNumberOfUse && isActive)
+        if (numberOfUtilisationUsed >= fishingManager.FishZoneNumberOfUse + fishingManager.fishingUpgradeLevelsDico["lowTide"] && isActive)
         {
             isActive = false;
             deactivationTimer = fishingManager.fishingZoneCooldown;
@@ -29,7 +33,8 @@ public class FishingZone : MonoBehaviour
 
         if (!isActive)
         {
-            deactivationTimer -= Time.deltaTime;
+            deactivationTimer -= Time.deltaTime *
+                                 fishingManager.reelBonusList[fishingManager.fishingUpgradeLevelsDico["reel"]];
             
             if (deactivationTimer <= 0)
             {
@@ -37,6 +42,12 @@ public class FishingZone : MonoBehaviour
                 isActive = true;
             }
         }
+
+        transform.localScale =
+            new Vector3(
+                originalScale.x * fishingManager.turbulenceBonusList[fishingManager.fishingUpgradeLevelsDico["turbulence"]],
+                originalScale.y * fishingManager.turbulenceBonusList[fishingManager.fishingUpgradeLevelsDico["turbulence"]],
+                originalScale.z);
     }
 }
 

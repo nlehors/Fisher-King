@@ -5,6 +5,8 @@ using TMPro;
 using Unity.Mathematics;
 using Random = UnityEngine.Random;
 
+using UnityEngine.InputSystem;
+
 public class GameManager : MonoBehaviour
 {
     public Player player;
@@ -43,10 +45,10 @@ public class GameManager : MonoBehaviour
     {
         {"ennemiNumber",       new List<int>{3 ,10,15,25,35,50,60,70,80,90,50}},
         {"interval",           new List<int>{15,15,10,10,10,10,10,10,10,10,15}},
-        {"numberOfEnnemiTypes",new List<int>{1 ,1 ,1 ,2 ,2 ,2 ,3 ,3 ,3 ,3 ,3}},
-        {"numberOfElite1",     new List<int>{0 ,0 ,1 ,0 ,0 ,1 ,0 ,2 ,0 ,0 ,1}},
-        {"numberOfElite2",     new List<int>{0 ,0 ,0 ,0 ,0 ,1 ,0 ,1 ,2 ,0 ,1}},
-        {"numberOfElite3",     new List<int>{0 ,0 ,0 ,0 ,0 ,0 ,0 ,0 ,0 ,1 ,1}},
+        {"numberOfEnnemiTypes",new List<int>{1 ,1 ,1 ,2 ,2 ,2 ,3 ,3 ,3 ,3 ,3 }},
+        {"numberOfElite1",     new List<int>{0 ,0 ,1 ,0 ,0 ,1 ,0 ,2 ,0 ,0 ,1 }},
+        {"numberOfElite2",     new List<int>{0 ,0 ,0 ,0 ,0 ,1 ,0 ,1 ,2 ,0 ,1 }},
+        {"numberOfElite3",     new List<int>{0 ,0 ,0 ,0 ,0 ,0 ,0 ,0 ,0 ,1 ,1 }},
     };
     
     //save data
@@ -65,8 +67,6 @@ public class GameManager : MonoBehaviour
     [Space(20f)]
     public TMP_Text moneyDisplay;
     
-    [SerializeField] GameObject uiWin;
-    
     public TMP_Text timeOfRunDisplay;
     
     float timeOfRun;
@@ -77,10 +77,22 @@ public class GameManager : MonoBehaviour
 
     public SaveManager saveManager;
     
+    public GameObject endOfRunUI;
+    public TMP_Text winOrLose;
+
+    string secondsDisplay;
+    string minutesDisplay;
+
+    public GameObject pauseUi;
+    
+    InputAction pauseButton = InputSystem.actions.FindAction("Pause");
+    
     //fonctions
     void Start()
     {
-        uiWin.SetActive(false);
+        pauseUi.SetActive(false);
+        
+        endOfRunUI.SetActive(false);
 
         ennemiSpawningRadius = new Vector2((float)Screen.width / (float)Screen.height * mainCamera.orthographicSize, mainCamera.orthographicSize);
     }
@@ -90,19 +102,24 @@ public class GameManager : MonoBehaviour
         moneyDisplay.text = "Money : " + player.money;
         
         timeOfRun += Time.deltaTime;
-        timeOfRunDisplay.text = (int)timeOfRun / 60 + ":" + math.round(timeOfRun) % 60;
+        
+        CleanTimeDisplay();
         
         EnnemiSpawnPatern();
 
         if (isBossKilled)
         {
-            Time.timeScale = 0;
-            uiWin.SetActive(true);
+            EndOfRun();
         }
 
         if (waveNumber < lastWaveNumber)
         {
             waveNumber = (int)timeOfRun / (int)waveIntervalTime;
+        }
+
+        if (pauseButton.IsPressed())
+        {
+            Pause();
         }
     }
     
@@ -225,6 +242,54 @@ public class GameManager : MonoBehaviour
         }
         
         SaveSystem.SaveData(saveManager);
+    }
+
+    public void EndOfRun()
+    {
+        Time.timeScale = 0;
+        
+        if (isBossKilled)
+        {
+            winOrLose.text = "You Won !";
+        }
+        else
+        {
+            winOrLose.text = "You Lost";
+        }
+        endOfRunUI.SetActive(true);
+        
+        SaveTheGame();
+    }
+
+    public void CleanTimeDisplay()
+    {
+        secondsDisplay = "" + (int)timeOfRun % 60;
+        if (secondsDisplay.Length == 1)
+        {
+            secondsDisplay = "0" + secondsDisplay;
+        }
+
+        minutesDisplay = "" + (int)timeOfRun / 60;
+        if (minutesDisplay.Length == 1)
+        {
+            minutesDisplay = "0" + minutesDisplay;
+        }
+        
+        timeOfRunDisplay.text = minutesDisplay + ":" + secondsDisplay;
+    }
+
+    public void Pause()
+    {
+        Time.timeScale = 0;
+        
+        pauseUi.SetActive(true);
+    }
+    
+    public void EndPause()
+    {
+        Time.timeScale = 1;
+        
+        pauseUi.SetActive(false);
     }
 }
 
