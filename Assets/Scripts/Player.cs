@@ -29,8 +29,8 @@ public class Player : MonoBehaviour
         { "playerEffectDuration", 0 },
         { "playerLuck", 0 }
     };//si vous changez les noms de ça le jeu explose
-    
-    public float dammageBuff;
+
+    public float dammageBuff = 1;
     
     public float invincibilityTime;
     float invincibilityTimeRemaining;
