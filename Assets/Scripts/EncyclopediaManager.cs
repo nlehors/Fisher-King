@@ -47,7 +47,7 @@ public class EncyclopediaManager : MonoBehaviour
 
         for (int i = 0; i < fishPanelList.Count; i++)
         {
-            fishPanelList[i].GetComponentInChildren<RawImage>().texture = fishEncyclopedy.fishImagesList[i + page * fishPanelList.Count];
+            fishPanelList[i].GetComponentInChildren<RawImage>().texture = fishEncyclopedy.imagesList[i + page * fishPanelList.Count];
             
             TMP_Text[] textList = fishPanelList[i].GetComponentsInChildren<TMP_Text>();
             
@@ -55,10 +55,10 @@ public class EncyclopediaManager : MonoBehaviour
             {
                 fishPanelList[i].GetComponentInChildren<RawImage>().color = new Color(1, 1, 1, 1);
                 //fishPanelList[i].GetComponentInChildren<TMP_Text>().text = fishEncyclopedy.fishNameList[i + page * fishPanelList.Count];
-                textList[0].text = fishEncyclopedy.fishNameList[i + page * fishPanelList.Count];
-                textList[1].text = fishEncyclopedy.fishSourceNameList[fishEncyclopedy.FishDictionary["fishSource"][i + page * fishPanelList.Count]];
-                textList[1].text = fishEncyclopedy.fishBuffNameList[fishEncyclopedy.FishDictionary["fishStatBuffed"][i + page * fishPanelList.Count]];
-                textList[1].text = fishEncyclopedy.fishRarityNameList[fishEncyclopedy.FishDictionary["fishRarity"][i + page * fishPanelList.Count]];
+                textList[0].text = fishEncyclopedy.nameList[i + page * fishPanelList.Count];
+                textList[1].text = fishEncyclopedy.sourceNameList[fishEncyclopedy.dictionary["fishSource"][i + page * fishPanelList.Count]];
+                textList[1].text = fishEncyclopedy.buffTextList[fishEncyclopedy.dictionary["fishStatBuffed"][i + page * fishPanelList.Count]];
+                textList[1].text = fishEncyclopedy.rarityNameList[fishEncyclopedy.dictionary["fishRarity"][i + page * fishPanelList.Count]];
             }
             else
             {

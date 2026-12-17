@@ -8,11 +8,12 @@ using UnityEngine.InputSystem;
 public class Player : MonoBehaviour
 {
     public GameManager gameManager;
+    public FishingManager fishingManager;
     
-    float playerHealth;
+    float health;
     public float baseDamage = 5;//à remplacer
     
-    [SerializeField] public Dictionary <string,float> playerStatsDictionary = new Dictionary <string,float> {
+    [SerializeField] public Dictionary <string,float> statsDico = new Dictionary <string,float> {
         { "playerMaxHealth", 0 },
         { "playerSpeed", 0 },
         
@@ -28,22 +29,8 @@ public class Player : MonoBehaviour
         { "playerEffectDuration", 0 },
         { "playerLuck", 0 }
     };//si vous changez les noms de ça le jeu explose
-    
-    public List<string> upgradeNames = new List<string>
-    {
-        "playerMaxHealth",
-        "playerSpeed",
-        "playerDamageModifier",
-        "playerAttackSpeedModifer",
-        "playerCritChance",
-        "playerCritDamage",
-        "playerAttackAreaSize",
-        "playerKnockback",
-        "playerRegeneration",
-        "playerArmor",
-        "playerEffectDuration",
-        "playerLuck"
-    };
+
+    public float dammageBuff = 1;
     
     public float invincibilityTime;
     float invincibilityTimeRemaining;
@@ -51,7 +38,7 @@ public class Player : MonoBehaviour
     public float regenTime;
     public float regenTimeRemaining;
 
-    public int playerMoney;
+    public int money;
 
     InputAction moveLeft = InputSystem.actions.FindAction("MoveLeft");
     InputAction moveRight = InputSystem.actions.FindAction("MoveRight");
@@ -64,6 +51,7 @@ public class Player : MonoBehaviour
     public string ennemiTag = "Ennemi";
     public string ennemiBulletTag = "EnnemiBullet";
 
+    public bool isFishing;
     public bool isOnFishingZone;
     public bool isOnShop;
 
@@ -75,10 +63,17 @@ public class Player : MonoBehaviour
     int rotationFix;
     
     public Image lifeBar;
+
+    public float passiveIncomeWait;
+    public float passiveIncomeWaitRemaining;
+
+    public List<int> passiveIncomeMoney = new List<int>();
     
     void Start()
     {
-        playerHealth = playerStatsDictionary["playerMaxHealth"];
+        health = statsDico["playerMaxHealth"];
+        
+        passiveIncomeWaitRemaining = passiveIncomeWait;
     }
 
     void Update()
@@ -86,26 +81,29 @@ public class Player : MonoBehaviour
         Mouvement();
 
         invincibilityTimeRemaining -= Time.deltaTime;
-
-        if (playerHealth <= 0)
+        
+        if (health <= 0)
         {
-            gameManager.SaveTheGame();
-            
-            MenuManager.ReturnToMenu();
+            gameManager.EndOfRun();
         }
+
+        NauseaPassiveIncome();
 
         PlayerRegen();
         
-        lifeBar.fillAmount = playerHealth / playerStatsDictionary["playerMaxHealth"];
+        lifeBar.fillAmount = health / statsDico["playerMaxHealth"];
     }
     
     void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag(fishingZoneTag))
         {
+            isFishing = true;
             isOnFishingZone = true;
             
             zoneWhereIam = other;
+
+            dammageBuff = fishingManager.bobberBonusList[fishingManager.fishingUpgradeLevelsDico["bobber"]];//mettre une anim avec ?
         }
         else if (other.CompareTag(shopTag))
         {
@@ -123,9 +121,12 @@ public class Player : MonoBehaviour
     {
         if (other.CompareTag(fishingZoneTag))
         {
+            isFishing = false;
             isOnFishingZone = false;
             
             zoneWhereIam = null;
+
+            dammageBuff = 1;
         }
         else if (other.CompareTag(shopTag))
         {
@@ -170,23 +171,26 @@ public class Player : MonoBehaviour
             mouvement.y = - 1;
         }
 
-        mouvement = Vector2.Normalize(mouvement) * playerStatsDictionary["playerSpeed"] * Time.deltaTime;
+        mouvement = Vector2.Normalize(mouvement) * statsDico["playerSpeed"] * Time.deltaTime;
 
         if (moveLeft.IsPressed() || moveRight.IsPressed() || moveUp.IsPressed() || moveDown.IsPressed())
         {
-            boatSprite.transform.rotation = Quaternion.Euler(0, 0, Vector2.Angle(new Vector2(0, 1), mouvement) * rotationFix);
+            if (Time.timeScale != 0)
+            {
+                boatSprite.transform.rotation = Quaternion.Euler(0, 0, Vector2.Angle(new Vector2(0, 1), mouvement) * rotationFix);
+            }
         }
         
         transform.position += new Vector3(mouvement.x,mouvement.y, 0);
     }
 
-    void PlayerTakeDamage(float damageForce)
+    public void PlayerTakeDamage(float damageForce)
     {
         if (invincibilityTimeRemaining < 0)
         {
-            playerHealth -= damageForce;
             invincibilityTimeRemaining = invincibilityTime;
-
+            
+            health -= damageForce - statsDico["playerArmor"];
             boatSprite.GetComponent<Animation>().Play("player damage");
         }
     }
@@ -194,13 +198,27 @@ public class Player : MonoBehaviour
     void PlayerRegen()
     {
         regenTimeRemaining -= Time.deltaTime;
-        if (regenTimeRemaining < 0 && playerHealth < playerStatsDictionary["playerMaxHealth"])
+        if (regenTimeRemaining < 0 && health < statsDico["playerMaxHealth"])
         {
-            playerHealth += playerStatsDictionary["playerRegeneration"];
-            
             regenTimeRemaining = regenTime;
             
+            health += statsDico["playerRegeneration"];
             boatSprite.GetComponent<Animation>().Play("player regen");
+        }
+    }
+
+    void NauseaPassiveIncome()
+    {
+        if (isOnFishingZone)
+        {
+            passiveIncomeWaitRemaining -= Time.deltaTime;
+        }
+        
+        if (passiveIncomeWaitRemaining < 0)
+        {
+            passiveIncomeWaitRemaining = passiveIncomeWait;
+
+            money += passiveIncomeMoney[gameManager.fishingManager.fishingUpgradeLevelsDico["nausea"]];
         }
     }
 }

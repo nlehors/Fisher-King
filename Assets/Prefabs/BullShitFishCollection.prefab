@@ -44,7 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50ce86b29aedec848b3667ffa3a2e5b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BullshitFishCollection
-  fishNameList:
+  nameList:
   - Cat Fish
   - Flounder
   - Tuna
@@ -93,7 +93,7 @@ MonoBehaviour:
   - Grouper LEGENDARY
   - anglerfish LEGENDARY
   - Sunfish LEGENDARY
-  fishImagesList:
+  imagesList:
   - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
   - {fileID: 2800000, guid: 1e19615890bc630469a323d2616d5524, type: 3}
   - {fileID: 2800000, guid: 7f6ca9470dc604348814586df3f28463, type: 3}
@@ -142,12 +142,12 @@ MonoBehaviour:
   - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
   - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
   - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
-  fishSourceNameList:
+  sourceNameList:
   - Green
   - Red
   - Blue
   - Yellow
-  fishBuffNameList:
+  buffTextList:
   - max Health
   - player speed
   - damage modifier
@@ -160,8 +160,21 @@ MonoBehaviour:
   - armor
   - effect duration
   - luck
-  fishRarityNameList:
+  rarityNameList:
   - Common
   - Rare
   - Epic
   - Legendary
+  upgradeNames:
+  - playerMaxHealth
+  - playerSpeed
+  - playerDamageModifier
+  - playerAttackSpeedModifer
+  - playerCritChance
+  - playerCritDamage
+  - playerAttackAreaSize
+  - playerKnockback
+  - playerRegeneration
+  - playerArmor
+  - playerEffectDuration
+  - playerLuck
