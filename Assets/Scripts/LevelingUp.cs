@@ -178,14 +178,16 @@ public class LevelingUp : MonoBehaviour
 
     public void Button(int buttonIndex)
     {
-        player.fishingManager.fishingUpgradeLevelsDico[fishingUpgradeList[randomButtonList[buttonIndex]]]++;
-
-        if (player.fishingManager.fishingUpgradeLevelsDico[fishingUpgradeList[randomButtonList[buttonIndex]]] >=
-            weaponMaxLevel)
+        if (randomButtonList[buttonIndex] != -1)
         {
-            indexMadness.Remove(randomButtonList[buttonIndex]);
+            player.fishingManager.fishingUpgradeLevelsDico[fishingUpgradeList[randomButtonList[buttonIndex]]]++;
+
+            if (player.fishingManager.fishingUpgradeLevelsDico[fishingUpgradeList[randomButtonList[buttonIndex]]] >=
+                weaponMaxLevel)
+            {
+                indexMadness.Remove(randomButtonList[buttonIndex]);
+            }
         }
-        
         UpgradeMenuDesactivation();
     }
 }

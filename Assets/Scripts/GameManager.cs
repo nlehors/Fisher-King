@@ -51,19 +51,6 @@ public class GameManager : MonoBehaviour
         {"numberOfElite3",     new List<int>{0 ,0 ,0 ,0 ,0 ,0 ,0 ,0 ,0 ,1 ,1 }},
     };
     
-    //save data
-    //[Header("save data")]
-    //public float saveGameTime;
-    //public int saveEnnemiKilled;
-    //public int sveNumberOfGame;
-    //public int saveNumberOfwin;
-    //
-    //public float saveVolume;
-    //
-    //public bool[] saveFishCollection = new bool[48];
-    //
-    //public bool killSave;
-    
     [Space(20f)]
     public TMP_Text moneyDisplay;
     
@@ -76,6 +63,8 @@ public class GameManager : MonoBehaviour
     public Camera mainCamera;
 
     public SaveManager saveManager;
+
+    public NewShopManager shopManager;
     
     public GameObject endOfRunUI;
     public TMP_Text winOrLose;
@@ -152,6 +141,8 @@ public class GameManager : MonoBehaviour
             }
 
             waveNumberMemory = waveNumber;
+            
+            shopManager.ShopActivateFromAnywhere();
         }
         
         if ((int)timeOfRun % wavesData["interval"][waveNumber] == 0 || (int)timeOfRun % waveIntervalTime == 0)
@@ -177,27 +168,27 @@ public class GameManager : MonoBehaviour
                     EnnemiSpawnPlacement(ennemiToSpawn);
                 }
             }
-            else
-            {
-                for (int i = 1; i < wavesData["numberOfEnnemiTypes"][waveNumber]; i++)
-                {
-                    Ennemi ennemiToSpawn = null;
-                    switch (i)
-                    {
-                        case 1:
-                            ennemiToSpawn = crawlerPrefab;
-                            break;
-                        case 2:
-                            ennemiToSpawn = spitterPrefab;
-                            break;
-                        case 3:
-                            ennemiToSpawn = chargerPrefab;
-                            break;
-                    }
-
-                    EnnemiSpawnPlacement(ennemiToSpawn);
-                }
-            }
+            //else
+            //{
+            //    for (int i = 1; i < wavesData["numberOfEnnemiTypes"][waveNumber]; i++)
+            //    {
+            //        Ennemi ennemiToSpawn = null;
+            //        switch (i)
+            //        {
+            //            case 1:
+            //                ennemiToSpawn = crawlerPrefab;Debug.Log("hop là");
+            //                break;
+            //            case 2:
+            //                ennemiToSpawn = spitterPrefab;Debug.Log("hop là");
+            //                break;
+            //            case 3:
+            //                ennemiToSpawn = chargerPrefab;Debug.Log("hop là");
+            //                break;
+            //        }
+            //
+            //        EnnemiSpawnPlacement(ennemiToSpawn);
+            //    }
+            //}
         }
     }
 
