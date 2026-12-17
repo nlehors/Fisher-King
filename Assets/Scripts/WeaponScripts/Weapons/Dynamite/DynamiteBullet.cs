@@ -19,7 +19,7 @@ public class DynamiteBullet : BulletParent
     
     private void FixedUpdate()
     {
-        //Debug.Log(tempDelay);
+        Debug.Log(explosionList.Count);
         if (tempWait <= 0)
         {
             CanBoom = true;
@@ -40,8 +40,11 @@ public class DynamiteBullet : BulletParent
                 }
                 else
                 {
-                    explosionList[1].SetActive(true);
-                    explosionList[1].GetComponent<BulletParent>().weaponScript = this.weaponScript;
+                    if (explosionList[1] != null)
+                    {
+                        explosionList[1].SetActive(true);
+                        explosionList[1].GetComponent<BulletParent>().weaponScript = this.weaponScript;
+                    }
                 }
             }
             else
