@@ -1,26 +1,41 @@
+using System;
 using UnityEngine;
 
 public class HarpoonBullet : BulletParent
 {
 
-    [SerializeField] public bool canGoBack;
-
+    [HideInInspector] public bool canGoBack;
+    [HideInInspector] public float pierceCount;
+    
+    private bool leavesCamera;
     private bool hasGoBack;
+    private int killCount;
+    private Transform moveTransform;
     
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public override void Setup()
     {
-        
+        player = FindAnyObjectByType<Player>();
+        leavesCamera = false;
+        if(!canGoBack) Destroy(gameObject,lifeTime);
     }
 
-    // Update is called once per frame
-    void Update()
+    
+    private void FixedUpdate()
     {
         
+        if (canGoBack)
+        {
+           if (leavesCamera)
+           {
+                Shoot(player.transform.position);
+                hasGoBack = true;
+           }
+        }
+        Move(transform);
     }
+
     
-    
-    public virtual void TriggerEnter(Collider2D collision)
+    public override void TriggerEnter(Collider2D collision)
     {
         if (collision.CompareTag("Ennemi"))
         {
@@ -31,8 +46,26 @@ public class HarpoonBullet : BulletParent
             if (ennemiScript.ennemiLife <= 0)
             {
                 ennemiScript.Death();
+                killCount++;
             }
-            Destroy(gameObject);
+            pierceCount--;
+            
+            if (!canGoBack && pierceCount <= 0) Destroy(gameObject);
         }
+
+        if (hasGoBack)
+        {
+            if (collision.CompareTag("Player"))
+            {
+                player.money += killCount;
+                Destroy(gameObject);
+            }
+        }
+        
+    }
+
+    private void OnBecameInvisible()
+    {
+        leavesCamera = true;
     }
 }

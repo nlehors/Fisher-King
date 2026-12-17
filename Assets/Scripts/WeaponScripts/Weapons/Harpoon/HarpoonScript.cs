@@ -2,12 +2,10 @@ using UnityEngine;
 
 public class HarpoonScript : WeaponShooterParent
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
+    public float pierceCount = 5;
+    public bool canGoBack;
+    
+    
     // Update is called once per frame
     void FixedUpdate()
     {
@@ -20,11 +18,10 @@ public class HarpoonScript : WeaponShooterParent
              if (TryShoot(shootingTarget))
              {
                  lastBulletShot.GetComponentInChildren<BulletParent>().Shoot(shootingTarget.transform.position);
-
+                 lastBulletShot.GetComponentInChildren<HarpoonBullet>().pierceCount = pierceCount;
+                 lastBulletShot.GetComponentInChildren<HarpoonBullet>().canGoBack = canGoBack;
                  tempBulletRound--;
-                 
              }
-            
         }
         else
         {
