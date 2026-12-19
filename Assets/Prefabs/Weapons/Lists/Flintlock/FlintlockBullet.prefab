@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 5245100298900061179}
   - component: {fileID: 7793949476862680836}
   m_Layer: 0
-  m_Name: FlintlockBullet
+  m_Name: FlintlockBulletChild
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

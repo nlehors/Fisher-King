@@ -7,7 +7,7 @@ public class BulletParent : MonoBehaviour
     public float lifeTime = 10f;
 
 
-    protected float bulletSpeed = 1f;
+    [SerializeField]protected float bulletSpeed = 1f;
     protected Vector3 dirVector;
 
 
