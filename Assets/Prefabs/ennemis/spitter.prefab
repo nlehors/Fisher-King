@@ -151,6 +151,9 @@ MonoBehaviour:
   ennemiSize: {x: 2, y: 2}
   dropMoney: 0
   moneyLoot: 0
+  timerKB: 0
+  isSlowed: 1
+  slowMult: 0.5
 --- !u!61 &3512589226251973923
 BoxCollider2D:
   m_ObjectHideFlags: 0

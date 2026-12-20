@@ -28,20 +28,32 @@ public class Ennemi : MonoBehaviour
     private float _forceKB;
     private Rigidbody2D rb;
     
+    // var associée aux Armes (j'espère ne pas tout casser)
+    [HideInInspector] public bool isSlowed = false;
+    public float slowMult = 0.5f;
     
     
     void Start()
     {
         gameManager = GetComponentInParent<GameManager>();
         rb = GetComponent<Rigidbody2D>();
-        
+
+        // fait pas gaffe
+        isSlowed = false;
     }
 
     void FixedUpdate()
     {
         if (!isKB)
         {
-            GoThere(gameManager.player.transform.position,ennemiSpeed);
+            if (!isSlowed)
+            {
+                GoThere(gameManager.player.transform.position, ennemiSpeed);
+            }
+            else
+            {
+                GoThere(gameManager.player.transform.position, ennemiSpeed * slowMult);
+            }
             tempTimerKB = timerKB;
         }
         else

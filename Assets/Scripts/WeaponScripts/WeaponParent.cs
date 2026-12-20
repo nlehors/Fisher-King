@@ -19,13 +19,14 @@ public class WeaponParent : MonoBehaviour
     
     [SerializeField]protected GameObject parent;
     
-    protected Player playerScript;
+    
     protected List<GameObject> ennemisList;
     protected GameObject nearestEnnemy;
     protected GameObject secondNearestEnnemy;
     protected Collider2D collider;
     protected SpriteRenderer sprite;
     [HideInInspector]public GameManager gameManager;
+    [HideInInspector]public Player playerScript;
     
 
     

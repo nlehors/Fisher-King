@@ -19,7 +19,7 @@ public class DynamiteBullet : BulletParent
     
     private void FixedUpdate()
     {
-        Debug.Log(explosionList.Count);
+        //Debug.Log(explosionList.Count);
         if (tempWait <= 0)
         {
             CanBoom = true;
@@ -66,12 +66,12 @@ public class DynamiteBullet : BulletParent
     
     public override void Setup()
     {
+        lifeTime = (waitForExplosion + delayBetweenExplosion + (0.2f * explosionList.Count));
         base.Setup();
         collider = GetComponent<Collider2D>();
         sprite = GetComponent<SpriteRenderer>();
         tempWait = waitForExplosion;
         tempDelay = delayBetweenExplosion;
-        lifeTime = (waitForExplosion + delayBetweenExplosion + (0.2f * explosionList.Count));
         Destroy(gameObject, lifeTime);
     }
     

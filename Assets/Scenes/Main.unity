@@ -2234,6 +2234,7 @@ Transform:
   - {fileID: 1159664156}
   - {fileID: 601226379}
   - {fileID: 2119790625}
+  - {fileID: 1779747164}
   - {fileID: 228913461}
   - {fileID: 37303611}
   - {fileID: 568825769}
@@ -10567,6 +10568,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1744656343}
   m_CullTransparentMesh: 1
+--- !u!4 &1779747164 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2512135061003027512, guid: 5f4aa379d23db7b40840a8c0d8c2768f, type: 3}
+  m_PrefabInstance: {fileID: 7321323936153365118}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1843612113
 GameObject:
   m_ObjectHideFlags: 0
@@ -12140,6 +12146,79 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 81907ba9c2afa154c83606b74e11f6e9, type: 3}
+--- !u!1001 &7321323936153365118
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 409039437}
+    m_Modifications:
+    - target: {fileID: 431741808420219545, guid: 5f4aa379d23db7b40840a8c0d8c2768f, type: 3}
+      propertyPath: boatTransform
+      value: 
+      objectReference: {fileID: 726768391}
+    - target: {fileID: 525459837056566925, guid: 5f4aa379d23db7b40840a8c0d8c2768f, type: 3}
+      propertyPath: m_Name
+      value: FishingNetManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 684744939374781850, guid: 5f4aa379d23db7b40840a8c0d8c2768f, type: 3}
+      propertyPath: boatTransform
+      value: 
+      objectReference: {fileID: 726768391}
+    - target: {fileID: 1239138550085521311, guid: 5f4aa379d23db7b40840a8c0d8c2768f, type: 3}
+      propertyPath: boatTransform
+      value: 
+      objectReference: {fileID: 726768391}
+    - target: {fileID: 2512135061003027512, guid: 5f4aa379d23db7b40840a8c0d8c2768f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2512135061003027512, guid: 5f4aa379d23db7b40840a8c0d8c2768f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2512135061003027512, guid: 5f4aa379d23db7b40840a8c0d8c2768f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2512135061003027512, guid: 5f4aa379d23db7b40840a8c0d8c2768f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2512135061003027512, guid: 5f4aa379d23db7b40840a8c0d8c2768f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2512135061003027512, guid: 5f4aa379d23db7b40840a8c0d8c2768f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2512135061003027512, guid: 5f4aa379d23db7b40840a8c0d8c2768f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2512135061003027512, guid: 5f4aa379d23db7b40840a8c0d8c2768f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2512135061003027512, guid: 5f4aa379d23db7b40840a8c0d8c2768f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2512135061003027512, guid: 5f4aa379d23db7b40840a8c0d8c2768f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2787081759472373560, guid: 5f4aa379d23db7b40840a8c0d8c2768f, type: 3}
+      propertyPath: boatTransform
+      value: 
+      objectReference: {fileID: 726768391}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 5f4aa379d23db7b40840a8c0d8c2768f, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
