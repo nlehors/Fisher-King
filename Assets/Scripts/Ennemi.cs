@@ -29,9 +29,15 @@ public class Ennemi : MonoBehaviour
     private Rigidbody2D rb;
     
     // var associée aux Armes (j'espère ne pas tout casser)
+    // Slow Effect
     [HideInInspector] public bool isSlowed = false;
     public float slowMult = 0.5f;
-    
+    // Burn effect
+    [HideInInspector] public bool isBurned = false;
+    [HideInInspector] public float burnDamage;
+    [HideInInspector] public float burnDuration;
+    private float tempBurnDuration;
+    private float frequency = 1;
     
     void Start()
     {
@@ -40,10 +46,12 @@ public class Ennemi : MonoBehaviour
 
         // fait pas gaffe
         isSlowed = false;
+        isBurned = false;
     }
 
     void FixedUpdate()
     {
+        //Debug.Log(burnDuration);
         if (!isKB)
         {
             if (!isSlowed)
@@ -69,6 +77,35 @@ public class Ennemi : MonoBehaviour
                 isKB = false;
                 tempTimerKB = timerKB;
             }
+        }
+
+        if (!isBurned)
+        {
+            tempBurnDuration = burnDuration;
+        }
+        else
+        {
+            if (tempBurnDuration > 0)
+            {
+                tempBurnDuration -= Time.fixedDeltaTime;
+                if (frequency > 0)
+                {
+                    frequency -= Time.fixedDeltaTime;
+                }
+                else
+                {
+                    ennemiLife -= burnDamage;
+                    if (ennemiLife <= 0) Death();
+                    frequency = 1;
+                    
+                }
+            }
+            else
+            {
+                isBurned = false;
+            }
+            
+            
         }
         
         
