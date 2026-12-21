@@ -6,8 +6,21 @@ public class MolotovScript : WeaponShooterParent
     
     public bool canBurn;
     public float burnDuration;
+    public int rebound = 0;
     public float delayBetweenRebound = 0.5f;
-    
+
+    private float tempDelayRebound;
+    private int currentRebound;
+    private GameObject oldShot;
+
+    public override void Setup()
+    {
+        base.Setup();
+        tempDelayRebound = 0;
+        currentRebound = 0;
+    }
+
+
     private void FixedUpdate()
     {
         //Debug.Log(tempBulletRound);
@@ -18,15 +31,20 @@ public class MolotovScript : WeaponShooterParent
             {
                 isActive = true;
             }
-            CreateProjectile();
-            lastBulletShot.GetComponentInChildren<MolotovBullet>().frequency = frequencyDot;
-            lastBulletShot.GetComponentInChildren<MolotovBullet>().canBurn = canBurn;
-            lastBulletShot.GetComponentInChildren<MolotovBullet>().burnDuration = burnDuration;
-            lastBulletShot.GetComponentInChildren<BulletParent>().ChangeDirectionToRandom(lastBulletShot.transform,detectionDistance);
 
-        
+            tempDelayRebound -= Time.fixedDeltaTime;
+            if (tempDelayRebound > 0) return;
             
-            tempBulletRound --;
+            ThrowMolo(currentRebound);
+            currentRebound++;
+            tempDelayRebound = delayBetweenRebound;
+
+            if (currentRebound >= rebound)
+            {
+                    currentRebound = 0;
+                    oldShot = null;
+                    tempBulletRound--;
+            }
         }
         else
         {
@@ -36,7 +54,7 @@ public class MolotovScript : WeaponShooterParent
                 //reset
             }
             
-            timer -= Time.deltaTime;
+            timer -= Time.fixedDeltaTime;
         }
 
         if (timer <= 0)
@@ -45,4 +63,21 @@ public class MolotovScript : WeaponShooterParent
         }
         
     }
+
+    private void ThrowMolo(int tempRebound)
+    {
+        CreateProjectile();
+        lastBulletShot.GetComponentInChildren<MolotovBullet>().frequency = frequencyDot;
+        lastBulletShot.GetComponentInChildren<MolotovBullet>().canBurn = canBurn;
+        lastBulletShot.GetComponentInChildren<MolotovBullet>().burnDuration = burnDuration;
+        lastBulletShot.GetComponentInChildren<BulletParent>().ChangeDirectionToRandom(lastBulletShot.transform, detectionDistance);
+        if (oldShot != null)
+        {
+            lastBulletShot.transform.position = oldShot.transform.position;
+            lastBulletShot.GetComponentInChildren<BulletParent>().ChangeDirectionToRandom(lastBulletShot.transform, detectionDistance + tempRebound);
+            lastBulletShot.transform.localScale += new Vector3(0.5f, 0.5f, 0.5f) * tempRebound;
+        }
+        oldShot = lastBulletShot;
+    }
+    
 }

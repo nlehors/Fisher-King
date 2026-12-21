@@ -146,7 +146,7 @@ MonoBehaviour:
   cooldown: 6
   durationEffect: 0
   timer: 0
-  detectionDistance: 6
+  detectionDistance: 5
   isActive: 0
   parent: {fileID: 7829186445769586907}
   gameManager: {fileID: 0}
@@ -156,7 +156,8 @@ MonoBehaviour:
   frequencyDot: 1
   canBurn: 1
   burnDuration: 6
-  delayBetweenRebound: 0.5
+  rebound: 1
+  delayBetweenRebound: 0
 --- !u!1 &7829186445769586907
 GameObject:
   m_ObjectHideFlags: 0

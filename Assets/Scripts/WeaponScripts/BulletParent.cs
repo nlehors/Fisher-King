@@ -67,7 +67,7 @@ public class BulletParent : MonoBehaviour
     public void ChangeDirectionToRandom(Transform target, float range)
     {
         Vector3 tempPos = new Vector3(Random.Range(-range, range), Random.Range(-range, range),0);
-        target.position += Vector3.ClampMagnitude(tempPos, range);
+        transform.position = target.position + Vector3.ClampMagnitude(tempPos, range);
     }
     
 }
