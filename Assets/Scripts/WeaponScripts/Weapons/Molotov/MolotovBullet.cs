@@ -50,9 +50,7 @@ public class MolotovBullet : BulletParent
         if (collision.CompareTag("Ennemi") && canBurn)
         {
             Ennemi ennemiScript = collision.GetComponent<Ennemi>();
-            ennemiScript.burnDuration = burnDuration;
-            ennemiScript.burnDamage = weaponScript.damage;
-            ennemiScript.isBurned = true;
+            ennemiScript.Burn(burnDuration,weaponScript.damage);
         }
     }
     

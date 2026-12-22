@@ -19,7 +19,10 @@ public class Ennemi : MonoBehaviour
 
     public bool dropMoney;
     public int moneyLoot;
-
+    
+    // sécurité pour éviter que un ennemis double son drop d'xp etc. (cacafesse)
+    private bool isDead = false;
+    
     // var associé au Knockback
     [HideInInspector] public float timerKB;
     private float tempTimerKB;
@@ -37,7 +40,14 @@ public class Ennemi : MonoBehaviour
     [HideInInspector] public float burnDamage;
     [HideInInspector] public float burnDuration;
     private float tempBurnDuration;
-    private float frequency = 1;
+    private float frequencyBurn = 1;
+    
+    // Irradiate effect
+    [HideInInspector] public bool isIrradiated;
+    [HideInInspector] public float radDamage;
+    [HideInInspector] public float radDuration;
+    private float tempRadDuration;
+    private float frequencyRad = 1;
     
     void Start()
     {
@@ -51,7 +61,7 @@ public class Ennemi : MonoBehaviour
 
     void FixedUpdate()
     {
-        //Debug.Log(burnDuration);
+        Debug.Log(radDamage);
         if (!isKB)
         {
             if (!isSlowed)
@@ -88,15 +98,15 @@ public class Ennemi : MonoBehaviour
             if (tempBurnDuration > 0)
             {
                 tempBurnDuration -= Time.fixedDeltaTime;
-                if (frequency > 0)
+                if (frequencyBurn > 0)
                 {
-                    frequency -= Time.fixedDeltaTime;
+                    frequencyBurn -= Time.fixedDeltaTime;
                 }
                 else
                 {
                     ennemiLife -= burnDamage;
                     if (ennemiLife <= 0) Death();
-                    frequency = 1;
+                    frequencyBurn = 1;
                     
                 }
             }
@@ -105,10 +115,35 @@ public class Ennemi : MonoBehaviour
                 isBurned = false;
             }
             
-            
         }
         
-        
+        if (!isIrradiated)
+        {
+            tempRadDuration = radDuration;
+        }
+        else
+        {
+            if (tempRadDuration > 0)
+            {
+                tempRadDuration -= Time.fixedDeltaTime;
+                if (frequencyRad > 0)
+                {
+                    frequencyRad -= Time.fixedDeltaTime;
+                }
+                else
+                {
+                    ennemiLife -= radDamage;
+                    if (ennemiLife <= 0) Death();
+                    frequencyRad = 1;
+                    
+                }
+            }
+            else
+            {
+                isIrradiated = false;
+            }
+            
+        }
         
 
         if (doItTurn)
@@ -148,6 +183,9 @@ public class Ennemi : MonoBehaviour
 
     public virtual void Death()
     {
+        if (isDead) return;
+        isDead = true;
+        
         gameManager.numberOfEnnemiKilled++;
 
         if (dropMoney)
@@ -169,4 +207,25 @@ public class Ennemi : MonoBehaviour
         rb.linearVelocity = Vector3.zero;
         rb.AddForce(dirKB,ForceMode2D.Impulse);
     }
+
+    public void Irradiate(float duration, float damage)
+    {
+        Debug.Log($"Irradiate appelée : dmg={damage}, durée={duration}");
+        radDamage = damage;
+        radDuration = duration;
+        tempRadDuration = duration;
+        isIrradiated = true;
+    }
+
+    public void Burn(float duration, float damage)
+    {
+        burnDamage = damage;
+        burnDuration = duration;
+        tempBurnDuration = duration;
+        isBurned = true;
+    }
+    
+    
+    
+    
 }
