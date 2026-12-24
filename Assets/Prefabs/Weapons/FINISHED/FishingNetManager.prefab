@@ -1,0 +1,356 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &525459837056566925
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2512135061003027512}
+  - component: {fileID: 7174148283940166280}
+  m_Layer: 0
+  m_Name: FishingNetManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2512135061003027512
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 525459837056566925}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 616803033000212219}
+  - {fileID: 4778842342552490670}
+  - {fileID: 5670962771184347956}
+  - {fileID: 7034140392556855702}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7174148283940166280
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 525459837056566925}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cdae45d06e005484385a79adf52783c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponManager
+  weaponKeyName: fishingNet
+  currentWeaponLevel: 0
+  normal: {fileID: 7787086290848076766}
+  rare: {fileID: 6982888345756998668}
+  epic: {fileID: 3985665738058692537}
+  legendary: {fileID: 1757224280100347163}
+--- !u!1001 &3528637735839967131
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2512135061003027512}
+    m_Modifications:
+    - target: {fileID: 4068842028561846624, guid: 69068db2da7dae147887849fa258aa22, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4068842028561846624, guid: 69068db2da7dae147887849fa258aa22, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4068842028561846624, guid: 69068db2da7dae147887849fa258aa22, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4068842028561846624, guid: 69068db2da7dae147887849fa258aa22, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4068842028561846624, guid: 69068db2da7dae147887849fa258aa22, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4068842028561846624, guid: 69068db2da7dae147887849fa258aa22, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4068842028561846624, guid: 69068db2da7dae147887849fa258aa22, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4068842028561846624, guid: 69068db2da7dae147887849fa258aa22, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4068842028561846624, guid: 69068db2da7dae147887849fa258aa22, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4068842028561846624, guid: 69068db2da7dae147887849fa258aa22, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6695010869578298437, guid: 69068db2da7dae147887849fa258aa22, type: 3}
+      propertyPath: m_Name
+      value: FishingNet
+      objectReference: {fileID: 0}
+    - target: {fileID: 6695010869578298437, guid: 69068db2da7dae147887849fa258aa22, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 69068db2da7dae147887849fa258aa22, type: 3}
+--- !u!4 &616803033000212219 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4068842028561846624, guid: 69068db2da7dae147887849fa258aa22, type: 3}
+  m_PrefabInstance: {fileID: 3528637735839967131}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &7787086290848076766 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6695010869578298437, guid: 69068db2da7dae147887849fa258aa22, type: 3}
+  m_PrefabInstance: {fileID: 3528637735839967131}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &4634878509343879593
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2512135061003027512}
+    m_Modifications:
+    - target: {fileID: 145169311024505607, guid: 0eb12c0f14fa3524690be6c2ef30ecd1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 145169311024505607, guid: 0eb12c0f14fa3524690be6c2ef30ecd1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 145169311024505607, guid: 0eb12c0f14fa3524690be6c2ef30ecd1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 145169311024505607, guid: 0eb12c0f14fa3524690be6c2ef30ecd1, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 145169311024505607, guid: 0eb12c0f14fa3524690be6c2ef30ecd1, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 145169311024505607, guid: 0eb12c0f14fa3524690be6c2ef30ecd1, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 145169311024505607, guid: 0eb12c0f14fa3524690be6c2ef30ecd1, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 145169311024505607, guid: 0eb12c0f14fa3524690be6c2ef30ecd1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 145169311024505607, guid: 0eb12c0f14fa3524690be6c2ef30ecd1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 145169311024505607, guid: 0eb12c0f14fa3524690be6c2ef30ecd1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2358292490781928869, guid: 0eb12c0f14fa3524690be6c2ef30ecd1, type: 3}
+      propertyPath: m_Name
+      value: FishingNet (Rare)
+      objectReference: {fileID: 0}
+    - target: {fileID: 2358292490781928869, guid: 0eb12c0f14fa3524690be6c2ef30ecd1, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 0eb12c0f14fa3524690be6c2ef30ecd1, type: 3}
+--- !u!4 &4778842342552490670 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 145169311024505607, guid: 0eb12c0f14fa3524690be6c2ef30ecd1, type: 3}
+  m_PrefabInstance: {fileID: 4634878509343879593}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &6982888345756998668 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2358292490781928869, guid: 0eb12c0f14fa3524690be6c2ef30ecd1, type: 3}
+  m_PrefabInstance: {fileID: 4634878509343879593}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &5207871447154882085
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2512135061003027512}
+    m_Modifications:
+    - target: {fileID: 3015259002084063155, guid: 84f5babf9b5bd32478bd7b4d6d6286b2, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3015259002084063155, guid: 84f5babf9b5bd32478bd7b4d6d6286b2, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3015259002084063155, guid: 84f5babf9b5bd32478bd7b4d6d6286b2, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3015259002084063155, guid: 84f5babf9b5bd32478bd7b4d6d6286b2, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3015259002084063155, guid: 84f5babf9b5bd32478bd7b4d6d6286b2, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3015259002084063155, guid: 84f5babf9b5bd32478bd7b4d6d6286b2, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3015259002084063155, guid: 84f5babf9b5bd32478bd7b4d6d6286b2, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3015259002084063155, guid: 84f5babf9b5bd32478bd7b4d6d6286b2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3015259002084063155, guid: 84f5babf9b5bd32478bd7b4d6d6286b2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3015259002084063155, guid: 84f5babf9b5bd32478bd7b4d6d6286b2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4739652240648623039, guid: 84f5babf9b5bd32478bd7b4d6d6286b2, type: 3}
+      propertyPath: damage
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4739652240648623039, guid: 84f5babf9b5bd32478bd7b4d6d6286b2, type: 3}
+      propertyPath: cooldown
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4739652240648623039, guid: 84f5babf9b5bd32478bd7b4d6d6286b2, type: 3}
+      propertyPath: bulletPrefab
+      value: 
+      objectReference: {fileID: 7472114476730748157, guid: 5dc1395ccf2133c47bb3a3ae9530dc18, type: 3}
+    - target: {fileID: 4739652240648623039, guid: 84f5babf9b5bd32478bd7b4d6d6286b2, type: 3}
+      propertyPath: frequencyDot
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5775014749381225278, guid: 84f5babf9b5bd32478bd7b4d6d6286b2, type: 3}
+      propertyPath: m_Name
+      value: FishingNet (Legendary)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5775014749381225278, guid: 84f5babf9b5bd32478bd7b4d6d6286b2, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 84f5babf9b5bd32478bd7b4d6d6286b2, type: 3}
+--- !u!1 &1757224280100347163 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5775014749381225278, guid: 84f5babf9b5bd32478bd7b4d6d6286b2, type: 3}
+  m_PrefabInstance: {fileID: 5207871447154882085}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &7034140392556855702 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3015259002084063155, guid: 84f5babf9b5bd32478bd7b4d6d6286b2, type: 3}
+  m_PrefabInstance: {fileID: 5207871447154882085}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7452072609001020551
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2512135061003027512}
+    m_Modifications:
+    - target: {fileID: 3015259002084063155, guid: 84f5babf9b5bd32478bd7b4d6d6286b2, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3015259002084063155, guid: 84f5babf9b5bd32478bd7b4d6d6286b2, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3015259002084063155, guid: 84f5babf9b5bd32478bd7b4d6d6286b2, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3015259002084063155, guid: 84f5babf9b5bd32478bd7b4d6d6286b2, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3015259002084063155, guid: 84f5babf9b5bd32478bd7b4d6d6286b2, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3015259002084063155, guid: 84f5babf9b5bd32478bd7b4d6d6286b2, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3015259002084063155, guid: 84f5babf9b5bd32478bd7b4d6d6286b2, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3015259002084063155, guid: 84f5babf9b5bd32478bd7b4d6d6286b2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3015259002084063155, guid: 84f5babf9b5bd32478bd7b4d6d6286b2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3015259002084063155, guid: 84f5babf9b5bd32478bd7b4d6d6286b2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5775014749381225278, guid: 84f5babf9b5bd32478bd7b4d6d6286b2, type: 3}
+      propertyPath: m_Name
+      value: FishingNet (Epic)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5775014749381225278, guid: 84f5babf9b5bd32478bd7b4d6d6286b2, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 84f5babf9b5bd32478bd7b4d6d6286b2, type: 3}
+--- !u!1 &3985665738058692537 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5775014749381225278, guid: 84f5babf9b5bd32478bd7b4d6d6286b2, type: 3}
+  m_PrefabInstance: {fileID: 7452072609001020551}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &5670962771184347956 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3015259002084063155, guid: 84f5babf9b5bd32478bd7b4d6d6286b2, type: 3}
+  m_PrefabInstance: {fileID: 7452072609001020551}
+  m_PrefabAsset: {fileID: 0}

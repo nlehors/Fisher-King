@@ -6,10 +6,10 @@ public class PropellerScript : WeaponParent
 {
     public float rotationSpeed;
     public float knockbackForce = 5f;
+    public float knockbackTimer = 0.5f;
     
     
     
-
     
     private Vector3 tempPos;
     private Vector3 tempParentAngle;
@@ -54,20 +54,26 @@ public class PropellerScript : WeaponParent
         tempPos = transform.localPosition;
         tempParentAngle = parent.transform.eulerAngles;
     }
-    
-    
-    
+
+    public override void TriggerEnter(Collider2D collision)
+    {
+        if (collision.CompareTag("Ennemi"))
+        {
+            Ennemi ennemiScript = collision.GetComponent<Ennemi>();
+            Damage(ennemiScript);
+            ennemiScript.timerKB = knockbackTimer;
+            ennemiScript.ApplyKnockback(transform.position,knockbackForce);
+            if (ennemiScript.ennemiLife <= 0)
+            {
+                ennemiScript.Death();
+            }
+        }
+    }
+
+
     private void Rotation(float angle)
     { 
         parent.transform.Rotate(parent.transform.forward,angle); 
     }
-    
-    void OnCollisionEnter(Collision collision)
-    {
-        Vector3 force = -collision.contacts[0].normal * knockbackForce;
-        collision.rigidbody.AddForce(force,ForceMode.Impulse);
-        
-    }
- 
     
 }

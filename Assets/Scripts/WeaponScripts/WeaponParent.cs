@@ -19,13 +19,14 @@ public class WeaponParent : MonoBehaviour
     
     [SerializeField]protected GameObject parent;
     
-    protected Player playerScript;
+    
     protected List<GameObject> ennemisList;
     protected GameObject nearestEnnemy;
     protected GameObject secondNearestEnnemy;
     protected Collider2D collider;
     protected SpriteRenderer sprite;
     [HideInInspector]public GameManager gameManager;
+    [HideInInspector]public Player playerScript;
     
 
     
@@ -37,15 +38,7 @@ public class WeaponParent : MonoBehaviour
     
     void OnTriggerEnter2D(Collider2D collision)
     { 
-        if (collision.CompareTag("Ennemi"))
-        {
-            Ennemi ennemiScript = collision.GetComponent<Ennemi>();
-            Damage(ennemiScript);
-            if (ennemiScript.ennemiLife <= 0)
-            {
-                ennemiScript.Death();
-            }
-        }
+        TriggerEnter(collision);
     }
     
     // fonction globales :
@@ -59,6 +52,19 @@ public class WeaponParent : MonoBehaviour
         sprite = GetComponent<SpriteRenderer>();
         collider.enabled = false;
         sprite.enabled = false;
+    }
+
+    public virtual void TriggerEnter(Collider2D collision)
+    {
+        if (collision.CompareTag("Ennemi"))
+        {
+            Ennemi ennemiScript = collision.GetComponent<Ennemi>();
+            Damage(ennemiScript);
+            if (ennemiScript.ennemiLife <= 0)
+            {
+                ennemiScript.Death();
+            }
+        }
     }
     
     

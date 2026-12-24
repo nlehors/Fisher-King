@@ -20,14 +20,131 @@ public class Ennemi : MonoBehaviour
     public bool dropMoney;
     public int moneyLoot;
     
+    // sécurité pour éviter que un ennemis double son drop d'xp etc. (cacafesse)
+    private bool isDead = false;
+    
+    // var associé au Knockback
+    [HideInInspector] public float timerKB;
+    private float tempTimerKB;
+    private bool isKB = false;
+    private Vector3 targetKB;
+    private float _forceKB;
+    private Rigidbody2D rb;
+    
+    // var associée aux Armes (j'espère ne pas tout casser)
+    // Slow Effect
+    [HideInInspector] public bool isSlowed = false;
+    public float slowMult = 0.5f;
+    // Burn effect
+    [HideInInspector] public bool isBurned = false;
+    [HideInInspector] public float burnDamage;
+    [HideInInspector] public float burnDuration;
+    private float tempBurnDuration;
+    private float frequencyBurn = 1;
+    
+    // Irradiate effect
+    [HideInInspector] public bool isIrradiated;
+    [HideInInspector] public float radDamage;
+    [HideInInspector] public float radDuration;
+    private float tempRadDuration;
+    private float frequencyRad = 1;
+    
     void Start()
     {
         gameManager = GetComponentInParent<GameManager>();
+        rb = GetComponent<Rigidbody2D>();
+
+        // fait pas gaffe
+        isSlowed = false;
+        isBurned = false;
     }
 
-    void Update()
+    void FixedUpdate()
     {
-        GoThere(gameManager.player.transform.position,ennemiSpeed);
+        Debug.Log(radDamage);
+        if (!isKB)
+        {
+            if (!isSlowed)
+            {
+                GoThere(gameManager.player.transform.position, ennemiSpeed);
+            }
+            else
+            {
+                GoThere(gameManager.player.transform.position, ennemiSpeed * slowMult);
+            }
+            tempTimerKB = timerKB;
+        }
+        else
+        {
+            if (tempTimerKB > 0)
+            {
+                ApplyKnockback(targetKB,_forceKB);
+                tempTimerKB -= Time.fixedDeltaTime;
+            }
+            else
+            {
+                rb.linearVelocity = Vector3.zero;
+                isKB = false;
+                tempTimerKB = timerKB;
+            }
+        }
+
+        if (!isBurned)
+        {
+            tempBurnDuration = burnDuration;
+        }
+        else
+        {
+            if (tempBurnDuration > 0)
+            {
+                tempBurnDuration -= Time.fixedDeltaTime;
+                if (frequencyBurn > 0)
+                {
+                    frequencyBurn -= Time.fixedDeltaTime;
+                }
+                else
+                {
+                    ennemiLife -= burnDamage;
+                    if (ennemiLife <= 0) Death();
+                    frequencyBurn = 1;
+                    
+                }
+            }
+            else
+            {
+                isBurned = false;
+            }
+            
+        }
+        
+        if (!isIrradiated)
+        {
+            tempRadDuration = radDuration;
+        }
+        else
+        {
+            if (tempRadDuration > 0)
+            {
+                tempRadDuration -= Time.fixedDeltaTime;
+                if (frequencyRad > 0)
+                {
+                    frequencyRad -= Time.fixedDeltaTime;
+                }
+                else
+                {
+                    ennemiLife -= radDamage;
+                    if (ennemiLife <= 0) Death();
+                    frequencyRad = 1;
+                    
+                }
+            }
+            else
+            {
+                isIrradiated = false;
+            }
+            
+        }
+        
 
         if (doItTurn)
         {
@@ -66,6 +183,9 @@ public class Ennemi : MonoBehaviour
 
     public virtual void Death()
     {
+        if (isDead) return;
+        isDead = true;
+        
         gameManager.numberOfEnnemiKilled++;
 
         if (dropMoney)
@@ -77,4 +197,35 @@ public class Ennemi : MonoBehaviour
         gameManager.NukeMe(gameObject);
         Destroy(gameObject);
     }
+
+    public void ApplyKnockback(Vector3 target,float forceKB)
+    {
+        _forceKB = forceKB;
+        targetKB = target;
+        isKB = true;
+        Vector3 dirKB = (transform.position - target).normalized * forceKB;
+        rb.linearVelocity = Vector3.zero;
+        rb.AddForce(dirKB,ForceMode2D.Impulse);
+    }
+
+    public void Irradiate(float duration, float damage)
+    {
+        Debug.Log($"Irradiate appelée : dmg={damage}, durée={duration}");
+        radDamage = damage;
+        radDuration = duration;
+        tempRadDuration = duration;
+        isIrradiated = true;
+    }
+
+    public void Burn(float duration, float damage)
+    {
+        burnDamage = damage;
+        burnDuration = duration;
+        tempBurnDuration = duration;
+        isBurned = true;
+    }
+    
+    
+    
+    
 }

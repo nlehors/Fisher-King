@@ -78,9 +78,17 @@ PrefabInstance:
       propertyPath: durationEffect
       value: 1.4
       objectReference: {fileID: 0}
+    - target: {fileID: 5460934868232496105, guid: 9926ce7a11406934488a42e04afaf892, type: 3}
+      propertyPath: detectionDistance
+      value: 100
+      objectReference: {fileID: 0}
     - target: {fileID: 8351769000514731131, guid: 9926ce7a11406934488a42e04afaf892, type: 3}
       propertyPath: durationEffect
       value: 1.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 8351769000514731131, guid: 9926ce7a11406934488a42e04afaf892, type: 3}
+      propertyPath: detectionDistance
+      value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 8394213247815326615, guid: 9926ce7a11406934488a42e04afaf892, type: 3}
       propertyPath: m_LocalPosition.x
@@ -157,6 +165,10 @@ PrefabInstance:
       propertyPath: damage
       value: 25
       objectReference: {fileID: 0}
+    - target: {fileID: 8351769000514731131, guid: 54b2d70baf8530140aff41d382fd52b1, type: 3}
+      propertyPath: detectionDistance
+      value: 100
+      objectReference: {fileID: 0}
     - target: {fileID: 8394213247815326615, guid: 54b2d70baf8530140aff41d382fd52b1, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -227,6 +239,10 @@ PrefabInstance:
     - target: {fileID: 2971827116015983563, guid: 5054185cd26ff7643a547383dc7b63a2, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8351769000514731131, guid: 5054185cd26ff7643a547383dc7b63a2, type: 3}
+      propertyPath: detectionDistance
+      value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 8394213247815326615, guid: 5054185cd26ff7643a547383dc7b63a2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -307,9 +323,17 @@ PrefabInstance:
       propertyPath: isBackSword
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5460934868232496105, guid: d1d2e9b709a545d42a311652cdb7df9a, type: 3}
+      propertyPath: detectionDistance
+      value: 100
+      objectReference: {fileID: 0}
     - target: {fileID: 8351769000514731131, guid: d1d2e9b709a545d42a311652cdb7df9a, type: 3}
       propertyPath: damage
       value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 8351769000514731131, guid: d1d2e9b709a545d42a311652cdb7df9a, type: 3}
+      propertyPath: detectionDistance
+      value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 8394213247815326615, guid: d1d2e9b709a545d42a311652cdb7df9a, type: 3}
       propertyPath: m_LocalPosition.x

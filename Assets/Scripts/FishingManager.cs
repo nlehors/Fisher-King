@@ -68,6 +68,31 @@ public class FishingManager : MonoBehaviour
     {
         0,25,50,100
     };
+    
+    public List<float> reelBonusList = new List<float>
+    {
+        1,1.25f,1.5f,2f
+    };
+    
+    List<float> bigBaitBonusList = new List<float>
+    {
+        1,1.5f,1.75f,2f
+    };
+    
+    List<float> thunderstormBonusList = new List<float>
+    {
+        1,1.5f,2f,2.5f
+    };
+    
+    public List<float> turbulenceBonusList = new List<float>
+    {
+        1,1.25f,1.5f,2f
+    };
+    
+    public List<float> bobberBonusList = new List<float>
+    {
+        1,1.10f,1.20f,1.5f
+    };
 
     public List<Transform> nauseaPointList = new List<Transform>(3);
     Vector3 nauseaTargetPosition;
@@ -152,11 +177,12 @@ public class FishingManager : MonoBehaviour
             Debug.Log("bizarre : " + fishRarity);
         }
         int fishIndex = (12 * fishRarity) + (3 * fishingZone.fishingZoneColorType) + Random.Range(0, 3);
-        
-        player.money += GoldLootList[fishRarity];
-        
+
+        player.money += (int)(GoldLootList[fishRarity] * bigBaitBonusList[fishingUpgradeLevelsDico["bigBait"]]);
+
         player.statsDico[fish.upgradeNames[fish.dictionary["fishStatBuffed"][fishIndex]]] +=
-            fish.buffStrenghtByRarity[fish.upgradeNames[fish.dictionary["fishStatBuffed"][fishIndex]]][fishRarity];
+            fish.buffStrenghtByRarity[fish.upgradeNames[fish.dictionary["fishStatBuffed"][fishIndex]]][fishRarity] *
+            thunderstormBonusList[fishingUpgradeLevelsDico["thunderStorm"]];
         
         gottenFishList.Add(fishIndex);
         

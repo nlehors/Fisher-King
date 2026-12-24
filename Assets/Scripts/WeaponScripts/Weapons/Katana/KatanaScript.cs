@@ -8,8 +8,7 @@ public class KatanaScript : WeaponParent
     public float slashDistance;
     public bool isBackSword;
     public bool canBackNForth;
-
-    private bool hasGoBack = false;
+    
     private Vector3 tempPos;
     private float tempDis;
     private float tempDisBack;

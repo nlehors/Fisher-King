@@ -7,7 +7,7 @@ public class BulletParent : MonoBehaviour
     public float lifeTime = 10f;
 
 
-    protected float bulletSpeed = 1f;
+    [SerializeField]protected float bulletSpeed = 1f;
     protected Vector3 dirVector;
 
 
@@ -26,8 +26,6 @@ public class BulletParent : MonoBehaviour
     void OnTriggerEnter2D(Collider2D collision)
     {
        TriggerEnter(collision);
-       
-        
     }
 
     public virtual void Setup()
@@ -58,10 +56,7 @@ public class BulletParent : MonoBehaviour
         if (player == null) player = FindAnyObjectByType<Player>();
         dirVector = new Vector2(target.x - transform.position.x, target.y - transform.position.y);
         dirVector = Vector2.Normalize(dirVector) * (bulletSpeed * player.GetComponent<Player>().statsDico["playerSpeed"]);
-        
-       
         //print(dirVector);
-        
     }
 
     public void Move(Transform target)
@@ -72,9 +67,7 @@ public class BulletParent : MonoBehaviour
     public void ChangeDirectionToRandom(Transform target, float range)
     {
         Vector3 tempPos = new Vector3(Random.Range(-range, range), Random.Range(-range, range),0);
-        target.position += Vector3.ClampMagnitude(tempPos, range);
-
-
+        transform.position = target.position + Vector3.ClampMagnitude(tempPos, range);
     }
     
 }

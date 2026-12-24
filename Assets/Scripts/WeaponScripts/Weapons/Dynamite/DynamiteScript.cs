@@ -6,8 +6,6 @@ public class DynamiteScript : WeaponShooterParent
     public float delayBetweenBoom = 0.5f;
     
     
-    private bool hasShot = false;
-    
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
    private void FixedUpdate()

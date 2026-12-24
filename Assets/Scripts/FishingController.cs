@@ -40,6 +40,11 @@ public class FishingController : MonoBehaviour
         0,10,20,30
     };
     
+    List<float> reelLevelStrenghtList = new List<float>
+    {
+        1,1.25f,1.5f,2f
+    };
+    
     void Start()
     {
         Restart();
@@ -49,8 +54,7 @@ public class FishingController : MonoBehaviour
     {
         //mouvement
         transform.localPosition = Vector3.MoveTowards(transform.localPosition, targetPosition,
-            (moveSpeed + fishingManager.fishingUpgradeLevelsDico["reel"]) * Time.deltaTime *
-            fishingUI.transform.localScale.x);
+            moveSpeed * reelLevelStrenghtList[fishingManager.fishingUpgradeLevelsDico["reel"]] * Time.deltaTime);
         
         if (Vector3.Distance(transform.localPosition, pointA.localPosition) < 1f) 
         {
