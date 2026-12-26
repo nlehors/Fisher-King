@@ -99,7 +99,8 @@ public class LevelingUp : MonoBehaviour
             if (xpCount >= xpToLevelUp)
             {
                 level++;
-                xpCount -= xpToLevelUp ;
+                xpCount -= xpToLevelUp;
+                IncreaseXpToLvlUp();
                 canUpgrade = true;
             }
         }
@@ -190,6 +191,16 @@ public class LevelingUp : MonoBehaviour
         }
         UpgradeMenuDesactivation();
     }
+
+    void IncreaseXpToLvlUp()
+    {
+        if (level < 5) xpToLevelUp *= 2;
+        else if (level == 5) xpToLevelUp = 300;
+        else if (level > 5) xpToLevelUp += 100;
+    }
+    
+    
+    
 }
 
 
