@@ -50,48 +50,48 @@ MonoBehaviour:
   - Tuna
   - Pufferfish
   - Lionfish
-  - piranha
+  - Piranha
   - Flying Fish
   - Swordfish
   - Tiger Shark
   - Grouper
-  - anglerfish
+  - Anglerfish
   - Sunfish
   - Cat Fish RARE
   - Flounder RARE
   - Tuna RARE
   - Pufferfish RARE
   - Lionfish RARE
-  - piranha RARE
+  - Piranha RARE
   - Flying Fish RARE
   - Swordfish RARE
   - Tiger Shark RARE
   - Grouper RARE
-  - anglerfish RARE
+  - Anglerfish RARE
   - Sunfish RARE
   - Cat Fish EPIC
   - Flounder EPIC
   - Tuna EPIC
   - Pufferfish EPIC
   - Lionfish EPIC
-  - piranha EPIC
+  - Piranha EPIC
   - Flying Fish EPIC
   - Swordfish EPIC
   - Tiger Shark EPIC
   - Grouper EPIC
-  - anglerfish EPIC
+  - Anglerfish EPIC
   - Sunfish EPIC
   - Cat Fish LEGENDARY
   - Flounder LEGENDARY
   - Tuna LEGENDARY
   - Pufferfish LEGENDARY
   - Lionfish LEGENDARY
-  - piranha LEGENDARY
+  - Piranha LEGENDARY
   - Flying Fish LEGENDARY
   - Swordfish LEGENDARY
   - Tiger Shark LEGENDARY
   - Grouper LEGENDARY
-  - anglerfish LEGENDARY
+  - Anglerfish LEGENDARY
   - Sunfish LEGENDARY
   imagesList:
   - {fileID: 2800000, guid: 770642f84d57331438b44e79ed4a17a7, type: 3}
@@ -148,10 +148,10 @@ MonoBehaviour:
   - Blue
   - Yellow
   buffTextList:
-  - max Health
-  - player speed
-  - damage modifier
-  - attack speed modifier
+  - Max Health
+  - Player Speed
+  - Damage Modifier
+  - Attack Speed Modifier
   - crit chance
   - crit damage
   - attack area size

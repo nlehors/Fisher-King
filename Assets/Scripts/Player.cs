@@ -171,7 +171,7 @@ public class Player : MonoBehaviour
             mouvement.y = - 1;
         }
 
-        mouvement = Vector2.Normalize(mouvement) * statsDico["playerSpeed"] * Time.deltaTime;
+        mouvement = Vector2.Normalize(mouvement) * statsDico["playerSpeed"]*0.5f * Time.deltaTime;
 
         if (moveLeft.IsPressed() || moveRight.IsPressed() || moveUp.IsPressed() || moveDown.IsPressed())
         {

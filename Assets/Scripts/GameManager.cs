@@ -75,6 +75,10 @@ public class GameManager : MonoBehaviour
     public GameObject pauseUi;
     
     InputAction pauseButton = InputSystem.actions.FindAction("Pause");
+
+    public float lifeScalingFactor;
+    public float damageScalingFactor;
+    public float speedScalingFactor;
     
     //fonctions
     void Start()
@@ -116,6 +120,10 @@ public class GameManager : MonoBehaviour
     {
         ennemiList.Add(Instantiate(ennemiPrefab.gameObject, spawnPosition, Quaternion.identity));
         ennemiList[ennemiList.Count-1].transform.SetParent(transform);
+
+        ennemiList[ennemiList.Count-1].GetComponent<Ennemi>().ennemiLife/* <- nom de valeur probablement incorrect, à remplacer*/*=lifeScalingFactor*waveNumber+1;
+        ennemiList[ennemiList.Count-1].GetComponent<Ennemi>().ennemiContactDamage/* <- nom de valeur probablement incorrect, à remplacer*/*=damageScalingFactor*waveNumber+1;
+        ennemiList[ennemiList.Count-1].GetComponent<Ennemi>().ennemiSpeed/* <- nom de valeur probablement incorrect, à remplacer*/*=speedScalingFactor*waveNumber+1;
     }
 
     void EnnemiSpawnPatern()
@@ -249,8 +257,6 @@ public class GameManager : MonoBehaviour
             winOrLose.text = "You Lost";
         }
         endOfRunUI.SetActive(true);
-        
-        SaveTheGame();
     }
 
     public void CleanTimeDisplay()

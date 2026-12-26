@@ -67,19 +67,19 @@ public class LevelingUp : MonoBehaviour
     List<string> fUpBonusList = new List<string>
     {
         "Staying in a Fishing Zone grants money over time",
-        "A minigame finish deals damage to all ennemis on the screen",
+        "A minigame finish deals damage to all enemies on the screen",
         "Fishing Zones are bigger",
-        "Staying in a fishing zone grants temporary buffs until the player leaves it",
+        "Staying in a fishing zone grants temporary buffs",
         
         "Fishing Zones regenerate faster",
         "Fishing Zones have a higher number of fish",
         "Fish grant more Money when caught",
-        "Fish grant more Stats bonus when caught",
+        "Fish grant more Stats when caught",
     };
     
     List<string> fUpMalusList = new List<string>
     {
-        "The minigame move around th screen while you fish",
+        "The minigame moves around the screen while you fish",
         "The minigame button input change",
         "The minigame goal shrinks and expands",
         "The minigame goal moves around",
