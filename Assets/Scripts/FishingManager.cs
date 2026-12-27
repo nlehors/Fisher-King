@@ -157,8 +157,8 @@ public class FishingManager : MonoBehaviour
 
         if (fishRarity < commonChances)
         {
-            fishRarity = 0;
-            
+            fishRarity = 0; //play Common VFX, Money VFX, etc.;
+
         }
         else if (fishRarity < commonChances + rareChances)
         {
