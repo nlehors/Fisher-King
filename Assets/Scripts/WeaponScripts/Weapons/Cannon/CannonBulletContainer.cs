@@ -16,6 +16,7 @@ public class CannonBulletContainer : BulletParent
         {
             bullet.SetActive(true);
             bullet.GetComponentInChildren<FlintlockMiniBullet>().weaponScript = this.weaponScript;
+            
         }
     }
 }

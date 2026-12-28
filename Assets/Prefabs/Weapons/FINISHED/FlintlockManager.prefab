@@ -62,6 +62,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6318830096121278833}
     m_Modifications:
+    - target: {fileID: 2627688289828381697, guid: 9bc609aeb7fabb04da91e758663b700c, type: 3}
+      propertyPath: knockbackForce
+      value: 1.5
+      objectReference: {fileID: 0}
     - target: {fileID: 4493254601268520143, guid: 9bc609aeb7fabb04da91e758663b700c, type: 3}
       propertyPath: m_Name
       value: Flintlock (Rare)
@@ -181,6 +185,14 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6843646633471591129, guid: c9e949efe63677e4bbfa759fffd22afe, type: 3}
+      propertyPath: knockbackForce
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6968769443285790663, guid: c9e949efe63677e4bbfa759fffd22afe, type: 3}
+      propertyPath: knockbackForce
+      value: 1.5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -204,6 +216,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6318830096121278833}
     m_Modifications:
+    - target: {fileID: 2627688289828381697, guid: 9df4cf4b92519404a8f5bccc81673400, type: 3}
+      propertyPath: knockbackForce
+      value: 1.5
+      objectReference: {fileID: 0}
     - target: {fileID: 4493254601268520143, guid: 9df4cf4b92519404a8f5bccc81673400, type: 3}
       propertyPath: m_Name
       value: Flintlock
@@ -322,6 +338,14 @@ PrefabInstance:
     - target: {fileID: 4377332264481250788, guid: 5b1a96f8c5db7104dbc14d29e7e5cb1b, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6843646633471591129, guid: 5b1a96f8c5db7104dbc14d29e7e5cb1b, type: 3}
+      propertyPath: knockbackForce
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6968769443285790663, guid: 5b1a96f8c5db7104dbc14d29e7e5cb1b, type: 3}
+      propertyPath: knockbackForce
+      value: 1.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

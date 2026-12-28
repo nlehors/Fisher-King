@@ -11,23 +11,22 @@ public class Player : MonoBehaviour
     public FishingManager fishingManager;
     
     float health;
-    public float baseDamage = 5;//à remplacer
     
     [SerializeField] public Dictionary <string,float> statsDico = new Dictionary <string,float> {
-        { "playerMaxHealth", 0 },
-        { "playerSpeed", 0 },
+        { "playerMaxHealth", 0 },               //valeur
+        { "playerSpeed", 0 },                   //valeur
         
-        { "playerDamageModifier", 0 }, 
-        { "playerAttackSpeedModifer", 0 },
-        { "playerCritChance", 0 },
-        { "playerCritDamage", 0 },
-        { "playerAttackAreaSize", 0 },
-        { "playerKnockback", 0 },
+        { "playerDamageModifier", 0 },          //pourcentage bonus
+        { "playerAttackSpeedModifer", 0 },      //pourcentage
+        { "playerCritChance", 0 },              //pourcentage
+        { "playerCritDamage", 0 },              //pourcentage bonus
+        { "playerAttackAreaSize", 0 },          //valeur
+        { "playerKnockback", 0 },               //valeur bonus
         
-        { "playerRegeneration", 0 },
-        { "playerArmor", 0 },
-        { "playerEffectDuration", 0 },
-        { "playerLuck", 0 }
+        { "playerRegeneration", 0 },            //valeur
+        { "playerArmor", 0 },                   //valeur
+        { "playerEffectDuration", 0 },          //pourcentage
+        { "playerLuck", 0 }                     //valeur
     };//si vous changez les noms de ça le jeu explose
 
     public float dammageBuff = 1;

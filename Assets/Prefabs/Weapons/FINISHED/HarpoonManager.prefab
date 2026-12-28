@@ -102,6 +102,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1994375579693641416, guid: 2df6c1a30dbb7ea4fbc2c5c0ba846238, type: 3}
+      propertyPath: knockbackForce
+      value: 1.5
+      objectReference: {fileID: 0}
     - target: {fileID: 2381881140295965943, guid: 2df6c1a30dbb7ea4fbc2c5c0ba846238, type: 3}
       propertyPath: m_Name
       value: Harpoon (Legendary)
@@ -181,6 +185,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8253919483137064931, guid: 375b883841554ae4c84ea38e2e08180c, type: 3}
+      propertyPath: knockbackForce
+      value: 1.5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -211,6 +219,10 @@ PrefabInstance:
     - target: {fileID: 270462179966000704, guid: 581a8fde99c086743a2561bbf3ce7aec, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2937050924478685322, guid: 581a8fde99c086743a2561bbf3ce7aec, type: 3}
+      propertyPath: knockbackForce
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 6330900143898363829, guid: 581a8fde99c086743a2561bbf3ce7aec, type: 3}
       propertyPath: m_LocalPosition.x
@@ -314,6 +326,10 @@ PrefabInstance:
     - target: {fileID: 1448562467197867098, guid: 7b1831f201805bd44be2f98da17a2fb9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2657288920150098073, guid: 7b1831f201805bd44be2f98da17a2fb9, type: 3}
+      propertyPath: knockbackForce
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 4599569987251889398, guid: 7b1831f201805bd44be2f98da17a2fb9, type: 3}
       propertyPath: m_Name

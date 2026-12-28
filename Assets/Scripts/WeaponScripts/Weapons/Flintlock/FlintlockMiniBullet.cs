@@ -18,7 +18,8 @@ public class FlintlockMiniBullet : BulletParent
                 Ennemi ennemiScript = collision.GetComponent<Ennemi>();
         
                 weaponScript.Damage(ennemiScript);
-        
+                ennemiScript.timerKB = weaponScript.knockbackTimer;
+                ennemiScript.ApplyKnockback(transform.position,weaponScript.knockbackForce + player.statsDico["playerKnockback"]);
                 if (ennemiScript.ennemiLife <= 0)
                 {
                     ennemiScript.Death();

@@ -411,7 +411,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &59574888
 RectTransform:
   m_ObjectHideFlags: 0
@@ -610,7 +610,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &73430491
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1969,7 +1969,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &294380572
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3148,20 +3148,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player
   gameManager: {fileID: 346315452}
   fishingManager: {fileID: 1013662421}
-  baseDamage: 0
   statsDico:
   - key: playerMaxHealth
     value: 200
   - key: playerSpeed
     value: 10
   - key: playerDamageModifier
-    value: 0
+    value: 1
   - key: playerAttackSpeedModifer
-    value: 0
+    value: 1
   - key: playerCritChance
     value: 0
   - key: playerCritDamage
-    value: 0
+    value: 1.5
   - key: playerAttackAreaSize
     value: 0
   - key: playerKnockback
@@ -3171,7 +3170,7 @@ MonoBehaviour:
   - key: playerArmor
     value: 0
   - key: playerEffectDuration
-    value: 0
+    value: 1
   - key: playerLuck
     value: 0
   dammageBuff: 0
@@ -3286,16 +3285,16 @@ MonoBehaviour:
   fishEncyclopedy: {fileID: 0}
   buttonList:
   - {fileID: 909520965}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 1991472612}
+  - {fileID: 2047882979}
   bonusIndicatorsList:
   - {fileID: 1395127393}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 1386832579}
+  - {fileID: 1874950753}
   malusIndicatorsList:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 1444138574}
+  - {fileID: 439575984}
+  - {fileID: 713026259}
   weaponMaxLevel: 3
 --- !u!1 &410599704
 GameObject:
@@ -11040,7 +11039,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::XpAttract
   radius: 2.5
-  attractSpeed: 10
+  attractSpeed: 2
 --- !u!58 &1330935497
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -11485,7 +11484,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1348525090
 RectTransform:
   m_ObjectHideFlags: 0
@@ -16679,7 +16678,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1992887459
 RectTransform:
   m_ObjectHideFlags: 0
