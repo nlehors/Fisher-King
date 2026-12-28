@@ -10,7 +10,8 @@ public class WeaponParent : MonoBehaviour
     [SerializeField]public float durationEffect = 3;
     [SerializeField]protected float timer;
     [SerializeField] public float detectionDistance;
-    
+    [SerializeField]public float knockbackForce = 1.5f;
+    [SerializeField]public float knockbackTimer = 0.35f;
     
     protected float tempDuration;
     protected float totalDamage;
@@ -28,7 +29,6 @@ public class WeaponParent : MonoBehaviour
     [HideInInspector]public GameManager gameManager;
     [HideInInspector]public Player playerScript;
     
-
     
     void Start()
     {
@@ -60,6 +60,8 @@ public class WeaponParent : MonoBehaviour
         {
             Ennemi ennemiScript = collision.GetComponent<Ennemi>();
             Damage(ennemiScript);
+            ennemiScript.timerKB = knockbackTimer;
+            ennemiScript.ApplyKnockback(transform.position,knockbackForce + playerScript.statsDico["playerKnockback"]);
             if (ennemiScript.ennemiLife <= 0)
             {
                 ennemiScript.Death();
@@ -105,7 +107,7 @@ public class WeaponParent : MonoBehaviour
     
     public void Damage(Ennemi target)
     {
-        totalDamage = damage + playerScript.baseDamage;
+        totalDamage = damage + (damage * (int)(playerScript.statsDico["playerDamageModifier"]/100));
         target.ennemiLife -= totalDamage;
     }
     
@@ -132,4 +134,9 @@ public class WeaponParent : MonoBehaviour
         collider.enabled = false;
         sprite.enabled = false;
     }
+    
+    
+    
+    
+    
 }

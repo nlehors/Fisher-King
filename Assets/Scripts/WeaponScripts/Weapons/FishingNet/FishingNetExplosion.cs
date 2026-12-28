@@ -32,7 +32,7 @@ public class FishingNetExplosion : BulletParent
     
     private void FixedDamage(Ennemi target)
     { 
-        target.ennemiLife -= boomDamage + weaponScript.playerScript.baseDamage;
+        target.ennemiLife -= boomDamage + weaponScript.playerScript.statsDico["playerDamageModifier"];
     }
     
    

@@ -61,7 +61,7 @@ public class Ennemi : MonoBehaviour
 
     void FixedUpdate()
     {
-        Debug.Log(radDamage);
+        //Debug.Log(radDamage);
         if (!isKB)
         {
             if (!isSlowed)
@@ -78,7 +78,7 @@ public class Ennemi : MonoBehaviour
         {
             if (tempTimerKB > 0)
             {
-                ApplyKnockback(targetKB,_forceKB);
+                ApplyKnockback(targetKB,_forceKB + gameManager.player.statsDico["playerKnockback"]);
                 tempTimerKB -= Time.fixedDeltaTime;
             }
             else

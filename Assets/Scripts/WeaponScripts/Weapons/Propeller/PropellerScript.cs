@@ -5,8 +5,6 @@ using UnityEngine;
 public class PropellerScript : WeaponParent
 {
     public float rotationSpeed;
-    public float knockbackForce = 5f;
-    public float knockbackTimer = 0.5f;
     
     
     

@@ -25,7 +25,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3190356804176791897}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -62,6 +62,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8973648902763341127}
     m_Modifications:
+    - target: {fileID: 5980264372301167729, guid: 29306658a4bdb6640ae8bdbc54ffa29c, type: 3}
+      propertyPath: knockbackForce
+      value: 1.5
+      objectReference: {fileID: 0}
     - target: {fileID: 9029773520187897339, guid: 29306658a4bdb6640ae8bdbc54ffa29c, type: 3}
       propertyPath: m_Name
       value: Cutlass
@@ -137,13 +141,25 @@ PrefabInstance:
       propertyPath: gameManager
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 1744181972576911372, guid: 19da4cac55374c440a6f319b592071be, type: 3}
+      propertyPath: knockbackForce
+      value: 1.5
+      objectReference: {fileID: 0}
     - target: {fileID: 2754542988430843399, guid: 19da4cac55374c440a6f319b592071be, type: 3}
       propertyPath: gameManager
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 2754542988430843399, guid: 19da4cac55374c440a6f319b592071be, type: 3}
+      propertyPath: knockbackForce
+      value: 1.5
+      objectReference: {fileID: 0}
     - target: {fileID: 5914618284103424891, guid: 19da4cac55374c440a6f319b592071be, type: 3}
       propertyPath: gameManager
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5914618284103424891, guid: 19da4cac55374c440a6f319b592071be, type: 3}
+      propertyPath: knockbackForce
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 6264162631163436060, guid: 19da4cac55374c440a6f319b592071be, type: 3}
       propertyPath: m_LocalPosition.x
@@ -197,9 +213,17 @@ PrefabInstance:
       propertyPath: gameManager
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 8765974285995414242, guid: 19da4cac55374c440a6f319b592071be, type: 3}
+      propertyPath: knockbackForce
+      value: 1.5
+      objectReference: {fileID: 0}
     - target: {fileID: 8843961474472193628, guid: 19da4cac55374c440a6f319b592071be, type: 3}
       propertyPath: gameManager
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8843961474472193628, guid: 19da4cac55374c440a6f319b592071be, type: 3}
+      propertyPath: knockbackForce
+      value: 1.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -224,6 +248,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8973648902763341127}
     m_Modifications:
+    - target: {fileID: 3584546222651169589, guid: ebd9ab8a1ad34b84c8c3a7cffb1d039e, type: 3}
+      propertyPath: knockbackForce
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4318382422241012156, guid: ebd9ab8a1ad34b84c8c3a7cffb1d039e, type: 3}
+      propertyPath: knockbackForce
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5980264372301167729, guid: ebd9ab8a1ad34b84c8c3a7cffb1d039e, type: 3}
+      propertyPath: knockbackForce
+      value: 1.5
+      objectReference: {fileID: 0}
     - target: {fileID: 9029773520187897339, guid: ebd9ab8a1ad34b84c8c3a7cffb1d039e, type: 3}
       propertyPath: m_Name
       value: Cutlass(Rare)
@@ -295,6 +331,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8973648902763341127}
     m_Modifications:
+    - target: {fileID: 5914618284103424891, guid: fdda91e91b66e024ab4b55418d859909, type: 3}
+      propertyPath: knockbackForce
+      value: 1.5
+      objectReference: {fileID: 0}
     - target: {fileID: 6264162631163436060, guid: fdda91e91b66e024ab4b55418d859909, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -342,6 +382,14 @@ PrefabInstance:
     - target: {fileID: 6488953526824318416, guid: fdda91e91b66e024ab4b55418d859909, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8765974285995414242, guid: fdda91e91b66e024ab4b55418d859909, type: 3}
+      propertyPath: knockbackForce
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8843961474472193628, guid: fdda91e91b66e024ab4b55418d859909, type: 3}
+      propertyPath: knockbackForce
+      value: 1.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

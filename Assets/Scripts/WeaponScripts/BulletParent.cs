@@ -41,7 +41,8 @@ public class BulletParent : MonoBehaviour
             Ennemi ennemiScript = collision.GetComponent<Ennemi>();
         
             weaponScript.Damage(ennemiScript);
-        
+            ennemiScript.timerKB = weaponScript.knockbackTimer;
+            ennemiScript.ApplyKnockback(transform.position,weaponScript.knockbackForce + player.statsDico["playerKnockback"]);
             if (ennemiScript.ennemiLife <= 0)
             {
                 ennemiScript.Death();
@@ -55,7 +56,7 @@ public class BulletParent : MonoBehaviour
     {
         if (player == null) player = FindAnyObjectByType<Player>();
         dirVector = new Vector2(target.x - transform.position.x, target.y - transform.position.y);
-        dirVector = Vector2.Normalize(dirVector) * (bulletSpeed * player.GetComponent<Player>().statsDico["playerSpeed"]);
+        dirVector = Vector2.Normalize(dirVector) * (bulletSpeed * player.statsDico["playerSpeed"]);
         //print(dirVector);
     }
 

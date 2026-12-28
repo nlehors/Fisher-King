@@ -28,7 +28,7 @@ public class Weapon : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        totalDamage = damage + playerScript.baseDamage;
+        //totalDamage = damage + playerScript.baseDamage;
         if (timer > 0)
         {
             timer -= Time.deltaTime;
