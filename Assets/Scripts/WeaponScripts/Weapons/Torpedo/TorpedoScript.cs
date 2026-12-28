@@ -64,7 +64,7 @@ public class TorpedoScript : WeaponShooterParent
             if (timer <= 0)
             {
                 tempBulletRound = bulletRound;
-                timer = cooldown;
+                ResetCooldown();
             }
         }
 

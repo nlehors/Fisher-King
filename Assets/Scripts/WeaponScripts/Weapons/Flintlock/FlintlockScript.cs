@@ -8,7 +8,7 @@ public class FlintlockScript : WeaponShooterParent
 
     //private bool hasShot = false;
     private float tempDelayShot;
-    
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public override void Setup()
     {
@@ -17,8 +17,8 @@ public class FlintlockScript : WeaponShooterParent
         tempBulletRound = bulletRound;
         tempDelayShot = delayShot;
     }
-    
-   private void FixedUpdate()
+
+    private void FixedUpdate()
     {
 
         if (tempBulletRound > 0)
@@ -60,12 +60,12 @@ public class FlintlockScript : WeaponShooterParent
             if (timer <= 0)
             {
                 tempBulletRound = bulletRound;
-                timer = cooldown;
+                ResetCooldown();
             }
+
+
+
         }
 
-      
-        
     }
-   
 }

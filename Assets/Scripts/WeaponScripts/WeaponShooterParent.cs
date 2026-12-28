@@ -29,7 +29,8 @@ public class WeaponShooterParent : WeaponParent
     {
         lastBulletShot = Instantiate(bulletPrefab, transform.position, transform.rotation);
         lastBulletShot.GetComponentInChildren<BulletParent>().weaponScript = this;
-        
+        lastBulletShot.transform.localScale += Vector3.one * (playerScript.statsDico["playerAttackAreaSize"]/100);
+
     }
 
     public bool TryShoot(GameObject target)

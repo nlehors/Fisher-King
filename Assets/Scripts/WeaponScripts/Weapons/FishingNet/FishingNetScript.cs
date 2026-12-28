@@ -13,7 +13,7 @@ public class FishingNetScript : WeaponShooterParent
         RotateWithBoat();
         if (tempBulletRound > 0)
         {
-            timer = cooldown;
+            ResetCooldown();
             if (!isActive)
             {
                 isActive = true;

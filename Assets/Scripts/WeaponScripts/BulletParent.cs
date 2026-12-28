@@ -12,13 +12,15 @@ public class BulletParent : MonoBehaviour
 
 
     protected Player player;
+
+    private Vector3 originalScale;
     
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        originalScale = transform.localScale;
         Setup();
-       
     }
 
     // Update is called once per frame
