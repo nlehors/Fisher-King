@@ -9,7 +9,7 @@ public class SeaMineScript : WeaponShooterParent
         //Debug.Log(tempBulletRound);
         if (tempBulletRound > 0)
         {
-            timer = cooldown;
+            ResetCooldown();
             if (!isActive)
             {
                 isActive = true;

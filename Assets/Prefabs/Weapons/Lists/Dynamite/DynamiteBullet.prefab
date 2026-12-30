@@ -108,6 +108,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DynamiteExplosion
   weaponScript: {fileID: 0}
   lifeTime: 0.2
+  bulletSpeed: 1
 --- !u!58 &1180010510587207147
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -173,7 +174,7 @@ Transform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.3, y: 0.3, z: 0.3}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 5157371631549908670}
   m_Father: {fileID: 0}
@@ -252,6 +253,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DynamiteBullet
   weaponScript: {fileID: 0}
   lifeTime: 10
+  bulletSpeed: 1
   explosionList:
   - {fileID: 3238986725873866153}
   waitForExplosion: 0

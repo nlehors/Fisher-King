@@ -29,7 +29,7 @@ public class HarpoonScript : WeaponShooterParent
             if (timer <= 0)
             {
                 tempBulletRound = bulletRound;
-                timer = cooldown;
+                ResetCooldown();
             }
         }
     }

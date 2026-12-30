@@ -29,9 +29,11 @@ public class WeaponParent : MonoBehaviour
     [HideInInspector]public GameManager gameManager;
     [HideInInspector]public Player playerScript;
     
+    protected Vector3 originalScale;
     
     void Start()
     {
+        originalScale = transform.localScale;
         Setup();
         
     }
@@ -46,12 +48,13 @@ public class WeaponParent : MonoBehaviour
     {
         gameManager = FindAnyObjectByType<GameManager>();
         playerScript = FindAnyObjectByType<Player>();
-        timer = cooldown;
+        ResetCooldown();
         tempDuration = durationEffect;
         collider = GetComponent<Collider2D>();
         sprite = GetComponent<SpriteRenderer>();
         collider.enabled = false;
         sprite.enabled = false;
+        
     }
 
     public virtual void TriggerEnter(Collider2D collision)
@@ -107,7 +110,8 @@ public class WeaponParent : MonoBehaviour
     
     public void Damage(Ennemi target)
     {
-        totalDamage = damage + (damage * (int)(playerScript.statsDico["playerDamageModifier"]/100));
+        if (TryCrit()) totalDamage = damage + (damage * (int)(playerScript.statsDico["playerDamageModifier"]/100)) + (damage * playerScript.statsDico["playerCritDamage"]);
+        else totalDamage = damage + (damage * (int)(playerScript.statsDico["playerDamageModifier"]/100));
         target.ennemiLife -= totalDamage;
     }
     
@@ -134,9 +138,22 @@ public class WeaponParent : MonoBehaviour
         collider.enabled = false;
         sprite.enabled = false;
     }
-    
-    
-    
+
+    public void ResetCooldown()
+    {
+        timer = cooldown - (cooldown * (playerScript.statsDico["playerAttackSpeedModifer"]/100));
+    }
+
+    public bool TryCrit()
+    {
+        int _try = Random.Range(0, 100);
+        
+        if (_try <= playerScript.statsDico["playerCritChance"]) return true;
+        // retest pour donner une nouvelle chance au joueur
+        _try = Random.Range(0, 100);
+        if (_try <= (playerScript.statsDico["playerCritChance"] + (100 - (playerScript.statsDico["playerCritChance"]))*0.1f )) return true;
+        return false;
+    }
     
     
 }

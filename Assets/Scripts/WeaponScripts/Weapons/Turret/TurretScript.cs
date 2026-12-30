@@ -61,7 +61,7 @@ public class TurretScript : WeaponShooterParent
             if (timer <= 0)
             {
                 tempBulletRound = bulletRound;
-                timer = cooldown;
+                ResetCooldown();
                 hasShot = false;
             }
         }

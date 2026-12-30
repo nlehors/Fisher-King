@@ -17,15 +17,15 @@ public class Player : MonoBehaviour
         { "playerSpeed", 0 },                   //valeur
         
         { "playerDamageModifier", 0 },          //pourcentage bonus
-        { "playerAttackSpeedModifer", 0 },      //pourcentage
+        { "playerAttackSpeedModifer", 0 },      //pourcentage bonus
         { "playerCritChance", 0 },              //pourcentage
         { "playerCritDamage", 0 },              //pourcentage bonus
-        { "playerAttackAreaSize", 0 },          //valeur
+        { "playerAttackAreaSize", 0 },          //valeur bonus (divisée par 100)
         { "playerKnockback", 0 },               //valeur bonus
         
         { "playerRegeneration", 0 },            //valeur
         { "playerArmor", 0 },                   //valeur
-        { "playerEffectDuration", 0 },          //pourcentage
+        { "playerEffectDuration", 0 },          //pourcentage bonus
         { "playerLuck", 0 }                     //valeur
     };//si vous changez les noms de ça le jeu explose
 

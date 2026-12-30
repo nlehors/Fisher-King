@@ -21,7 +21,7 @@ public class TorpedoSchrapnell : BulletParent
 
             if (canIrradiate)
             {
-                ennemiScript.Irradiate(radDuration,radDamage);
+                ennemiScript.Irradiate(radDuration + (radDuration * player.statsDico["playerEffectDuration"]/100),radDamage);
             }
             
             

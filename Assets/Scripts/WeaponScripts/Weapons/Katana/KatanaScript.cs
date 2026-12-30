@@ -18,9 +18,10 @@ public class KatanaScript : WeaponParent
     private void FixedUpdate()
     {
         //Debug.Log("");
+        transform.localScale = originalScale + Vector3.one * (playerScript.statsDico["playerAttackAreaSize"]/100);
         if (tempDuration > 0)
         {
-            timer = cooldown;
+            ResetCooldown();
             if (!isActive)
             {
                 ActivateHitbox();
@@ -53,7 +54,7 @@ public class KatanaScript : WeaponParent
 
         if (timer <= 0)
         {
-            tempDuration = durationEffect;
+            tempDuration = durationEffect + (durationEffect * playerScript.statsDico["playerEffectDuration"]/100);
         }
     }
     
