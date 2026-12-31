@@ -11,6 +11,10 @@ public class NewShopManager : MonoBehaviour
     public GameObject shopUI;
     
     public GameObject openShopUI;
+    
+    public GameObject rerollButton;
+    
+    public TMP_Text moneyDisplay;
 
     public Player player;
 
@@ -21,7 +25,6 @@ public class NewShopManager : MonoBehaviour
     
     public List<GameObject> buttonList = new List<GameObject>();
     public List<TMP_Text> costIndicatorsList = new List<TMP_Text>();
-    
     List<bool> buttonWasUsedList = new List<bool> { false, false, false };
     
     List<int> randomButtonList = new List<int>{0,0,0};
@@ -182,7 +185,7 @@ public class NewShopManager : MonoBehaviour
             shopActive = true;
             ShopActivateFromAnywhere();
         }
-
+        moneyDisplay.text = "$" + player.money;
         poorShamingDisplay.SetActive(shopActive && poorShaming);
     }
 
@@ -325,6 +328,13 @@ public class NewShopManager : MonoBehaviour
     {
         ShopDeactivate();
     }
+
+    public void TakeMyMoney()
+    {
+        player.money-=5;
+    }
+
+    
 }
 
 //You walk along the edge of danger
