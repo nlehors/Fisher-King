@@ -111,8 +111,12 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9033291850269978572, guid: 4f889df13bc34754f8dbe00914e87d7b, type: 3}
-      propertyPath: knockbackForce
-      value: 1.5
+      propertyPath: damage
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 9033291850269978572, guid: 4f889df13bc34754f8dbe00914e87d7b, type: 3}
+      propertyPath: cooldown
+      value: 0.25
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -178,8 +182,12 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4899984964823951531, guid: 1611445d754a32c45ac48c71092b9753, type: 3}
-      propertyPath: knockbackForce
-      value: 1.5
+      propertyPath: damage
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4899984964823951531, guid: 1611445d754a32c45ac48c71092b9753, type: 3}
+      propertyPath: cooldown
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 7951069529357677021, guid: 1611445d754a32c45ac48c71092b9753, type: 3}
       propertyPath: m_Name
@@ -253,8 +261,12 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3982718466823726741, guid: 73355b765f04898448bcc0f7c3def0f2, type: 3}
-      propertyPath: knockbackForce
-      value: 1.5
+      propertyPath: damage
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 3982718466823726741, guid: 73355b765f04898448bcc0f7c3def0f2, type: 3}
+      propertyPath: cooldown
+      value: 0.25
       objectReference: {fileID: 0}
     - target: {fileID: 6680019139533184931, guid: 73355b765f04898448bcc0f7c3def0f2, type: 3}
       propertyPath: m_Name
@@ -336,8 +348,12 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6511282207492116285, guid: 0138b7cb91158854abe5d36cac63abf1, type: 3}
-      propertyPath: knockbackForce
-      value: 1.5
+      propertyPath: damage
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6511282207492116285, guid: 0138b7cb91158854abe5d36cac63abf1, type: 3}
+      propertyPath: cooldown
+      value: 0.25
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
