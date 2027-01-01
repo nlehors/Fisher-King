@@ -13,6 +13,14 @@ public class NewShopManager : MonoBehaviour
     public GameObject openShopUI;
     
     public GameObject rerollButton;
+    public int rerollPrice;
+    public int baseRerollPrice;
+
+    public List<int> priceScalingList = new List<int>
+    {
+        5, 25, 65, 100
+    };
+
     
     public TMP_Text moneyDisplay;
 
@@ -227,7 +235,7 @@ public class NewShopManager : MonoBehaviour
             if (randomButtonList[i] != -1)
             {
                 buttonList[i].GetComponentInChildren<TMP_Text>().text = shopWeaponTextList[randomButtonList[i]];
-                costIndicatorsList[i].text = weaponsCostDico[weaponsNames[randomButtonList[i]]] + "$";
+                costIndicatorsList[i].text = priceScalingList[(int)weaponsDico[weaponsNames[randomButtonList[i]]]] + "$"; 
             }
             else
             {
@@ -262,13 +270,13 @@ public class NewShopManager : MonoBehaviour
     {
         if (!buttonWasUsedList[buttonNumber] && randomButtonList[buttonNumber] != -1)
         {
-            if (player.money >= weaponsCostDico[weaponsNames[randomButtonList[buttonNumber]]])
+            if (player.money >= priceScalingList[(int)weaponsDico[weaponsNames[randomButtonList[buttonNumber]]]])    
             {
+                player.money -= priceScalingList[(int)weaponsDico[weaponsNames[randomButtonList[buttonNumber]]]];
+
                 weaponsDico[weaponsNames[randomButtonList[buttonNumber]]]++;
                 
-                player.money -= weaponsCostDico[weaponsNames[randomButtonList[buttonNumber]]];
-
-                costIndicatorsList[buttonNumber].text = "buyed";
+                costIndicatorsList[buttonNumber].text = "Bought";
 
                 buttonWasUsedList[buttonNumber] = true;
                 
@@ -312,6 +320,7 @@ public class NewShopManager : MonoBehaviour
                     if (!IsMaxNumberOfWeaponsReached)
                     {
                         ShopDeactivate();//je trouverais une vrai solution plus tard
+                        ShopActivateFromAnywhere();
                     }
                     
                     IsMaxNumberOfWeaponsReached = true;
@@ -331,7 +340,12 @@ public class NewShopManager : MonoBehaviour
 
     public void TakeMyMoney()
     {
-        player.money-=5;
+        if (player.money>=rerollPrice)
+        {
+            player.money-=rerollPrice;
+            ShopActivateFromAnywhere();
+            rerollPrice += baseRerollPrice;
+        }
     }
 
     

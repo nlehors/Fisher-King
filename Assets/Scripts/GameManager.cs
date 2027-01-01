@@ -151,6 +151,7 @@ public class GameManager : MonoBehaviour
             waveNumberMemory = waveNumber;
             
             shopManager.ShopActivateFromAnywhere();
+            shopManager.rerollPrice = shopManager.baseRerollPrice;
         }
         
         if ((int)timeOfRun % wavesData["interval"][waveNumber] == 0 || (int)timeOfRun % waveIntervalTime == 0)
